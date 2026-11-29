@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+
+# 관리자 페이지(상담 로그·신청자 정보)는 검색엔진에 노출하지 않습니다.
+Sitemap: https://tumi-consulting.github.io/sitemap.xml
