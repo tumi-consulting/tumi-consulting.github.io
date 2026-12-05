@@ -304,7 +304,9 @@
     }
 
     /* 금액(초투·매매)만 또렷하게, 뒤 잡다한 사실은 한 톤 낮게 */
-    .zone-point .zp-f { white-space: nowrap; }
+    /* 팩트 조각은 한 덩어리로 줄바꿈 (카드 밖으로 잘리지 않게) */
+    .zone-point .zp-f { white-space: nowrap; display: inline-block; }
+    .zone-point .zp-note{display:block;font-size:12.5px;line-height:1.45;color:#8E887D;margin-top:3px;word-break:keep-all;font-weight:500}
 
     .zone-point strong {
       font-size: 16.5px;
@@ -1246,7 +1248,7 @@
         "minB": 5.0,
         "pool": "recent",
         "basis": "initial",
-        "point": "<strong>매매 5.1억부터</strong> <span class=\"zp-f\">· 토지거래허가</span>",
+        "point": "<strong>매매 5.1억부터</strong> <span class=\"zp-f\">· 토지거래허가구역</span><span class=\"zp-note\">실거주가 아니어도 주택임대사업자 등록·지위승계로 허가받는 경우가 있습니다</span>",
         "tags": [
           "초투 5억",
           "토지거래허가 — 허가 요건",
@@ -1272,7 +1274,7 @@
         "minB": 5.1,
         "pool": "recent",
         "basis": "initial",
-        "point": "<strong>초투 5.1억부터</strong> <span class=\"zp-f\">· 토지거래허가</span>",
+        "point": "<strong>초투 5.1억부터</strong> <span class=\"zp-f\">· 토지거래허가구역</span><span class=\"zp-note\">실거주가 아니어도 주택임대사업자 등록·지위승계로 허가받는 경우가 있습니다</span>",
         "tags": [
           "초투 5.1억",
           "동의율 75% 임박",
@@ -2089,7 +2091,7 @@
         "minB": 17.9,
         "pool": "recent",
         "basis": "initial",
-        "point": "<strong>초투 17.9억부터</strong> <span class=\"zp-f\">· 84타입</span> <span class=\"zp-f\">· 토지거래허가</span>",
+        "point": "<strong>초투 17.9억부터</strong> <span class=\"zp-f\">· 84타입</span> <span class=\"zp-f\">· 토지거래허가구역</span><span class=\"zp-note\">실거주가 아니어도 주택임대사업자 등록·지위승계로 허가받는 경우가 있습니다</span>",
         "tags": [
           "초투 17.9억",
           "84타입",
@@ -2168,7 +2170,7 @@
         "minB": 19.5,
         "pool": "recent",
         "basis": "initial",
-        "point": "<strong>초투 19.5억부터</strong> <span class=\"zp-f\">· 3,103세대</span> <span class=\"zp-f\">· 토지거래허가</span>",
+        "point": "<strong>초투 19.5억부터</strong> <span class=\"zp-f\">· 3,103세대</span> <span class=\"zp-f\">· 토지거래허가구역</span><span class=\"zp-note\">실거주가 아니어도 주택임대사업자 등록·지위승계로 허가받는 경우가 있습니다</span>",
         "tags": [
           "초투 19.5억",
           "3,103세대",
@@ -2406,7 +2408,7 @@
         "minB": 26.5,
         "pool": "recent",
         "basis": "sale",
-        "point": "<strong>매매 26.5억부터</strong> <span class=\"zp-f\">· 토지거래허가</span>",
+        "point": "<strong>매매 26.5억부터</strong> <span class=\"zp-f\">· 토지거래허가구역</span><span class=\"zp-note\">실거주가 아니어도 주택임대사업자 등록·지위승계로 허가받는 경우가 있습니다</span>",
         "tags": [
           "매매가 26.5억",
           "토지거래허가 — 허가 요건",
