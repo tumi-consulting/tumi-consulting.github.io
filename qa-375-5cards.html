@@ -19,7 +19,7 @@
 <script>
 const SRC = '/index.html?b=10to15&h=0&l=yes&s=mid&qa=1';
 fetch(SRC, {cache:'no-store'}).then(r => r.text()).then(html => {
-  const stub = '<scr'+'ipt>window.fetch=function(){return Promise.resolve(new Response("{}"))};if(navigator.sendBeacon)navigator.sendBeacon=function(){return true};</scr'+'ipt>';
+  const stub = '<scr'+'ipt>window.fetch=function(){return Promise.resolve(new Response("{}"))};if(navigator.sendBeacon)navigator.sendBeacon=function(){return true};try{history.replaceState(null,"","/index.html?b=10to15&h=0&l=yes&s=mid&qa=1");}catch(e){}</scr'+'ipt>';
   const doc = html.replace('<head>', '<head>'+stub);
   const ids = ['f680','f2600'];
   const out = [];
