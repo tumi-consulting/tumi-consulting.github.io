@@ -409,6 +409,29 @@
     .more-zones-box.empty-note { font-size: 13.5px; color: #57534E; }
     .more-zones-box.empty-note strong { display: block; font-size: 13.5px; color: #27272A; margin-bottom: 2px; }
 
+    /* 6~10위 '조건 더 보기' — 상위 5장 아래 보조 버튼, 누르면 카드가 이어서 펼쳐짐 */
+    .more-toggle-wrap { margin: 2px 0 0; }
+
+    .btn-more-zones {
+      display: block;
+      width: 100%;
+      padding: 13px 12px;
+      border-radius: 12px;
+      border: 1px dashed #D9D2C7;
+      background: rgba(255,255,255,0.65);
+      color: #57534E;
+      font-size: 14px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .btn-more-zones:active { background: #F1ECE4; }
+
+    .more-list-wrap { padding-top: 10px; }
+    .more-list-wrap .zone-card:last-child { margin-bottom: 0; }
+
     .cta-stack {
       display: flex;
       flex-direction: column;
@@ -731,10 +754,13 @@
       { id: "any",  label: "상관없음 (가성비·저평가 우선)", sub: "조건 안에서 지금 가장 싼 구역 추천" }
     ];
 
+    // fresh: 그 구역 최근 카페 매물 등록일(YYYY-MM-DD). 값이 없으면(null/생략) 중립 0점으로 처리한다.
+    // 이번 개편에서는 필드 자리만 만들어 두고 값은 채우지 않는다(별도 작업에서 채움).
     const ZONES = [
       {
         "name": "화곡동 모아타운",
         "area": "강서구",
+        "group": "화곡",
         "stage": "모아타운 추진",
         "budgets": [
           "under2"
@@ -761,6 +787,7 @@
       {
         "name": "미아258구역",
         "area": "강북구",
+        "group": "미아",
         "stage": "조합설립인가",
         "budgets": [
           "under2"
@@ -788,6 +815,7 @@
       {
         "name": "능동 신통 A12",
         "area": "광진구",
+        "group": "능동",
         "stage": "신통 · 연번부여",
         "budgets": [
           "2to5"
@@ -814,6 +842,7 @@
       {
         "name": "미아130구역",
         "area": "강북구",
+        "group": "미아",
         "stage": "신통 · 동의율 70%",
         "budgets": [
           "2to5"
@@ -840,6 +869,7 @@
       {
         "name": "간데메공원 도심복합",
         "area": "동대문구",
+        "group": "간데메",
         "stage": "민간도심복합 추진",
         "budgets": [
           "2to5"
@@ -866,6 +896,7 @@
       {
         "name": "상도17구역",
         "area": "동작구",
+        "group": "상도",
         "stage": "도심복합 예정지역",
         "budgets": [
           "2to5"
@@ -892,6 +923,7 @@
       {
         "name": "독바위역세권 재개발",
         "area": "은평구",
+        "group": "독바위",
         "stage": "구역지정 이전",
         "budgets": [
           "2to5"
@@ -918,6 +950,7 @@
       {
         "name": "현석동 재개발",
         "area": "마포구",
+        "group": "현석",
         "stage": "신통 · 연번 준비",
         "budgets": [
           "2to5"
@@ -944,6 +977,7 @@
       {
         "name": "고덕 1구역 (신통추진지)",
         "area": "강동구",
+        "group": "고덕",
         "stage": "신통 추진지 · 연번 신청",
         "budgets": [
           "2to5"
@@ -970,6 +1004,7 @@
       {
         "name": "논현동 공공도심복합",
         "area": "강남구",
+        "group": "논현",
         "stage": "공공도심복합",
         "budgets": [
           "2to5"
@@ -996,6 +1031,7 @@
       {
         "name": "행당동 한양대역세권",
         "area": "성동구",
+        "group": "행당",
         "stage": "구역지정 완료",
         "budgets": [
           "2to5"
@@ -1023,6 +1059,7 @@
       {
         "name": "장위13-2구역",
         "area": "성북구",
+        "group": "장위",
         "stage": "장위뉴타운 재개발",
         "budgets": [
           "2to5"
@@ -1050,6 +1087,7 @@
       {
         "name": "장위13-1구역",
         "area": "성북구",
+        "group": "장위",
         "stage": "장위뉴타운 재개발",
         "budgets": [
           "2to5"
@@ -1077,6 +1115,7 @@
       {
         "name": "사당23구역",
         "area": "동작구",
+        "group": "사당",
         "stage": "신통 · 재개발",
         "budgets": [
           "2to5"
@@ -1104,6 +1143,7 @@
       {
         "name": "이태원2구역",
         "area": "용산구",
+        "group": "이태원",
         "stage": "신통 · 연번부여",
         "budgets": [
           "2to5"
@@ -1130,6 +1170,7 @@
       {
         "name": "자양4동 신통B",
         "area": "광진구",
+        "group": "자양",
         "stage": "신통 · 연번부여 완료",
         "budgets": [
           "2to5"
@@ -1156,6 +1197,7 @@
       {
         "name": "상도23구역",
         "area": "동작구",
+        "group": "상도",
         "stage": "신통 · 역세권",
         "budgets": [
           "2to5"
@@ -1182,6 +1224,7 @@
       {
         "name": "여의대방신길역세권",
         "area": "동작·영등포구",
+        "group": "대방신길",
         "stage": "도시정비형 재개발",
         "budgets": [
           "2to5"
@@ -1208,6 +1251,7 @@
       {
         "name": "상수·당인 신통기획",
         "area": "마포구",
+        "group": "상수·당인",
         "stage": "신통 · 후보지 신청",
         "budgets": [
           "2to5"
@@ -1234,6 +1278,7 @@
       {
         "name": "사당21구역",
         "area": "동작구",
+        "group": "사당",
         "stage": "신통 · 역세권",
         "budgets": [
           "5to10"
@@ -1261,6 +1306,7 @@
       {
         "name": "구의2동 A 신통",
         "area": "광진구",
+        "group": "구의",
         "stage": "신통 선정 · 동의율 75% 임박",
         "budgets": [
           "5to10"
@@ -1287,6 +1333,7 @@
       {
         "name": "사당15구역",
         "area": "동작구",
+        "group": "사당",
         "stage": "신통 선정지",
         "budgets": [
           "5to10"
@@ -1314,6 +1361,7 @@
       {
         "name": "장위14구역",
         "area": "성북구",
+        "group": "장위",
         "stage": "장위뉴타운 재개발",
         "budgets": [
           "5to10"
@@ -1341,6 +1389,7 @@
       {
         "name": "장위15구역",
         "area": "성북구",
+        "group": "장위",
         "stage": "장위뉴타운 재개발",
         "budgets": [
           "5to10"
@@ -1368,6 +1417,7 @@
       {
         "name": "둔촌동 모아타운",
         "area": "강동구",
+        "group": "둔촌",
         "stage": "조합설립 완료 · 시공사 선정중",
         "budgets": [
           "5to10"
@@ -1394,6 +1444,7 @@
       {
         "name": "미아2구역",
         "area": "강북구",
+        "group": "미아",
         "stage": "사업시행인가 준비",
         "budgets": [
           "5to10"
@@ -1421,6 +1472,7 @@
       {
         "name": "가재울7구역",
         "area": "서대문구",
+        "group": "가재울",
         "stage": "사업시행인가 · 감정평가",
         "budgets": [
           "5to10"
@@ -1447,6 +1499,7 @@
       {
         "name": "마천2구역",
         "area": "송파구",
+        "group": "마천",
         "stage": "신통기획 2차",
         "budgets": [
           "5to10"
@@ -1473,6 +1526,7 @@
       {
         "name": "마천5구역",
         "area": "송파구",
+        "group": "마천",
         "stage": "신통기획 1차",
         "budgets": [
           "5to10"
@@ -1499,6 +1553,7 @@
       {
         "name": "동후암1구역",
         "area": "용산구",
+        "group": "후암",
         "stage": "재개발 · 무허가 포함",
         "budgets": [
           "5to10"
@@ -1526,6 +1581,7 @@
       {
         "name": "용산1구역",
         "area": "용산구",
+        "group": "용산",
         "stage": "추진위 승인 예상",
         "budgets": [
           "5to10"
@@ -1552,6 +1608,7 @@
       {
         "name": "염리5구역",
         "area": "마포구",
+        "group": "염리",
         "stage": "마포뉴타운 · 조합설립추진위",
         "budgets": [
           "5to10"
@@ -1579,6 +1636,7 @@
       {
         "name": "갈현1구역",
         "area": "은평구",
+        "group": "갈현",
         "stage": "은평 재개발",
         "budgets": [
           "5to10"
@@ -1605,6 +1663,7 @@
       {
         "name": "마천3구역",
         "area": "송파구",
+        "group": "마천",
         "stage": "재개발(촉진)",
         "budgets": [
           "5to10"
@@ -1632,6 +1691,7 @@
       {
         "name": "영등포1-11구역",
         "area": "영등포구",
+        "group": "영등포",
         "stage": "촉진구역 재개발",
         "budgets": [
           "5to10"
@@ -1659,6 +1719,7 @@
       {
         "name": "마천1구역",
         "area": "송파구",
+        "group": "마천",
         "stage": "재개발",
         "budgets": [
           "5to10"
@@ -1686,6 +1747,7 @@
       {
         "name": "불광5구역",
         "area": "은평구",
+        "group": "불광",
         "stage": "은평 재개발",
         "budgets": [
           "5to10"
@@ -1712,6 +1774,7 @@
       {
         "name": "청량리6구역",
         "area": "동대문구",
+        "group": "청량리",
         "stage": "관리처분인가 총회",
         "budgets": [
           "5to10"
@@ -1738,6 +1801,7 @@
       {
         "name": "중림동398구역",
         "area": "중구",
+        "group": "중림",
         "stage": "중구 재개발(정비계획)",
         "budgets": [
           "5to10"
@@ -1764,6 +1828,7 @@
       {
         "name": "북아현3구역",
         "area": "서대문구",
+        "group": "북아현",
         "stage": "북아현 촉진구역",
         "budgets": [
           "10to15"
@@ -1790,6 +1855,7 @@
       {
         "name": "염리4구역",
         "area": "마포구",
+        "group": "염리",
         "stage": "마포뉴타운 재개발",
         "budgets": [
           "10to15"
@@ -1816,6 +1882,7 @@
       {
         "name": "후암 특별계획구역 4-1",
         "area": "용산구",
+        "group": "후암",
         "stage": "단독주택 재건축",
         "budgets": [
           "10to15"
@@ -1842,6 +1909,7 @@
       {
         "name": "장위10구역",
         "area": "성북구",
+        "group": "장위",
         "stage": "조합원 입주권 · 이주 후 멸실",
         "budgets": [
           "10to15"
@@ -1868,6 +1936,7 @@
       {
         "name": "한남5구역",
         "area": "용산구",
+        "group": "한남",
         "stage": "한남뉴타운 재개발",
         "budgets": [
           "10to15"
@@ -1895,6 +1964,7 @@
       {
         "name": "금호21구역",
         "area": "성동구",
+        "group": "금호",
         "stage": "성동 재개발",
         "budgets": [
           "10to15"
@@ -1921,6 +1991,7 @@
       {
         "name": "마천4구역",
         "area": "송파구",
+        "group": "마천",
         "stage": "재개발 · 84 입주권",
         "budgets": [
           "10to15"
@@ -1948,6 +2019,7 @@
       {
         "name": "사직2구역",
         "area": "종로구",
+        "group": "사직",
         "stage": "도시환경정비사업구역",
         "budgets": [
           "10to15"
@@ -1974,6 +2046,7 @@
       {
         "name": "남산1구역",
         "area": "용산구",
+        "group": "남산",
         "stage": "용산 재개발",
         "budgets": [
           "10to15"
@@ -2000,6 +2073,7 @@
       {
         "name": "행당8구역",
         "area": "성동구",
+        "group": "행당",
         "stage": "신속통합 후보지",
         "budgets": [
           "10to15"
@@ -2026,6 +2100,7 @@
       {
         "name": "북아현2구역 (2호선 아현역)",
         "area": "서대문구",
+        "group": "북아현",
         "stage": "이주 돌입 (관리처분 후)",
         "budgets": [
           "15to20"
@@ -2052,6 +2127,7 @@
       {
         "name": "자양4동 신통A",
         "area": "광진구",
+        "group": "자양",
         "stage": "조합설립인가 완료",
         "budgets": [
           "15to20"
@@ -2078,6 +2154,7 @@
       {
         "name": "노량진7구역",
         "area": "동작구",
+        "group": "노량진",
         "stage": "이주 · 멸실 진행",
         "budgets": [
           "15to20"
@@ -2104,6 +2181,7 @@
       {
         "name": "남영동 업무지구 2구역",
         "area": "용산구",
+        "group": "남영",
         "stage": "통합심의 통과 · 근생",
         "budgets": [
           "15to20"
@@ -2130,6 +2208,7 @@
       {
         "name": "한남4구역",
         "area": "용산구",
+        "group": "한남",
         "stage": "한남뉴타운 재개발",
         "budgets": [
           "15to20"
@@ -2157,6 +2236,7 @@
       {
         "name": "노량진1구역 (메가 뉴타운)",
         "area": "동작구",
+        "group": "노량진",
         "stage": "관리처분 ~ 이주",
         "budgets": [
           "15to20"
@@ -2183,6 +2263,7 @@
       {
         "name": "성수3지구",
         "area": "성동구",
+        "group": "성수",
         "stage": "통합심의 준비",
         "budgets": [
           "20to30"
@@ -2209,6 +2290,7 @@
       {
         "name": "노량진5구역",
         "area": "동작구",
+        "group": "노량진",
         "stage": "전매제한구역",
         "budgets": [
           "20to30"
@@ -2236,6 +2318,7 @@
       {
         "name": "성수1지구",
         "area": "성동구",
+        "group": "성수",
         "stage": "시공사 선정 (GS건설)",
         "budgets": [
           "20to30"
@@ -2262,6 +2345,7 @@
       {
         "name": "노량진3구역",
         "area": "동작구",
+        "group": "노량진",
         "stage": "재개발 · 84 입주권",
         "budgets": [
           "20to30"
@@ -2289,6 +2373,7 @@
       {
         "name": "동후암3구역",
         "area": "용산구",
+        "group": "후암",
         "stage": "용산 후암 재개발",
         "budgets": [
           "20to30"
@@ -2315,6 +2400,7 @@
       {
         "name": "노량진6구역",
         "area": "동작구",
+        "group": "노량진",
         "stage": "노량진 재개발 · 입주권",
         "budgets": [
           "20to30"
@@ -2342,6 +2428,7 @@
       {
         "name": "한남3구역",
         "area": "용산구",
+        "group": "한남",
         "stage": "한남뉴타운 · 25평 입주권",
         "budgets": [
           "20to30"
@@ -2369,6 +2456,7 @@
       {
         "name": "목동 10단지 재건축",
         "area": "양천구",
+        "group": "목동",
         "stage": "목동 재건축",
         "budgets": [
           "20to30"
@@ -2395,6 +2483,7 @@
       {
         "name": "목동 5단지 재건축",
         "area": "양천구",
+        "group": "목동",
         "stage": "목동 재건축 대장 단지",
         "budgets": [
           "20to30"
@@ -2421,6 +2510,7 @@
       {
         "name": "한강로3가 65-100 신통",
         "area": "용산구",
+        "group": "한강로",
         "stage": "신통 추진지",
         "budgets": [
           "20to30"
@@ -2447,6 +2537,7 @@
       {
         "name": "노량진4구역",
         "area": "동작구",
+        "group": "노량진",
         "stage": "THE H · 멸실 84 입주권",
         "budgets": [
           "20to30"
@@ -2473,6 +2564,7 @@
       {
         "name": "노량진2구역",
         "area": "동작구",
+        "group": "노량진",
         "stage": "재개발 · 84 입주권",
         "budgets": [
           "20to30"
@@ -2500,6 +2592,7 @@
       {
         "name": "신당10구역",
         "area": "중구",
+        "group": "신당",
         "stage": "신당10 재개발",
         "budgets": [
           "10to15"
@@ -2526,6 +2619,7 @@
       {
         "name": "노고산동 재개발",
         "area": "마포구",
+        "group": "노고산",
         "stage": "신촌역 초역세권",
         "budgets": [
           "10to15"
@@ -2553,6 +2647,7 @@
       {
         "name": "상도15구역",
         "area": "동작구",
+        "group": "상도",
         "stage": "신통 · 사업시행인가 예정",
         "budgets": [
           "5to10"
@@ -2580,6 +2675,7 @@
       {
         "name": "중곡동 D2구역",
         "area": "광진구",
+        "group": "중곡",
         "stage": "광진 재개발",
         "budgets": [
           "5to10"
@@ -2606,6 +2702,7 @@
       {
         "name": "중곡동 C3구역",
         "area": "광진구",
+        "group": "중곡",
         "stage": "광진 재개발",
         "budgets": [
           "5to10"
@@ -2632,6 +2729,7 @@
       {
         "name": "남산2구역",
         "area": "용산구",
+        "group": "남산",
         "stage": "용산 재개발",
         "budgets": [
           "5to10"
@@ -2658,6 +2756,7 @@
       {
         "name": "당인동15-22구역",
         "area": "마포구",
+        "group": "당인",
         "stage": "신통기획",
         "budgets": [
           "5to10"
@@ -2684,6 +2783,7 @@
       {
         "name": "상계2구역",
         "area": "노원구",
+        "group": "상계",
         "stage": "관리처분인가 고시",
         "budgets": [
           "2to5"
@@ -2710,6 +2810,7 @@
       {
         "name": "창신9구역",
         "area": "종로구",
+        "group": "창신",
         "stage": "조합설립 인가 신청 중",
         "budgets": [
           "2to5"
@@ -2737,6 +2838,7 @@
       {
         "name": "성북2구역",
         "area": "성북구",
+        "group": "성북",
         "stage": "테라스하우스 재개발",
         "budgets": [
           "2to5"
@@ -2763,6 +2865,7 @@
       {
         "name": "상계5구역",
         "area": "노원구",
+        "group": "상계",
         "stage": "무허가(뚜껑) 매물",
         "budgets": [
           "2to5"
@@ -2790,6 +2893,7 @@
       {
         "name": "압구정 1·3·4·5구역 재건축",
         "area": "강남구",
+        "group": "압구정",
         "stage": "정비구역 / 조합",
         "budgets": [
           "over40"
@@ -2817,6 +2921,7 @@
       {
         "name": "여의도시범 재건축",
         "area": "영등포구",
+        "group": "여의도",
         "stage": "재건축",
         "budgets": [
           "over40"
@@ -2844,6 +2949,7 @@
       {
         "name": "은마아파트 재건축",
         "area": "강남구",
+        "group": "은마",
         "stage": "재건축",
         "budgets": [
           "30to40"
@@ -2871,6 +2977,7 @@
       {
         "name": "목동 7·9단지 재건축",
         "area": "양천구",
+        "group": "목동",
         "stage": "재건축",
         "budgets": [
           "30to40"
@@ -2898,6 +3005,7 @@
       {
         "name": "방배 5·15구역 재건축",
         "area": "서초구",
+        "group": "방배",
         "stage": "재건축 입주권",
         "budgets": [
           "30to40"
@@ -2925,6 +3033,7 @@
       {
         "name": "한남2구역",
         "area": "용산구",
+        "group": "한남",
         "stage": "한남뉴타운 재개발",
         "budgets": [
           "30to40"
@@ -2952,6 +3061,7 @@
       {
         "name": "흑석9구역",
         "area": "동작구",
+        "group": "흑석",
         "stage": "흑석뉴타운 84 입주권",
         "budgets": [
           "30to40"
@@ -2980,6 +3090,7 @@
       {
         "name": "방배 13·14구역 재건축",
         "area": "서초구",
+        "group": "방배",
         "stage": "재건축 입주권",
         "budgets": [
           "20to30"
@@ -3007,6 +3118,7 @@
       {
         "name": "잠실 미성·크로바 재건축",
         "area": "송파구",
+        "group": "잠실",
         "stage": "재건축",
         "budgets": [
           "20to30"
@@ -3034,6 +3146,7 @@
       {
         "name": "흑석11구역",
         "area": "동작구",
+        "group": "흑석",
         "stage": "촉진 재개발",
         "budgets": [
           "20to30"
@@ -3062,6 +3175,7 @@
       {
         "name": "신길2구역",
         "area": "영등포구",
+        "group": "신길",
         "stage": "공공재개발 · 조합원 분양신청",
         "budgets": [
           "20to30"
@@ -3089,6 +3203,7 @@
       {
         "name": "응봉1구역",
         "area": "성동구",
+        "group": "응봉",
         "stage": "단독주택 재개발",
         "budgets": [
           "15to20"
@@ -3116,6 +3231,7 @@
       {
         "name": "한남1구역",
         "area": "용산구",
+        "group": "한남",
         "stage": "한남뉴타운 재개발",
         "budgets": [
           "15to20"
@@ -3143,6 +3259,7 @@
       {
         "name": "노량진동 모아타운 3차",
         "area": "동작구",
+        "group": "노량진",
         "stage": "모아타운 3차",
         "budgets": [
           "10to15"
@@ -3171,6 +3288,7 @@
       {
         "name": "청파2구역",
         "area": "용산구",
+        "group": "청파",
         "stage": "신통기획",
         "budgets": [
           "5to10"
@@ -3198,6 +3316,7 @@
       {
         "name": "공덕8구역",
         "area": "마포구",
+        "group": "공덕",
         "stage": "신통기획 1차",
         "budgets": [
           "5to10"
@@ -3225,6 +3344,7 @@
       {
         "name": "봉천14구역",
         "area": "관악구",
+        "group": "봉천",
         "stage": "재개발",
         "budgets": [
           "5to10"
@@ -3252,6 +3372,7 @@
       {
         "name": "신림1구역",
         "area": "관악구",
+        "group": "신림",
         "stage": "분양신청 · 4,185세대",
         "budgets": [
           "2to5"
@@ -3279,6 +3400,7 @@
       {
         "name": "장위12구역",
         "area": "성북구",
+        "group": "장위",
         "stage": "성북 재개발",
         "budgets": [
           "2to5"
@@ -3306,6 +3428,7 @@
       {
         "name": "신정역세권 재개발",
         "area": "양천구",
+        "group": "신정",
         "stage": "동의율 75% 이상",
         "budgets": [
           "2to5"
@@ -3329,6 +3452,34 @@
         "phone": "010-7258-4474",
         "phoneLabel": "담당자 직통 전화 · 010-7258-4474",
         "jaegebalUrl": "https://jaeview.com/map?zone=%EC%8B%A0%EC%A0%95%EC%97%AD%EC%84%B8%EA%B6%8C"
+      },
+      {
+        "name": "전농8구역",
+        "area": "동대문구",
+        "group": "전농",
+        "stage": "사업시행인가 공람",
+        "budgets": [
+          "10to15"
+        ],
+        "speed": [
+          "fast",
+          "mid",
+          "any"
+        ],
+        "liveNoOk": false,
+        "multiOk": false,
+        "minB": 10.6,
+        "pool": "recent",
+        "basis": "initial",
+        "point": "<strong>초투 10.6억부터</strong> <span class=\"zp-f\">· 1,728세대</span> <span class=\"zp-f\">· 사업시행인가 공람</span>",
+        "tags": [
+          "초투 10.6억",
+          "1,728세대",
+          "롯데건설"
+        ],
+        "phone": "010-6563-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-6563-4474",
+        "jaegebalUrl": "https://jaeview.com/map?zone=%EC%A0%84%EB%86%8D8"
       }
     ];
 
@@ -3441,33 +3592,144 @@
       }
     };
 
-    const MATCH_LIMIT = 5;
-
-    // 한 풀 안에서 예산·전세끼고 조건으로 거른 뒤, 초투 확인 → 매매가 기준 → 싼 순 → 다주택 → 속도 순으로 우선순위를 정한다.
+    // === TUMI_RANK_START ===
+    // 화면(DOM)·저장소를 건드리지 않는 순수 정렬 로직. 로컬 검증 스크립트가 이 구간만 떼어 그대로 돌린다.
+    const MATCH_LIMIT = 5;   // 결과 카드 5장
+    const EXTRA_LIMIT = 5;   // '조건 더 보기'로 펼칠 6~10위
+    const ROTATE_FROM = 3;   // 1~3위는 정렬 순서 그대로 고정
+    const ROTATE_POOL = 5;   // 4·5위는 4~8위 후보 중에서
+    const ROTATE_SLOTS = 2;
+    const GROUP_CAP = 2;      // 같은 동·생활권(group)은 상위 5장 + '더 보기' 10장 안에 최대 2곳
     const BASIS_RANK = { initial: 0, sale: 1, past: 2 };
 
-    function matchPool(pool) {
-      let list = ZONES.filter(z => z.pool === pool && z.budgets.includes(state.budget));
-      if (state.live === "no") list = list.filter(z => z.liveNoOk);
-      list = list.slice().sort((a, b) => a.minB - b.minB);
-      list.sort((a, b) => (BASIS_RANK[a.basis] || 0) - (BASIS_RANK[b.basis] || 0));
-      if (state.house === "2" || state.house === "1_add") {
-        list.sort((a, b) => (b.multiOk ? 1 : 0) - (a.multiOk ? 1 : 0));
+    // 최근 카페 매물 등록일(fresh) 기준 신선도: 30일 이내 3점 / 90일 이내 2점 / 그 이상 1점 / 없으면 0점
+    function freshScore(zone, nowMs) {
+      const f = zone && zone.fresh;
+      if (!f) return 0;
+      const s = String(f);
+      const t = Date.parse(s.length <= 10 ? s + "T00:00:00+09:00" : s);
+      if (!isFinite(t)) return 0;
+      const days = (nowMs - t) / 86400000;
+      if (days <= 30) return 3;
+      if (days <= 90) return 2;
+      return 1;
+    }
+
+    // 후보: 같은 풀 · 예산 일치 · (전세 끼고면) liveNoOk
+    function filterZones(zones, q) {
+      return zones.filter(z => z.pool === q.pool && z.budgets.includes(q.budget) && (q.live !== "no" || !!z.liveNoOk));
+    }
+
+    // 우선순위: 속도 → 다주택 → 신선도(fresh) → 매매가 기준(basis) → 초투 싼 순.
+    // 동의율·착공 같은 사업 단계(stage) 점수는 넣지 않는다(대표님 지시로 제외).
+    function rankZones(zones, q, nowMs) {
+      const rows = filterZones(zones, q).map((z, i) => ({ z, i }));
+      const wantSpeed = q.speed && q.speed !== "any" ? q.speed : null;
+      const wantMulti = q.house === "2" || q.house === "1_add";
+      rows.sort((a, b) => {
+        if (wantSpeed) {
+          const sa = a.z.speed.includes(wantSpeed) ? 1 : 0;
+          const sb = b.z.speed.includes(wantSpeed) ? 1 : 0;
+          if (sa !== sb) return sb - sa;
+        }
+        if (wantMulti) {
+          const ma = a.z.multiOk ? 1 : 0;
+          const mb = b.z.multiOk ? 1 : 0;
+          if (ma !== mb) return mb - ma;
+        }
+        const fa = freshScore(a.z, nowMs), fb = freshScore(b.z, nowMs);
+        if (fa !== fb) return fb - fa;
+        const ba = BASIS_RANK[a.z.basis] || 0, bb = BASIS_RANK[b.z.basis] || 0;
+        if (ba !== bb) return ba - bb;
+        if (a.z.minB !== b.z.minB) return a.z.minB - b.z.minB;
+        return a.i - b.i;
+      });
+      return rows.map(r => r.z);
+    }
+
+    // 같은 동·생활권(group)은 GROUP_CAP곳까지만 남기고, 3곳째부터는 후보에서 빼 다음 순위로 넘긴다.
+    // (자치구 기준이면 성북구라서 장위·미아가 함께 못 나오니, 동·뉴타운 단위로 막는다)
+    function groupKey(z) { return z.group || z.area; }
+
+    function limitByGroup(ranked, cap) {
+      const counts = {};
+      const out = [];
+      for (const z of ranked) {
+        const g = groupKey(z);
+        const n = counts[g] || 0;
+        if (n >= cap) continue;
+        counts[g] = n + 1;
+        out.push(z);
       }
-      if (state.speed !== "any") {
-        list.sort((a, b) => (b.speed.includes(state.speed) ? 1 : 0) - (a.speed.includes(state.speed) ? 1 : 0));
+      return out;
+    }
+
+    // 세션 시드 결정적 난수(mulberry32) — 같은 시드면 언제나 같은 순서
+    function seededRandom(seed) {
+      let a = (seed >>> 0) || 1;
+      return function() {
+        a = (a + 0x6D2B79F5) >>> 0;
+        let t = a;
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    // 4~8위 후보에서 ROTATE_SLOTS곳을 시드로 뽑아 4·5위에 넣는다(뽑힌 둘은 원래 순위대로 배치)
+    function pickRotated(windowZones, k, seed) {
+      const idx = windowZones.map((_, i) => i);
+      const rnd = seededRandom(seed);
+      for (let i = idx.length - 1; i > 0; i--) {
+        const j = Math.floor(rnd() * (i + 1));
+        const tmp = idx[i]; idx[i] = idx[j]; idx[j] = tmp;
       }
-      return list;
+      return idx.slice(0, k).sort((a, b) => a - b).map(i => windowZones[i]);
+    }
+
+    // 최종 선택: 최근 풀 우선 → 없을 때만 과거 시세. 1~3위 고정 + 4·5위 회전 + 6~10위 '더 보기'
+    function buildSelection(zones, q, seed, nowMs) {
+      const base = { budget: q.budget, house: q.house, live: q.live, speed: q.speed };
+      let pool = "recent";
+      let ranked = rankZones(zones, Object.assign({}, base, { pool: "recent" }), nowMs);
+      if (!ranked.length) {
+        pool = "archive";
+        ranked = rankZones(zones, Object.assign({}, base, { pool: "archive" }), nowMs);
+      }
+      if (!ranked.length) return { pool: "none", top: [], more: [], ranked: [] };
+      const order = limitByGroup(ranked, GROUP_CAP);
+      const fixed = order.slice(0, ROTATE_FROM);
+      const rotated = pickRotated(order.slice(ROTATE_FROM, ROTATE_FROM + ROTATE_POOL), ROTATE_SLOTS, seed);
+      const top = fixed.concat(rotated).slice(0, MATCH_LIMIT);
+      const shown = new Set(top);
+      const more = order.filter(z => !shown.has(z)).slice(0, EXTRA_LIMIT);
+      return { pool, top, more, ranked };
+    }
+    // === TUMI_RANK_END ===
+
+    // 세션 시드: 한 번의 방문 안에서는 새로고침해도 유지, 새 방문이면 새로 뽑힌다
+    const ROTATE_SEED_KEY = "tumiRotationSeed_v1";
+    let rotationSeedMemory = 0;
+
+    function getRotationSeed() {
+      try {
+        let v = sessionStorage.getItem(ROTATE_SEED_KEY);
+        if (!v) {
+          v = String(Math.floor(Math.random() * 4294967296));
+          sessionStorage.setItem(ROTATE_SEED_KEY, v);
+        }
+        const n = parseInt(v, 10);
+        if (isFinite(n) && n > 0) return n;
+      } catch (e) {}
+      if (!rotationSeedMemory) rotationSeedMemory = 1 + Math.floor(Math.random() * 4294967295);
+      return rotationSeedMemory;
     }
 
     // 1순위는 최근 2개월 카페 매물(pool: "recent").
     // 최근 풀에서 한 건도 안 걸릴 때만 2개월이 지난 과거 시세(pool: "archive")로 후순위 추천한다.
     function getMatchedZones() {
-      const recent = matchPool("recent");
-      if (recent.length) return { pool: "recent", zones: recent.slice(0, MATCH_LIMIT) };
-      const archive = matchPool("archive");
-      if (archive.length) return { pool: "archive", zones: archive.slice(0, MATCH_LIMIT) };
-      return { pool: "none", zones: [] };
+      const sel = buildSelection(ZONES, state, getRotationSeed(), Date.now());
+      return { pool: sel.pool, zones: sel.top, more: sel.more };
     }
 
     function getNextBudgetZones(excludeNames, pool) {
@@ -3610,6 +3872,41 @@
         : "복사가 안 됐어요. 주소창의 링크를 복사해 주세요");
     };
 
+    // 구역 카드 1장 — 상위 5곳과 '더 보기' 6~10위가 같은 마크업을 쓴다
+    function zoneCardHtml(z, budgetLabel) {
+      return `
+          <div class="zone-card">
+            <div class="zone-top">
+              <div>
+                <div class="zone-area">${z.area}</div>
+                <h2 class="zone-name">${z.name}</h2>
+              </div>
+              <span class="zone-stage">${z.stage}</span>
+            </div>
+            <p class="zone-point">${z.point}</p>
+            <div class="zone-actions">
+              <a href="tel:${z.phone}" class="zone-call-btn" onclick="trackEvent('cta_call', { budget: '${budgetLabel}', zones: '${z.name}', phone: '${z.phone}' })">
+                📞 ${z.phoneLabel}
+              </a>
+              <a href="${getJaegebalUrl(z)}" target="_blank" rel="noopener" class="zone-map-btn" onclick="trackEvent('map_click', { zones: '${z.name}' })">
+                📍 입지 보기
+              </a>
+            </div>
+          </div>
+        `;
+    }
+
+    window.toggleMoreZones = function(budgetLabel) {
+      const list = document.getElementById("moreZoneList");
+      const btn = document.getElementById("moreZoneToggle");
+      if (!list || !btn) return;
+      const open = list.classList.toggle("hidden") === false;
+      const total = list.querySelectorAll(".zone-card").length;
+      btn.innerHTML = open ? `조건 맞는 다른 구역 접기 ⌃` : `조건 맞는 다른 구역 ${total}곳 더 보기 ⌄`;
+      trackEvent(open ? "more_zones_open" : "more_zones_close", { budget: budgetLabel, count: total });
+      if (!open) window.scrollTo({ top: Math.max(0, btn.getBoundingClientRect().top + window.scrollY - 80), behavior: "smooth" });
+    };
+
     function renderResult() {
       const budgetLabel = BUDGET_OPTIONS.find(o => o.id === state.budget).label;
       const houseLabel = HOUSE_OPTIONS.find(o => o.id === state.house).label;
@@ -3620,7 +3917,7 @@
       const matched = result.zones;
       const matchedNames = matched.map(m => m.name);
       const isArchive = result.pool === "archive";
-      const moreZones = getNextBudgetZones(matchedNames, result.pool);
+      const moreZones = getNextBudgetZones(matchedNames.concat(result.more.map(z => z.name)), result.pool);
       const moreCount = Math.max(moreZones.length, 3);
       const morePreview = moreZones.slice(0, 2).map(z => z.name.split(" (")[0]).join(", ");
 
@@ -3661,29 +3958,19 @@
         </div>
         ` : ""}
 
-        ${matched.map(z => `
-          <div class="zone-card">
-            <div class="zone-top">
-              <div>
-                <div class="zone-area">${z.area}</div>
-                <h2 class="zone-name">${z.name}</h2>
-              </div>
-              <span class="zone-stage">${z.stage}</span>
-            </div>
-            <p class="zone-point">${z.point}</p>
-            <div class="zone-actions">
-              <a href="tel:${z.phone}" class="zone-call-btn" onclick="trackEvent('cta_call', { budget: '${budgetLabel}', zones: '${z.name}', phone: '${z.phone}' })">
-                📞 ${z.phoneLabel}
-              </a>
-              <a href="${getJaegebalUrl(z)}" target="_blank" rel="noopener" class="zone-map-btn" onclick="trackEvent('map_click', { zones: '${z.name}' })">
-                📍 입지 보기
-              </a>
-            </div>
-          </div>
-        `).join("")}
+        ${matched.map(z => zoneCardHtml(z, budgetLabel)).join("")}
+
+        ${result.more.length ? `
+        <div class="more-toggle-wrap">
+          <button class="btn-more-zones" id="moreZoneToggle" onclick="toggleMoreZones('${budgetLabel}')">조건 맞는 다른 구역 ${result.more.length}곳 더 보기 ⌄</button>
+        </div>
+        <div id="moreZoneList" class="more-list-wrap hidden">
+          ${result.more.map(z => zoneCardHtml(z, budgetLabel)).join("")}
+        </div>
+        ` : ""}
 
         <div class="more-zones-box">
-          <strong>➕ 조건을 조금만 넓히면 유사 구역 ${moreCount}곳이 더 있습니다.</strong>
+          <strong>➕ 예산을 한 단계 넓히면 인접 금액대 구역 ${moreCount}곳이 더 있습니다.</strong>
           ${morePreview ? `<b>${morePreview}</b> 외 비공개 급매까지 전화·신청으로 정확한 리스트를 받아보세요.` : `예산 전후 <b>비공개 급매·인접 구역</b>은 전화·신청으로 받아보세요.`}
         </div>
 
