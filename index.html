@@ -88,8 +88,9 @@
       align-items: center;
       gap: 8px;
       font-weight: 900;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       font-size: 18px;
+      line-height: 1.3;
       color: var(--charcoal);
     }
 
@@ -98,17 +99,19 @@
       color: #fff;
       padding: 3px 8px;
       border-radius: 6px;
-      font-size: 13px;
-      letter-spacing: 0.12em;
+      font-size: 13.5px;
+      letter-spacing: 0.1em;
     }
 
     .header-tag {
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 700;
       color: var(--orange);
       background: var(--orange-soft);
       padding: 4px 10px;
       border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .progress-wrap { padding: 16px 20px 0; }
@@ -116,7 +119,7 @@
     .progress-meta {
       display: flex;
       justify-content: space-between;
-      font-size: 12px;
+      font-size: 13.5px;
       font-weight: 700;
       color: var(--muted);
       margin-bottom: 8px;
@@ -145,7 +148,7 @@
     }
 
     .eyebrow {
-      font-size: 12px;
+      font-size: 13.5px;
       font-weight: 800;
       color: var(--orange);
       letter-spacing: 0.04em;
@@ -154,16 +157,17 @@
 
     h1.step-title {
       margin: 0 0 8px;
-      font-size: 22px;
+      font-size: 23px;
       font-weight: 800;
-      line-height: 1.35;
+      line-height: 1.38;
       letter-spacing: -0.02em;
     }
 
     .step-desc {
       margin: 0 0 22px;
-      font-size: 14px;
+      font-size: 15.5px;
       color: var(--muted);
+      line-height: 1.6;
     }
 
     .grid-2 {
@@ -183,7 +187,7 @@
       border: 1.5px solid var(--border);
       background: var(--surface);
       border-radius: 14px;
-      padding: 16px 14px;
+      padding: 17px 15px;
       text-align: left;
       cursor: pointer;
       transition: all 0.15s ease;
@@ -202,15 +206,15 @@
     }
 
     .opt-title {
-      font-size: 16px;
+      font-size: 17px;
       font-weight: 800;
       letter-spacing: -0.01em;
     }
 
     .opt-sub {
-      font-size: 12px;
+      font-size: 13.5px;
       color: var(--muted);
-      line-height: 1.4;
+      line-height: 1.45;
     }
 
     .opt-btn.selected .opt-sub { color: #9A4200; }
@@ -227,7 +231,7 @@
       border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--surface);
-      font-size: 14px;
+      font-size: 15.5px;
       font-weight: 700;
       color: var(--muted);
       cursor: pointer;
@@ -241,9 +245,9 @@
     }
 
     .chip {
-      font-size: 12px;
+      font-size: 13.5px;
       font-weight: 700;
-      padding: 5px 10px;
+      padding: 6px 11px;
       border-radius: 999px;
       background: #ECE7DF;
       color: var(--charcoal);
@@ -271,13 +275,13 @@
       margin-bottom: 8px;
     }
 
-    .zone-name { font-size: 18px; font-weight: 800; margin: 0; }
-    .zone-area { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .zone-name { font-size: 19.5px; font-weight: 800; margin: 0; line-height: 1.3; }
+    .zone-area { font-size: 13.5px; color: var(--muted); font-weight: 600; }
 
     .zone-stage {
-      font-size: 11px;
+      font-size: 12.5px;
       font-weight: 800;
-      padding: 4px 9px;
+      padding: 5px 10px;
       border-radius: 8px;
       background: var(--orange-soft);
       color: var(--orange);
@@ -285,20 +289,20 @@
     }
 
     .zone-point {
-      font-size: 14px;
+      font-size: 15.5px;
       color: #27272A;
-      margin: 8px 0 10px;
-      line-height: 1.5;
+      margin: 9px 0 11px;
+      line-height: 1.6;
     }
 
     .zone-tags { display: flex; flex-wrap: wrap; gap: 6px; }
 
     .z-tag {
-      font-size: 11px;
+      font-size: 12.5px;
       font-weight: 600;
       color: var(--muted);
       background: #F4F1EC;
-      padding: 4px 8px;
+      padding: 5px 9px;
       border-radius: 6px;
     }
 
@@ -314,7 +318,7 @@
       background: var(--orange-soft);
       border: 1px solid #FFD6B8;
       color: var(--orange);
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 800;
       text-decoration: none;
       transition: transform 0.1s ease;
@@ -324,8 +328,8 @@
     .zone-actions {
       margin-top: 12px;
       display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 8px;
+      grid-template-columns: 1fr;
+      gap: 9px;
     }
 
     .zone-call-btn {
@@ -338,7 +342,7 @@
       border: 1.5px solid #FFD8BF;
       background: var(--orange-soft);
       color: var(--orange);
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 800;
       text-decoration: none;
       transition: background 0.15s;
@@ -358,7 +362,7 @@
       border: 1px solid var(--border);
       background: var(--bg);
       color: var(--charcoal);
-      font-size: 12.5px;
+      font-size: 13.5px;
       font-weight: 700;
       text-decoration: none;
       white-space: nowrap;
@@ -370,16 +374,16 @@
       border-radius: 14px;
       padding: 14px 16px;
       margin: 12px 0;
-      font-size: 13px;
+      font-size: 15px;
       color: var(--charcoal);
-      line-height: 1.55;
+      line-height: 1.65;
     }
 
     .more-zones-box strong {
       display: block;
-      font-size: 14px;
+      font-size: 15.5px;
       color: var(--orange);
-      margin-bottom: 4px;
+      margin-bottom: 5px;
     }
 
     .warning-box {
@@ -388,15 +392,15 @@
       border-radius: 14px;
       padding: 14px 16px;
       margin: 14px 0 18px;
-      font-size: 13px;
+      font-size: 15px;
       color: var(--danger-text);
-      line-height: 1.55;
+      line-height: 1.65;
     }
 
     .warning-box strong {
       display: block;
-      font-size: 14px;
-      margin-bottom: 4px;
+      font-size: 15.5px;
+      margin-bottom: 5px;
     }
 
     .cta-stack {
@@ -416,7 +420,7 @@
       border: none;
       background: var(--orange);
       color: #fff;
-      font-size: 16px;
+      font-size: 17px;
       font-weight: 800;
       text-decoration: none;
       cursor: pointer;
@@ -434,7 +438,7 @@
       border: none;
       background: var(--charcoal);
       color: #fff;
-      font-size: 15px;
+      font-size: 16.5px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -446,7 +450,7 @@
       border: 1px solid var(--border);
       background: transparent;
       color: var(--muted);
-      font-size: 13px;
+      font-size: 15px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -459,15 +463,15 @@
       padding: 18px;
     }
 
-    .lead-box h3 { margin: 0 0 6px; font-size: 16px; font-weight: 800; }
-    .lead-box p { margin: 0 0 14px; font-size: 12px; color: var(--muted); }
+    .lead-box h3 { margin: 0 0 7px; font-size: 17.5px; font-weight: 800; }
+    .lead-box p { margin: 0 0 14px; font-size: 14px; line-height: 1.55; color: var(--muted); }
 
     .input {
       width: 100%;
       padding: 13px 14px;
       border-radius: 10px;
       border: 1px solid var(--border);
-      font-size: 15px;
+      font-size: 16px;
       margin-bottom: 10px;
       background: var(--bg);
     }
@@ -478,14 +482,14 @@
       color: #065F46;
       border-radius: 14px;
       padding: 16px;
-      font-size: 14px;
-      line-height: 1.55;
+      font-size: 15.5px;
+      line-height: 1.65;
       margin-top: 12px;
     }
 
     .footer-note {
       margin-top: 24px;
-      font-size: 11px;
+      font-size: 12.5px;
       color: #8C857B;
       text-align: center;
       line-height: 1.5;
@@ -506,7 +510,7 @@
       border: none;
       background: none;
       color: var(--muted);
-      font-size: 12.5px;
+      font-size: 13.5px;
       font-weight: 700;
       padding: 4px 2px;
       cursor: pointer;
@@ -526,7 +530,7 @@
       border: 1.5px solid #FFD8BF;
       background: var(--orange-soft);
       color: #B23F00;
-      font-size: 15px;
+      font-size: 16.5px;
       font-weight: 800;
       cursor: pointer;
       transition: background 0.15s ease, transform 0.1s ease;
@@ -539,10 +543,10 @@
 
     .share-hint {
       margin-top: 7px;
-      font-size: 11.5px;
+      font-size: 13px;
       color: var(--muted);
       text-align: center;
-      line-height: 1.45;
+      line-height: 1.5;
     }
 
     .toast {
@@ -553,7 +557,7 @@
       max-width: 88vw;
       background: #18181B;
       color: #fff;
-      font-size: 13.5px;
+      font-size: 14.5px;
       font-weight: 700;
       line-height: 1.4;
       padding: 12px 18px;
