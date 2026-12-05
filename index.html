@@ -145,7 +145,7 @@
     }
 
     .main {
-      padding: 14px 20px 20px;
+      padding: 14px 20px 16px;
       flex: 1;
       display: flex;
       flex-direction: column;
@@ -191,7 +191,7 @@
       border: 1.5px solid var(--border);
       background: var(--surface);
       border-radius: 14px;
-      padding: 12px 15px;
+      padding: 11px 15px;
       text-align: left;
       cursor: pointer;
       transition: all 0.15s ease;
@@ -228,7 +228,7 @@
 
     .nav-row {
       margin-top: auto;
-      padding-top: 12px;
+      padding-top: 10px;
       display: flex;
       gap: 10px;
     }
@@ -396,6 +396,10 @@
     .warning-box { margin-top: 10px; font-size: 12.5px; color: #A2958A; }
     .warning-box strong { font-size: 12.5px; color: #8A6A55; }
     .warning-box b { color: #8A6A55; }
+
+    /* 후보가 없을 때만 안내 문구를 살짝 또렷하게 */
+    .more-zones-box.empty-note { font-size: 13.5px; color: #57534E; }
+    .more-zones-box.empty-note strong { display: block; font-size: 13.5px; color: #27272A; margin-bottom: 2px; }
 
     .cta-stack {
       display: flex;
@@ -3643,7 +3647,7 @@
         ` : ""}
 
         ${matched.length === 0 ? `
-        <div class="more-zones-box">
+        <div class="more-zones-box empty-note">
           <strong>조건에 맞는 구역을 바로 찾지 못했어요</strong>
           선택하신 조건 그대로는 지금 추천할 구역이 없습니다. 예산이나 실거주 조건을 한 단계만 바꾸시면 바로 후보가 나옵니다. 아래 상담으로는 비공개 급매 리스트를 받아보실 수 있어요.
         </div>
