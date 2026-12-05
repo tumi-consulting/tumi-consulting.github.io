@@ -14,36 +14,56 @@
 <div id="report">측정 중…</div>
 <div class="row">
   <iframe id="f680" width="375" height="680"></iframe>
-  <iframe id="f2600" width="375" height="2800"></iframe>
+  <iframe id="f2600" width="375" height="2900"></iframe>
 </div>
 <script>
 const SRC = '/index.html?b=10to15&h=0&l=yes&s=mid&qa=1';
+const DRIVER = [
+  '<scr'+'ipt>',
+  '(function(){',
+  '  function pick(txt){',
+  '    var b = [].slice.call(document.querySelectorAll(".opt-btn")).filter(function(x){return x.textContent.replace(/\\s+/g," ").indexOf(txt) >= 0;})[0];',
+  '    if (b) b.click();',
+  '    return !!b;',
+  '  }',
+  '  window.addEventListener("load", function(){',
+  '    pick("10억 ~ 15억 미만");',
+  '    pick("무주택");',
+  '    pick("실거주 가능");',
+  '    pick("중기 핵심");',
+  '  });',
+  '})();',
+  '</scr'+'ipt>'
+].join('\n');
+
 fetch(SRC, {cache:'no-store'}).then(r => r.text()).then(html => {
-  const stub = '<scr'+'ipt>window.fetch=function(){return Promise.resolve(new Response("{}"))};if(navigator.sendBeacon)navigator.sendBeacon=function(){return true};try{history.replaceState(null,"","/index.html?b=10to15&h=0&l=yes&s=mid&qa=1");}catch(e){}</scr'+'ipt>';
-  const doc = html.replace('<head>', '<head>'+stub);
+  const stub = '<scr'+'ipt>window.fetch=function(){return Promise.resolve(new Response("{}"))};if(navigator.sendBeacon)navigator.sendBeacon=function(){return true};</scr'+'ipt>';
+  const doc = html.replace('<head>', '<head>' + stub).replace('</body>', DRIVER + '</body>');
   const ids = ['f680','f2600'];
   const out = [];
   ids.forEach(id => {
     const f = document.getElementById(id);
     f.onload = () => {
-      try {
-        const d = f.contentDocument, w = f.contentWindow;
-        const cards = [...d.querySelectorAll('.zone-card')];
-        out.push(id + '  innerWidth=' + w.innerWidth + '  docScrollW=' + d.documentElement.scrollWidth + '  docClientW=' + d.documentElement.clientWidth + '  bodyScrollW=' + d.body.scrollWidth + '  cards=' + cards.length);
-        cards.forEach((c, i) => {
-          const a = c.querySelector('a[href^="tel:"]');
-          const r = c.getBoundingClientRect();
-          const ar = a ? a.getBoundingClientRect() : null;
-          out.push('  ' + (i+1) + '. ' + c.querySelector('h2').textContent
-            + '  cardW=' + Math.round(r.width) + ' cardRight=' + Math.round(r.right)
-            + (ar ? '  telW=' + Math.round(ar.width) + ' telRight=' + Math.round(ar.right) + '  ' + a.textContent.trim() : '  NO_TEL'));
-        });
-        const over = [...d.querySelectorAll('.app, .zone-card, .zone-card *')]
-          .filter(e => e.getBoundingClientRect().right > w.innerWidth + 0.5)
-          .map(e => e.tagName + '.' + (e.className || ''));
-        out.push('  overflow over 375px: ' + (over.length ? over.join(', ') : 'none'));
-      } catch (e) { out.push(id + ' ERR ' + e); }
-      document.getElementById('report').textContent = out.join('\n');
+      setTimeout(() => {
+        try {
+          const d = f.contentDocument, w = f.contentWindow;
+          const cards = [...d.querySelectorAll('.zone-card')];
+          out.push(id + '  innerWidth=' + w.innerWidth + '  docScrollW=' + d.documentElement.scrollWidth + '  docClientW=' + d.documentElement.clientWidth + '  bodyScrollW=' + d.body.scrollWidth + '  cards=' + cards.length);
+          cards.forEach((c, i) => {
+            const a = c.querySelector('a[href^="tel:"]');
+            const r = c.getBoundingClientRect();
+            const ar = a ? a.getBoundingClientRect() : null;
+            out.push('  ' + (i+1) + '. ' + c.querySelector('h2').textContent
+              + '  cardW=' + Math.round(r.width) + ' cardRight=' + Math.round(r.right)
+              + (ar ? '  telW=' + Math.round(ar.width) + ' telRight=' + Math.round(ar.right) + '  ' + a.textContent.trim() : '  NO_TEL'));
+          });
+          const over = [...d.querySelectorAll('.app, .zone-card, .zone-card *')]
+            .filter(e => e.getBoundingClientRect().right > w.innerWidth + 0.5)
+            .map(e => e.tagName + '.' + (e.className || ''));
+          out.push('  overflow over 375px: ' + (over.length ? over.join(', ') : 'none'));
+        } catch (e) { out.push(id + ' ERR ' + e); }
+        document.getElementById('report').textContent = out.join('\n');
+      }, 1500);
     };
     f.srcdoc = doc;
   });
