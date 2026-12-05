@@ -337,6 +337,11 @@
       gap: 9px;
     }
 
+    /* 폭이 넓은 화면에서는 전화·입지 버튼을 나란히 */
+    @media (min-width: 421px) {
+      .zone-actions { grid-template-columns: 1fr auto; }
+    }
+
     .zone-call-btn {
       display: flex;
       align-items: center;
