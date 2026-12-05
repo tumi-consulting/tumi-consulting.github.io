@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="robots" content="noindex, nofollow" />
+<title>measure</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #fff; }
+  #f { width: 375px; height: 680px; border: 0; display: block; }
+  #out { position: fixed; left: 390px; top: 0; font: 12px/1.5 monospace; white-space: pre-wrap; max-width: 600px; }
+</style>
+</head>
+<body>
+<iframe id="f" src="/"></iframe>
+<pre id="out">loading</pre>
+<script>
+  const f = document.getElementById('f');
+  const out = document.getElementById('out');
+  function prep() {
+    const d = f.contentDocument, w = f.contentWindow;
+    // 테스트 중 분석 로그가 실제 시트로 전송되지 않도록 fetch 차단 + 스크롤바 폭 제거
+    w.fetch = function () { return Promise.resolve(); };
+    const st = d.createElement('style');
+    st.textContent = '::-webkit-scrollbar{width:0!important;height:0!important;display:none!important}html{scrollbar-width:none}';
+    d.head.appendChild(st);
+  }
+  f.onload = () => { try { prep(); out.textContent = 'ready'; } catch (e) { out.textContent = 'prep error: ' + e; } };
+
+  window.clickIndex = function (idx) {
+    const d = f.contentDocument;
+    const btns = d.querySelectorAll('.opt-btn');
+    if (!btns[idx]) return 'no button';
+    btns[idx].click();
+    return 'clicked ' + btns[idx].innerText.replace(/\n/g, ' / ');
+  };
+
+  window.measure = function () {
+    const d = f.contentDocument, w = f.contentWindow;
+    const r = sel => { const e = d.querySelector(sel); if (!e) return null; const b = e.getBoundingClientRect(); return { top: Math.round(b.top), bottom: Math.round(b.bottom), height: Math.round(b.height) }; };
+    return JSON.stringify({
+      viewport: w.innerWidth + 'x' + w.innerHeight,
+      dpr: w.devicePixelRatio,
+      docScrollHeight: d.documentElement.scrollHeight,
+      docInnerHeight: w.innerHeight,
+      header: r('.header'),
+      title: r('h1.step-title'),
+      desc: r('.step-desc'),
+      options: [...d.querySelectorAll('.opt-btn')].map(e => { const b = e.getBoundingClientRect(); return Math.round(b.top) + '-' + Math.round(b.bottom); }),
+      back: r('.btn-back'),
+      firstCard: r('.zone-card'),
+      share: r('.share-wrap'),
+      ctaPrimary: r('.btn-primary'),
+      lead: r('.lead-box'),
+      exit: r('.cta-exit')
+    }, null, 1);
+  };
+
+  window.scrollToY = function (y) { f.contentWindow.scrollTo(0, y); return 'scrolled'; };
+</script>
+</body>
+</html>
