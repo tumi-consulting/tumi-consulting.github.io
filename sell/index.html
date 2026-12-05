@@ -625,6 +625,14 @@
       return out;
     }
 
+    // 직통 담당자로 연결할 최대 직선거리 — 5.0km를 넘으면 인근 담당자 대신 대표전화
+    const MAX_NEAR_M = 5000;
+
+    // 5km 밖일 때 붙이는 대표전화 카드
+    function repZoneFor(d) {
+      return { name: "투미 매도 접수 대표전화", area: d.gu, phone: REP_PHONE, lat: d.lat, lng: d.lng, key: "rep" };
+    }
+
     // 동 하나로 담당자 행 만들기
     function dongState(d, q) {
       const inDong = ZONE_KEYS.filter(function (z) { return z.dong === d.base; });
@@ -642,13 +650,14 @@
         return { kind: "dong", rows: rows, dong: d, q: q };
       }
       const near = nearestZone(d);
+      const nearOk = near && near.distance <= MAX_NEAR_M;
       if (inDong.length) {
         const rows = [{ zone: inDong[0], repOnly: true }];
-        if (near) rows.push({ zone: near.zone, distance: near.distance });
+        if (nearOk) rows.push({ zone: near.zone, distance: near.distance });
         return { kind: "dong", rows: rows, dong: d, q: q };
       }
-      if (near) return { kind: "near", rows: [{ zone: near.zone, distance: near.distance }], dong: d, q: q };
-      return { kind: "none", q: q };
+      if (nearOk) return { kind: "near", rows: [{ zone: near.zone, distance: near.distance }], dong: d, q: q };
+      return { kind: "near", rows: [{ zone: repZoneFor(d), far: true, distance: near ? near.distance : null }], dong: d, q: q };
     }
 
     function matchZones(variants, gu) {
@@ -788,7 +797,7 @@
               '<li>구역명 — <strong>사당15</strong>, <strong>한남4</strong>, <strong>전농8</strong></li>' +
               '<li>동 이름 — <strong>장위동 빌라</strong>, <strong>구로동 단독</strong></li>' +
             '</ul>' +
-            '<div class="zc-meta" style="margin-top:8px">투미 구역이 없는 동네는 가장 가까운 구역 담당자로 연결됩니다.</div>' +
+            '<div class="zc-meta" style="margin-top:8px">투미 구역이 없는 동네는 가장 가까운 구역 담당자로 연결되고, 5km 넘게 떨어져 있으면 투미 대표전화로 연결됩니다.</div>' +
           '</div>';
         return;
       }
@@ -847,7 +856,10 @@
         let html = shown.map(function (r, i) {
           const isRep = r.zone.phone === REP_PHONE;
           let label, meta;
-          if (r.repOnly || (isRep && r.count)) {
+          if (r.far) {
+            label = "투미 매도 접수 대표전화";
+            meta = d.gu + " " + d.query + " 기준 · 5km 안에 담당 구역이 없어 대표전화로 연결됩니다";
+          } else if (r.repOnly || (isRep && r.count)) {
             label = r.zone.name + " 담당자";
             meta = d.gu + " " + d.query + " · 투미 대표전화로 연결됩니다";
           } else if (r.distance != null) {
@@ -984,8 +996,9 @@
         ? (s.rows[0].zone ? s.rows[0].zone.phone : s.rows[0].phone)
         : REP_PHONE;
       const callLabel = (s.rows && s.rows[0] && s.rows[0].zone)
-        ? s.rows[0].zone.name + " 담당자"
+        ? (s.rows[0].far ? "투미 매도 접수 대표전화" : s.rows[0].zone.name + " 담당자")
         : "투미 대표전화";
+      const callSuffix = (s.rows && s.rows[0] && s.rows[0].far) ? "로" : "에게";
 
       leadForm.hidden = true;
       doneBox.hidden = false;
@@ -999,7 +1012,7 @@
           '<div><b>메모</b>' + esc(memo || "(메모 없음)") + '</div>' +
           '<div><b>연결 담당</b>' + esc(link) + '</div>' +
         '</div>' +
-        '<a class="btn-call" href="' + telHref(callPhone) + '">📞 ' + esc(callLabel) + '에게 바로 전화</a>' +
+        '<a class="btn-call" href="' + telHref(callPhone) + '">📞 ' + esc(callLabel) + callSuffix + ' 바로 전화</a>' +
         '<button class="btn-ghost" type="button" id="againBtn">다른 매물 접수하기</button>';
       document.getElementById("againBtn").addEventListener("click", function () {
         doneBox.hidden = true;
