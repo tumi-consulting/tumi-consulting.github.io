@@ -3701,7 +3701,7 @@
     const GROUP_CAP = 2;      // 같은 동·생활권(group)은 상위 5장 + '더 보기' 10장 안에 최대 2곳
     const BASIS_RANK = { initial: 0, sale: 1, past: 2 };
 
-    // 최근 카페 매물 등록일(fresh) 기준 신선도: 30일 이내 3점 / 90일 이내 2점 / 그 이상 1점 / 없으면 0점
+    // 최근 카페 매물 등록일(fresh) 기준 신선도: 20일 이내 3점 / 90일 이내 2점 / 그 이상 1점 / 없으면 0점
     function freshScore(zone, nowMs) {
       const f = zone && zone.fresh;
       if (!f) return 0;
@@ -3709,12 +3709,12 @@
       const t = Date.parse(s.length <= 10 ? s + "T00:00:00+09:00" : s);
       if (!isFinite(t)) return 0;
       const days = (nowMs - t) / 86400000;
-      if (days <= 30) return 3;
+      if (days <= 20) return 3;
       if (days <= 90) return 2;
       return 1;
     }
 
-    // 같은 신선도 밴드 안에서는 실제 매물일이 최신인 구역이 먼저 오게 한다(값이 없으면 맨 뒤).
+    // 같은 신선도 밴드·같은 가격에서도 순서가 같으면 매물일이 최신인 구역을 먼저 둔다(값이 없으면 맨 뒤).
     function freshStamp(zone) {
       const f = zone && zone.fresh;
       if (!f) return -Infinity;
@@ -3728,7 +3728,8 @@
       return zones.filter(z => z.pool === q.pool && z.budgets.includes(q.budget) && (q.live !== "no" || !!z.liveNoOk));
     }
 
-    // 우선순위: 속도 → 다주택 → 신선도 밴드(3/2/1/0) → 같은 밴드 안 매물일 최신순 → 매매가 기준(basis) → 초투 싼 순.
+    // 우선순위: 속도 → 다주택 → 신선도 밴드(3/2/1/0) → 매매가 기준(basis) → 초투 싼 순 → 같은 값이면 매물일 최신순.
+    // 같은 신선도 밴드 안에서는 가격(싼 순)을 먼저 보고, 가격까지 같을 때만 매물일이 최신인 쪽을 올린다.
     // 동의율·착공 같은 사업 단계(stage) 점수는 넣지 않는다(대표님 지시로 제외).
     function rankZones(zones, q, nowMs) {
       const rows = filterZones(zones, q).map((z, i) => ({ z, i }));
@@ -3747,11 +3748,11 @@
         }
         const fa = freshScore(a.z, nowMs), fb = freshScore(b.z, nowMs);
         if (fa !== fb) return fb - fa;
-        const da = freshStamp(a.z), db = freshStamp(b.z);
-        if (da !== db) return db - da;
         const ba = BASIS_RANK[a.z.basis] || 0, bb = BASIS_RANK[b.z.basis] || 0;
         if (ba !== bb) return ba - bb;
         if (a.z.minB !== b.z.minB) return a.z.minB - b.z.minB;
+        const da = freshStamp(a.z), db = freshStamp(b.z);
+        if (da !== db) return db - da;
         return a.i - b.i;
       });
       return rows.map(r => r.z);
