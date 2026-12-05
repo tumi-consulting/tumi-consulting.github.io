@@ -401,6 +401,7 @@
         date: now.toISOString().slice(0, 10),
         source: UTM_SOURCE,
         device: DEVICE,
+        page: "sell",
         event: eventType,
         ...payload
       };
@@ -1014,7 +1015,7 @@
       doneBox.scrollIntoView({ behavior: "smooth", block: "center" });
     });
 
-    trackEvent("page_view");
+    trackEvent("sell_page_view");
     analyze("");
   </script>
 </body>
