@@ -460,6 +460,18 @@
       cursor: pointer;
     }
 
+    /* 결과 하단 이전/처음 버튼: 좁은 화면에서는 한 줄씩 쌓아 2줄 깨짐 방지 */
+    .cta-exit {
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .cta-exit .btn-ghost { white-space: nowrap; padding: 13px 10px; }
+    @media (max-width: 420px) {
+      .cta-exit { grid-template-columns: 1fr; }
+    }
+
     .lead-box {
       margin-top: 14px;
       background: var(--surface);
@@ -3695,7 +3707,7 @@
           </button>
         </div>
 
-        <div class="cta-stack" style="margin-top: 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+        <div class="cta-exit">
           <button class="btn-ghost" onclick="goBack()">
             ← 이전 질문으로
           </button>
