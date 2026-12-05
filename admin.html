@@ -297,6 +297,49 @@
     .b-view { background: #F3F4F6; color: #4B5563; }
 
     .hidden { display: none; }
+
+    /* 유입경로별 주소 패널 */
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .panel-head .panel-sub { margin: 0; }
+    .panel-head .btn-sm { flex: none; white-space: nowrap; }
+    .link-row {
+      display: grid;
+      grid-template-columns: max-content minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      border-top: 1px solid var(--border);
+    }
+    .link-row:first-child { border-top: 0; }
+    .link-ch { font-size: 12.5px; font-weight: 800; }
+    .link-url {
+      min-width: 0;
+      overflow-x: auto;
+      white-space: nowrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      color: var(--muted);
+      background: #FAF8F4;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 8px;
+      scrollbar-width: none;
+    }
+    .link-url::-webkit-scrollbar { display: none; }
+    .btn-sm.copied { background: var(--green-soft); color: var(--green); border-color: #A7F3D0; }
+    @media (max-width: 560px) {
+      .link-row {
+        grid-template-columns: minmax(0, 1fr) auto;
+        row-gap: 6px;
+      }
+      .link-ch { grid-column: 1 / -1; }
+    }
   </style>
 </head>
 <body>
@@ -340,6 +383,18 @@
 
     <!-- KPI 6종 -->
     <div class="kpi-grid" id="kpiGrid"></div>
+
+    <!-- 유입경로별 주소 -->
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>🔗 유입경로별 주소</h2>
+          <p class="panel-sub">채널마다 이 링크를 써야 통계에서 따로 잡힙니다.</p>
+        </div>
+        <button class="btn-sm" type="button" onclick="copyAllLinks(this)">전체 복사</button>
+      </div>
+      <div id="linkRows"></div>
+    </div>
 
     <!-- 일별 추이 + 단계별 이탈 퍼널 -->
     <div class="grid-2">
@@ -901,6 +956,83 @@
         `;
       }).join("") : `<tr><td colspan="6" style="text-align:center;color:#999;">표시할 내역이 없습니다.</td></tr>`;
     }
+
+    // ---- 유입경로별 주소 (복사 패널) ----
+    const LINK_ROWS = [
+      ["스레드", "https://tumi-consulting.github.io/?utm_source=threads"],
+      ["인스타그램", "https://tumi-consulting.github.io/?utm_source=instagram"],
+      ["네이버 블로그", "https://tumi-consulting.github.io/?utm_source=blog"],
+      ["유튜브 (투미TV)", "https://tumi-consulting.github.io/?utm_source=tumitv"],
+      ["오프라인 QR (명함·포스터)", "https://tumi-consulting.github.io/?utm_source=qr_offline"],
+      ["태그 없이 (기본)", "https://tumi-consulting.github.io/"]
+    ];
+
+    function renderLinkRows() {
+      const el = document.getElementById("linkRows");
+      if (!el) return;
+      el.innerHTML = LINK_ROWS.map(function (row) {
+        return '<div class="link-row">' +
+          '<span class="link-ch">' + row[0] + '</span>' +
+          '<div class="link-url" title="' + row[1] + '">' + row[1] + '</div>' +
+          '<button class="btn-sm" type="button" data-url="' + row[1] + '" onclick="copyLink(this)">복사</button>' +
+          '</div>';
+      }).join("");
+    }
+
+    function legacyCopyText(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-1000px";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text).then(
+          function () { return true; },
+          function () { return legacyCopyText(text); }
+        );
+      }
+      return Promise.resolve(legacyCopyText(text));
+    }
+
+    function flashCopied(btn) {
+      if (!btn) return;
+      if (!btn.getAttribute("data-label")) btn.setAttribute("data-label", btn.textContent);
+      btn.textContent = "복사됨 ✓";
+      btn.classList.add("copied");
+      clearTimeout(btn._copyTimer);
+      btn._copyTimer = setTimeout(function () {
+        btn.textContent = btn.getAttribute("data-label");
+        btn.classList.remove("copied");
+      }, 1500);
+    }
+
+    function copyLink(btn) {
+      copyText(btn.getAttribute("data-url") || "").then(function (ok) {
+        if (ok) flashCopied(btn);
+        else alert("복사에 실패했습니다. 주소창의 URL을 직접 복사해 주세요.");
+      });
+    }
+
+    function copyAllLinks(btn) {
+      const text = LINK_ROWS.map(function (row) { return row[0] + "  " + row[1]; }).join("\n");
+      copyText(text).then(function (ok) {
+        if (ok) flashCopied(btn);
+        else alert("복사에 실패했습니다. 각 줄의 [복사] 버튼을 눌러 주세요.");
+      });
+    }
+
+    renderLinkRows();
 
     function exportCSV() {
       const logs = getAllLogs();
