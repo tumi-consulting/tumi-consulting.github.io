@@ -3695,9 +3695,10 @@
     // 화면(DOM)·저장소를 건드리지 않는 순수 정렬 로직. 로컬 검증 스크립트가 이 구간만 떼어 그대로 돌린다.
     const MATCH_LIMIT = 5;   // 결과 카드 5장
     const EXTRA_LIMIT = 5;   // '조건 더 보기'로 펼칠 6~10위
-    const ROTATE_FROM = 3;   // 1~3위는 정렬 순서 그대로 고정
-    const ROTATE_POOL = 5;   // 4·5위는 4~8위 후보 중에서
-    const ROTATE_SLOTS = 2;
+    const FIXED_HEAD = 2;    // 1·2번 = 정렬(싼 순) 상위 2곳 고정
+    const FIXED_TAIL = 2;    // 6·7번(더 보기 첫 2곳) = 아직 안 뽑힌 것 중 정렬 상위 2곳
+    const ROTATE_SLOTS = 6;  // 3·4·5번 + 8·9·10번 = 가격 무관 시드 랜덤
+    const FRESH_BAND_DAYS = 20; // 회전 풀 우선순위: 최근 20일 이내 구역 먼저
     const GROUP_CAP = 2;      // 같은 동·생활권(group)은 상위 5장 + '더 보기' 10장 안에 최대 2곳
     const BASIS_RANK = { initial: 0, sale: 1, past: 2 };
 
@@ -3709,7 +3710,7 @@
       const t = Date.parse(s.length <= 10 ? s + "T00:00:00+09:00" : s);
       if (!isFinite(t)) return 0;
       const days = (nowMs - t) / 86400000;
-      if (days <= 20) return 3;
+      if (days <= FRESH_BAND_DAYS) return 3;
       if (days <= 90) return 2;
       return 1;
     }
@@ -3787,18 +3788,27 @@
       };
     }
 
-    // 4~8위 후보에서 ROTATE_SLOTS곳을 시드로 뽑아 4·5위에 넣는다(뽑힌 둘은 원래 순위대로 배치)
-    function pickRotated(windowZones, k, seed) {
-      const idx = windowZones.map((_, i) => i);
-      const rnd = seededRandom(seed);
-      for (let i = idx.length - 1; i > 0; i--) {
-        const j = Math.floor(rnd() * (i + 1));
-        const tmp = idx[i]; idx[i] = idx[j]; idx[j] = tmp;
-      }
-      return idx.slice(0, k).sort((a, b) => a - b).map(i => windowZones[i]);
+    // 회전 풀 우선순위 판정: fresh(최근 카페 매물 등록일)가 days일 이내인가
+    function isWithinFreshBand(zone, nowMs, days) {
+      const t = freshStamp(zone);
+      if (!isFinite(t)) return false;
+      return (nowMs - t) / 86400000 <= days;
     }
 
-    // 최종 선택: 최근 풀 우선 → 없을 때만 과거 시세. 1~3위 고정 + 4·5위 회전 + 6~10위 '더 보기'
+    // 시드 하나로 순서를 섞는다(Fisher-Yates). rng는 시드에서 만든 결정적 난수라 같은 시드면 어디서나 같은 결과.
+    function seededShuffle(arr, rng) {
+      const out = arr.slice();
+      for (let i = out.length - 1; i > 0; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        const tmp = out[i]; out[i] = out[j]; out[j] = tmp;
+      }
+      return out;
+    }
+
+    // 최종 선택: 최근 풀 우선 → 없을 때만 과거 시세.
+    // 1·2번 = 정렬 상위 2곳 고정 → 3·4·5번 = 회전 → 6·7번 = 아직 안 뽑힌 것 중 정렬 상위 2곳 → 8·9·10번 = 회전.
+    // 회전은 가격 순서를 쓰지 않고 20일 이내 후보를 먼저, 모자랄 때만 20일 초과 후보로 채운다.
+    // 같은 동·생활권(group)은 10장 전체에서 GROUP_CAP곳까지.
     function buildSelection(zones, q, seed, nowMs) {
       const base = { budget: q.budget, house: q.house, live: q.live, speed: q.speed };
       let pool = "recent";
@@ -3807,32 +3817,83 @@
         pool = "archive";
         ranked = rankZones(zones, Object.assign({}, base, { pool: "archive" }), nowMs);
       }
-      if (!ranked.length) return { pool: "none", top: [], more: [], ranked: [] };
-      const order = limitByGroup(ranked, GROUP_CAP);
-      const fixed = order.slice(0, ROTATE_FROM);
-      const rotated = pickRotated(order.slice(ROTATE_FROM, ROTATE_FROM + ROTATE_POOL), ROTATE_SLOTS, seed);
-      const top = fixed.concat(rotated).slice(0, MATCH_LIMIT);
-      const shown = new Set(top);
-      const more = order.filter(z => !shown.has(z)).slice(0, EXTRA_LIMIT);
-      return { pool, top, more, ranked };
+      if (!ranked.length) return { pool: "none", top: [], more: [], ranked: [], rotate: { fresh: 0, stale: 0 } };
+
+      const rng = seededRandom(seed);
+      const picked = [];
+      const pickedNames = new Set();
+      const counts = {};
+      const take = (z) => {
+        picked.push(z);
+        pickedNames.add(z.name);
+        const g = groupKey(z);
+        counts[g] = (counts[g] || 0) + 1;
+      };
+      const remain = () => ranked.filter(z => !pickedNames.has(z.name));
+      // 고정 슬롯: 정렬(싼 순) 순서대로, 그룹 캡을 넘는 구역은 건너뛴다.
+      const takeFixed = (k) => {
+        for (const z of remain()) {
+          if (k <= 0) break;
+          const g = groupKey(z);
+          if ((counts[g] || 0) >= GROUP_CAP) continue;
+          take(z);
+          k -= 1;
+        }
+      };
+      takeFixed(FIXED_HEAD);   // 1·2번
+
+      // 회전 풀: 예산을 통과한 후보 전체(정렬 순서·그룹 캡과 무관). 20일 이내 먼저, 그다음 20일 초과.
+      const freshPool = [];
+      const stalePool = [];
+      remain().forEach(z => (isWithinFreshBand(z, nowMs, FRESH_BAND_DAYS) ? freshPool : stalePool).push(z));
+      const rotationOrder = seededShuffle(freshPool, rng).concat(seededShuffle(stalePool, rng));
+      const takeRotation = (k) => {
+        for (const z of rotationOrder) {
+          if (k <= 0) break;
+          if (pickedNames.has(z.name)) continue;
+          const g = groupKey(z);
+          if ((counts[g] || 0) >= GROUP_CAP) continue;
+          take(z);
+          k -= 1;
+        }
+      };
+
+      takeRotation(3);         // 3·4·5번
+      takeFixed(FIXED_TAIL);   // 6·7번
+      takeRotation(ROTATE_SLOTS - 3); // 8·9·10번
+
+      const top = picked.slice(0, MATCH_LIMIT);
+      const more = picked.slice(MATCH_LIMIT, MATCH_LIMIT + EXTRA_LIMIT);
+      return { pool, top, more, ranked, rotate: { fresh: freshPool.length, stale: stalePool.length } };
     }
     // === TUMI_RANK_END ===
 
-    // 세션 시드: 한 번의 방문 안에서는 새로고침해도 유지, 새 방문이면 새로 뽑힌다
+    // 회전 시드: 공유 링크의 r= 값이 있으면 그것, 없으면 이번 방문에서 한 번 뽑아 sessionStorage에 둔다.
+    // (한 번의 방문 안에서는 새로고침해도 같은 카드, 새 방문이면 새로 뽑힌다)
     const ROTATE_SEED_KEY = "tumiRotationSeed_v1";
     let rotationSeedMemory = 0;
 
+    function parseSeed(v) {
+      const n = parseInt(String(v || ""), 10);
+      return isFinite(n) && n > 0 ? n : 0;
+    }
+
     function getRotationSeed() {
       try {
+        const fromUrl = parseSeed(new URLSearchParams(window.location.search).get("r"));
+        if (fromUrl) {
+          sessionStorage.setItem(ROTATE_SEED_KEY, String(fromUrl));
+          return fromUrl;
+        }
         let v = sessionStorage.getItem(ROTATE_SEED_KEY);
         if (!v) {
-          v = String(Math.floor(Math.random() * 4294967296));
+          v = String(Math.floor(Math.random() * 900000) + 100000);
           sessionStorage.setItem(ROTATE_SEED_KEY, v);
         }
-        const n = parseInt(v, 10);
-        if (isFinite(n) && n > 0) return n;
+        const n = parseSeed(v);
+        if (n) return n;
       } catch (e) {}
-      if (!rotationSeedMemory) rotationSeedMemory = 1 + Math.floor(Math.random() * 4294967295);
+      if (!rotationSeedMemory) rotationSeedMemory = Math.floor(Math.random() * 900000) + 100000;
       return rotationSeedMemory;
     }
 
@@ -3892,6 +3953,7 @@
       q.set("h", state.house);
       q.set("l", state.live);
       q.set("s", state.speed);
+      q.set("r", String(getRotationSeed()));
       return url.origin + url.pathname + "?" + q.toString();
     }
 
