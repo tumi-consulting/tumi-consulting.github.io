@@ -546,6 +546,23 @@
       line-height: 1.5;
     }
 
+    .sell-link {
+      display: block;
+      margin-top: 18px;
+      padding: 13px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #FFFFFF;
+      color: #4B5563;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.45;
+      text-align: center;
+      text-decoration: none;
+    }
+    .sell-link b { color: var(--charcoal); font-weight: 800; }
+    .sell-link:hover { border-color: #F5C9A8; background: #FFFAF5; }
+
     .result-top {
       display: flex;
       align-items: center;
@@ -660,6 +677,20 @@
     // ==========================================
     const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbxG18KEo91B99Zt8MP-zMbdKr6M5i751d5BQNwNhwM62ovhdzmzr3yp7y-M4Lq2FoMoQw/exec"; // Google Apps Script 웹앱 (로그 중앙 적재)
     const LOG_STORAGE_KEY = "tumi_diag_logs_v1";
+
+    // 매도 매물 접수(/sell/) 안내 링크 — 현재 UTM 유지
+    function sellLinkHref() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const src = params.get("utm_source") || params.get("src");
+        return "./sell/" + (src ? "?utm_source=" + encodeURIComponent(src) : "");
+      } catch (e) {
+        return "./sell/";
+      }
+    }
+    function sellLinkHtml() {
+      return '<a class="sell-link" href="' + sellLinkHref() + '">🏠 집을 내놓으실 분은 → <b>매도 매물 접수 · 담당자 찾기</b></a>';
+    }
 
     function getUtmSource() {
       const params = new URLSearchParams(window.location.search);
@@ -3623,6 +3654,7 @@
             </button>
           `).join("")}
         </div>
+        ${sellLinkHtml()}
       `;
     }
 
@@ -4178,6 +4210,8 @@
         </div>
 
         <div id="leadDone" class="lead-done hidden"></div>
+
+        ${sellLinkHtml()}
 
         <div class="footer-note">
           투미재개발부동산중개법인(주) · 서울 전지역 재개발·재건축 전문<br/>
