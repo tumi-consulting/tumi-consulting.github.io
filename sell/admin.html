@@ -366,8 +366,9 @@
     .d-bar { width: 30%; background: #D6D1C7; border-radius: 3px 3px 0 0; min-height: 2px; }
     .d-bar.call { background: #FFC08C; }
     .d-bar.lead { background: var(--orange); }
-    .day-lbl { display: flex; gap: 5px; margin-top: 5px; font-size: 10px; color: var(--muted); }
-    .day-lbl span { flex: 1; text-align: center; min-width: 26px; font-variant-numeric: tabular-nums; }
+    .day-lbl { display: flex; gap: 5px; margin-top: 5px; font-size: 10px; color: var(--muted); overflow-x: auto; scrollbar-width: none; }
+    .day-lbl::-webkit-scrollbar { display: none; }
+    .day-lbl span { flex: 1; text-align: center; min-width: 26px; font-variant-numeric: tabular-nums; white-space: nowrap; }
     .legend { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; font-size: 11px; color: var(--muted); font-weight: 600; }
     .legend i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
 
@@ -408,6 +409,7 @@
       .dash { padding: 14px 12px 44px; }
       .title-group h1 { font-size: 20px; }
       .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .kpi-grid > .kpi:last-child { grid-column: 1 / -1; }
       .kpi-val { font-size: 23px; }
       .log-row { grid-template-columns: 64px 74px minmax(0, 1fr); gap: 6px; }
       .log-time { font-size: 11px; }
@@ -415,6 +417,12 @@
       .panel { padding: 14px 13px 12px; }
       .top-actions { width: 100%; }
       .top-actions .btn-sm { flex: 1; text-align: center; }
+      /* 일별 차트가 375px 폭에서도 가로 스크롤 없이 들어가게 */
+      .chart-box { gap: 2px; }
+      .day-col { min-width: 0; }
+      .day-bars { max-width: 100%; }
+      .day-lbl { gap: 2px; font-size: 9px; }
+      .day-lbl span { min-width: 0; }
     }
   </style>
 </head>
@@ -1082,7 +1090,9 @@
       }).join("");
 
       document.getElementById("dailyLabels").innerHTML = days.map(function (d) {
-        return '<span>' + d.key.slice(5).replace("-", "/") + "</span>";
+        var narrow = window.innerWidth < 560;
+        var lbl = narrow ? d.key.slice(8) : d.key.slice(5).replace("-", "/");
+        return '<span>' + lbl + "</span>";
       }).join("");
     }
 
