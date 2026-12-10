@@ -610,6 +610,21 @@
       return SOURCE_LABEL[k] || (k || "직접 방문");
     }
 
+    /* sell_search의 matched 값이 결과 문자열이 아니라 kind인 경우 한국어로 */
+    var KIND_LABEL = {
+      none: "구역·동을 찾지 못함",
+      outside: "서울 외 지역 → 대표전화",
+      empty: "입력 없음",
+      ambiguous: "같은 이름의 동 — 선택 대기",
+      zone: "구역 매칭",
+      dong: "동 매칭",
+      near: "인근 구역 안내"
+    };
+    function matchLabel(m) {
+      var s = String(m || "").trim();
+      return KIND_LABEL[s] || s;
+    }
+
     /* ---------- 잠금 ---------- */
     function unlock() {
       var val = (document.getElementById("pinInput").value || "").trim();
@@ -1002,7 +1017,7 @@
         if (l.event === "sell_search") {
           badge = '<span class="badge b-search">검색</span>';
           body = "“<b>" + esc(String(l.q || "").trim() || "-") + "”</b>" +
-                 (l.matched ? ' <span class="mut">→ ' + esc(String(l.matched).slice(0, 80)) + "</span>" : ' <span class="mut">→ 결과 없음</span>');
+                 (l.matched ? ' <span class="mut">→ ' + esc(matchLabel(l.matched).slice(0, 80)) + "</span>" : ' <span class="mut">→ 기록 없음</span>');
         } else if (l.event === "sell_chip") {
           badge = '<span class="badge b-search">칩 선택</span>';
           body = '<b>' + esc(l.value || "-") + "</b>";
@@ -1013,7 +1028,7 @@
                  (ph ? ' · <a href="' + esc(telHref(ph)) + '" style="color:var(--orange);font-weight:800;text-decoration:none">' + esc(ph) + "</a>" : "");
         } else if (l.event === "cta_lead") {
           var internal = isInternalPhone(l.phone);
-          badge = '<span class="badge ' + (internal ? "b-test" : "b-lead") + '">' + (internal ? "테스트 접수" : "접수") + "</span>";
+          badge = '<span class="badge ' + (internal ? "b-test" : "b-lead") + '">' + (internal ? "내부 테스트" : "접수") + "</span>";
           var nm = String(l.name || "").replace(/^\[매도접수\]\s*/i, "").trim();
           body = "<b>" + esc(lm(nm)) + "</b>" +
                  (l.phone ? ' · <a href="' + esc(telHref(l.phone)) + '" style="color:var(--orange);font-weight:800;text-decoration:none">' + esc(l.phone) + "</a>" : "") +
