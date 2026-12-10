@@ -417,6 +417,10 @@
       .panel { padding: 14px 13px 12px; }
       .top-actions { width: 100%; }
       .top-actions .btn-sm { flex: 1; text-align: center; }
+      /* 좁은 화면: 검색창은 한 줄 전체, 토글은 아래 줄 */
+      .search-line { gap: 6px; }
+      .search-box { flex: 1 1 100%; }
+      .toggle-line { padding: 2px 2px 0; }
       /* 일별 차트가 375px 폭에서도 가로 스크롤 없이 들어가게 */
       .chart-box { gap: 0; overflow-x: hidden; scrollbar-width: none; }
       .chart-box::-webkit-scrollbar { display: none; }
@@ -472,7 +476,7 @@
       <div class="search-line">
         <label class="search-box">
           <span class="ico" aria-hidden="true">🔍</span>
-          <input id="qFilter" type="text" autocomplete="off" placeholder="성함·위치·연락처·구역으로 찾기" oninput="onFilterInput(this.value)" />
+          <input id="qFilter" type="text" autocomplete="off" placeholder="성함·위치·연락처·구역 검색" oninput="onFilterInput(this.value)" />
           <button id="qClear" type="button" hidden onclick="clearFilter()" aria-label="검색어 지우기">✕</button>
         </label>
         <label class="toggle-line" title="투미 담당자 번호(끝자리 4474)로 남긴 접수는 내부 테스트로 표시합니다.">
