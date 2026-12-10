@@ -418,10 +418,11 @@
       .top-actions { width: 100%; }
       .top-actions .btn-sm { flex: 1; text-align: center; }
       /* 일별 차트가 375px 폭에서도 가로 스크롤 없이 들어가게 */
-      .chart-box { gap: 2px; }
+      .chart-box { gap: 0; overflow-x: hidden; scrollbar-width: none; }
+      .chart-box::-webkit-scrollbar { display: none; }
       .day-col { min-width: 0; }
-      .day-bars { max-width: 100%; }
-      .day-lbl { gap: 2px; font-size: 9px; }
+      .day-bars { max-width: 100%; gap: 1px; }
+      .day-lbl { gap: 0; font-size: 9px; }
       .day-lbl span { min-width: 0; }
     }
   </style>
