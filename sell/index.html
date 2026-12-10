@@ -794,7 +794,7 @@
           '<div class="zc-head">' + esc(label) + '</div>' +
           '<div class="zc-phone">' + esc(z.phone) + '</div>' +
           '<div class="zc-meta">' + esc(meta) + '</div>' +
-          '<a class="btn-call" href="' + telHref(z.phone) + '">📞 ' + (isRep ? "대표전화 걸기" : "담당자에게 전화하기") + '</a>' +
+          '<a class="btn-call" href="' + telHref(z.phone) + '" data-zone="' + esc(z.name) + '">📞 ' + (isRep ? "대표전화 걸기" : "담당자에게 전화하기") + '</a>' +
         '</div>';
     }
 
@@ -818,7 +818,7 @@
           '<div class="note-card">' +
             '<strong>구역·동 이름을 찾지 못했어요.</strong><br/>' +
             '구역명(예: 사당15) 또는 동 이름(예: 구로동)으로 다시 입력해 주세요.' +
-            '<a class="btn-call" href="tel:02-2294-7777">📞 투미 대표전화 02-2294-7777</a>' +
+            '<a class="btn-call" href="tel:02-2294-7777" data-zone="투미 대표전화">📞 투미 대표전화 02-2294-7777</a>' +
           '</div>';
         return;
       }
@@ -829,7 +829,7 @@
             '<strong>서울 외 지역은 대표전화로 연결됩니다.</strong><br/>' +
             (s.word ? '“' + esc(s.word) + '”은(는) 투미 구역 데이터에 없습니다. ' : '') +
             '서울 재개발·재건축 건은 담당 구역으로 바로 연결해 드립니다.' +
-            '<a class="btn-call" href="tel:02-2294-7777">📞 투미 대표전화 02-2294-7777</a>' +
+            '<a class="btn-call" href="tel:02-2294-7777" data-zone="투미 대표전화">📞 투미 대표전화 02-2294-7777</a>' +
           '</div>';
         return;
       }
@@ -1003,13 +1003,17 @@
       };
       trackEvent("cta_lead", payload);
 
-      const callPhone = (s.rows && s.rows[0])
-        ? (s.rows[0].zone ? s.rows[0].zone.phone : s.rows[0].phone)
-        : REP_PHONE;
-      const callLabel = (s.rows && s.rows[0] && s.rows[0].zone)
-        ? (s.rows[0].far ? "투미 매도 접수 대표전화" : s.rows[0].zone.name + " 담당자")
+      // 구역 직접 매칭(kind=zone)은 rows[0]이 zone 래퍼 없이 곧 구역 객체다 — 두 형태 모두 처리
+      const topRow = (s.rows && s.rows[0]) ? s.rows[0] : null;
+      const topZone = topRow ? (topRow.zone || topRow) : null;
+      const callPhone = (topZone && topZone.phone) ? topZone.phone : REP_PHONE;
+      const callLabel = topRow
+        ? (topRow.far
+          ? "투미 매도 접수 대표전화"
+          : (topZone && topZone.name ? topZone.name + " 담당자" : "투미 대표전화"))
         : "투미 대표전화";
-      const callSuffix = (s.rows && s.rows[0] && s.rows[0].far) ? "로" : "에게";
+      const callSuffix = (topRow && topRow.far) ? "로" : "에게";
+      const callZoneName = (topZone && topZone.name) ? topZone.name : "투미 대표전화";
 
       leadForm.hidden = true;
       doneBox.hidden = false;
@@ -1023,7 +1027,7 @@
           '<div><b>메모</b>' + esc(memo || "(메모 없음)") + '</div>' +
           '<div><b>연결 담당</b>' + esc(link) + '</div>' +
         '</div>' +
-        '<a class="btn-call" href="' + telHref(callPhone) + '">📞 ' + esc(callLabel) + callSuffix + ' 바로 전화</a>' +
+        '<a class="btn-call" href="' + telHref(callPhone) + '" data-zone="' + esc(callZoneName) + '">📞 ' + esc(callLabel) + callSuffix + ' 바로 전화</a>' +
         '<button class="btn-ghost" type="button" id="againBtn">다른 매물 접수하기</button>';
       document.getElementById("againBtn").addEventListener("click", function () {
         doneBox.hidden = true;
@@ -1037,6 +1041,24 @@
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
       doneBox.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+
+    // ---------- 전화 버튼 클릭 추적 (cta_call) ----------
+    // 결과 카드·접수 완료 화면·대표전화 안내 등 페이지 내 모든 tel: 링크를 한 곳에서 잡는다.
+    document.addEventListener("click", function (e) {
+      const a = (e.target && e.target.closest) ? e.target.closest('a[href^="tel:"]') : null;
+      if (!a) return;
+      let zoneName = a.getAttribute("data-zone") || "";
+      if (!zoneName) {
+        const card = a.closest ? a.closest(".zone-card") : null;
+        const head = card ? card.querySelector(".zc-head") : null;
+        zoneName = head ? String(head.textContent || "").replace(/\s+/g, " ").trim() : "";
+      }
+      trackEvent("cta_call", {
+        page: "sell",
+        zone: zoneName,
+        phone: (a.getAttribute("href") || "").replace(/^tel:/, "")
+      });
     });
 
     trackEvent("sell_page_view");
