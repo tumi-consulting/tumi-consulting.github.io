@@ -365,7 +365,7 @@
     .day-bars { width: 100%; max-width: 26px; display: flex; align-items: flex-end; justify-content: center; gap: 2px; height: 100%; }
     .d-bar { width: 30%; background: #D6D1C7; border-radius: 3px 3px 0 0; min-height: 2px; }
     .d-bar.call { background: #FFC08C; }
-    .d-bar.lead { background: var(--orange); }
+    .d-bar.deal { background: var(--orange); }
     .day-lbl { display: flex; gap: 5px; margin-top: 5px; font-size: 10px; color: var(--muted); overflow-x: auto; scrollbar-width: none; }
     .day-lbl::-webkit-scrollbar { display: none; }
     .day-lbl span { flex: 1; text-align: center; min-width: 26px; font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -1085,7 +1085,7 @@
             '<div class="day-bars">' +
               '<div class="d-bar" style="height:' + vH + 'px"></div>' +
               (cH ? '<div class="d-bar call" style="height:' + cH + 'px"></div>' : "") +
-              (lH ? '<div class="d-bar lead" style="height:' + lH + 'px"></div>' : "") +
+              (lH ? '<div class="d-bar deal" style="height:' + lH + 'px"></div>' : "") +
             '</div>' +
           '</div>';
       }).join("");
