@@ -849,7 +849,7 @@
           '<div class="kpi-sub">' + Object.keys(callSess).length + '명이 클릭</div></div>' +
         '<div class="kpi hero"><div class="kpi-label">매도 접수</div>' +
           '<div class="kpi-val">' + leads.length + '<span class="unit">건</span></div>' +
-          '<div class="kpi-sub">' + (realLeads.length !== leads.length ? '외부 손님 ' + realLeads.length + '건 · 내부 테스트 ' + (leads.length - realLeads.length) + '건' : '연락처 남긴 손님') + '</div></div>' +
+          '<div class="kpi-sub">' + (realLeads.length !== leads.length ? '외부 ' + realLeads.length + '건 · 테스트 ' + (leads.length - realLeads.length) + '건' : '연락처 남긴 손님') + '</div></div>' +
         '<div class="kpi"><div class="kpi-label">접수 전환율</div>' +
           '<div class="kpi-val">' + convRate + '<span class="unit">%</span></div>' +
           '<div class="kpi-sub">방문 대비 접수</div></div>';
