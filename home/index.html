@@ -1301,54 +1301,23 @@
     line-height: 1;
   }
   .modal-close:hover { background: var(--surface); border-color: var(--navy); }
-  .filter-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    padding: 16px 26px;
-    border-bottom: 1px solid var(--line);
-    background: #FCFBF8;
-  }
-  .chip {
-    border: 1px solid var(--line-strong);
-    background: var(--surface);
-    color: #49505C;
-    font-size: 12.5px;
-    font-weight: 700;
-    padding: 7px 13px;
-    border-radius: 999px;
-    cursor: pointer;
-    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-  }
-  .chip:hover { border-color: var(--navy); }
-  .chip.is-active { background: var(--navy); border-color: var(--navy); color: #fff; }
-  .modal-body { padding: 20px 26px 26px; overflow-y: auto; overscroll-behavior: contain; }
-  .modal-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-  .m-item {
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 15px 16px;
-    display: grid;
-    gap: 8px;
-    background: var(--surface);
-  }
-  .m-item.is-hidden { display: none; }
-  .m-item h3 { margin: 0; font-size: 14.5px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.45; color: var(--navy); }
-  .m-item .post-foot { border-top: none; padding-top: 0; margin-top: 2px; }
-  .modal-empty {
-    display: none;
-    padding: 26px 0;
-    font-size: 13.5px;
-    color: var(--muted);
-    text-align: center;
-  }
-  .modal-empty.is-shown { display: block; }
-  .modal-foot-note {
-    margin: 18px 0 0;
-    font-size: 11.5px;
-    color: var(--muted-2);
-    line-height: 1.65;
-  }
+  .modal-body { padding: 22px 26px 26px; overflow-y: auto; overscroll-behavior: contain; }
+
+  /* ---------- report detail ---------- */
+  .rp { display: none; }
+  .rp.is-active { display: block; }
+  .rp-kicker { margin: 0; font-size: 11.5px; font-weight: 800; letter-spacing: 0.05em; color: var(--orange); }
+  .rp h3 { margin: 8px 0 0; font-size: 18px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.45; color: var(--navy); }
+  .rp-lede { margin: 10px 0 0; font-size: 13.5px; line-height: 1.7; color: var(--muted); letter-spacing: -0.01em; }
+  .rp-points { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 9px; }
+  .rp-points li { position: relative; padding-left: 15px; font-size: 13.5px; line-height: 1.65; color: #343D4B; letter-spacing: -0.01em; }
+  .rp-points li::before { content: ""; position: absolute; left: 1px; top: 9px; width: 5px; height: 5px; border-radius: 50%; background: var(--orange); }
+  .rp-points strong { color: var(--navy); font-weight: 700; }
+  .rp-blog { display: inline-flex; align-items: center; gap: 6px; margin-top: 18px; font-size: 13px; font-weight: 700; color: var(--navy); text-decoration: none; border-bottom: 1px solid var(--line-strong); padding-bottom: 3px; }
+  .rp-blog:hover { color: #C75200; border-color: var(--orange); }
+  .rp-cta { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 10px; }
+  .rp-cta .btn { flex: 1 1 170px; padding: 13px 16px; font-size: 14px; }
+  .rp-note { margin: 12px 0 0; font-size: 12px; line-height: 1.65; color: var(--muted-2); }
 
   /* ---------- responsive ---------- */
   @media (max-width: 1000px) {
@@ -1427,7 +1396,6 @@
     .diag-band { flex-direction: column; align-items: stretch; gap: 22px; padding: 32px 28px; }
     .diag-cta .btn { width: 100%; }
     .contact { padding: 26px 24px; }
-    .modal-list { grid-template-columns: 1fr; }
     .footer-cols { gap: 32px; }
   }
 
@@ -1446,7 +1414,7 @@
       max-height: 92vh;
       border-radius: 20px 20px 0 0;
     }
-    .modal-head, .filter-row { padding-left: 18px; padding-right: 18px; }
+    .modal-head { padding-left: 18px; padding-right: 18px; }
     .modal-body { padding: 16px 18px calc(22px + env(safe-area-inset-bottom)); }
   }
 
@@ -1523,7 +1491,7 @@
   </div>
   <nav class="drawer-nav" aria-label="모바일 주요 메뉴">
     <a href="https://tumi-consulting.github.io/">구역 진단기 <small>무료 진단</small></a>
-    <a href="#report">구역 리포트 <small>Vol.n</small></a>
+    <a href="#report">구역 리포트 <small>구역별 분석</small></a>
     <a href="#qa">재개발 실무 Q&amp;A <small>실무 정리</small></a>
     <a href="https://tumi-consulting.github.io/sell/">매도 접수 <small>간편 접수</small></a>
     <a href="https://cafe.naver.com/real9990">네이버 카페 <small>세미나·사례</small></a>
@@ -1573,13 +1541,13 @@
         <div>
           <div class="sec-eyebrow"><span class="idx">01</span> Archive</div>
           <h2 class="sec-title">투미 구역 리포트</h2>
-          <p class="sec-sub">구역별 사업성·인허가·실거래를 회차(Vol.n)로 정리합니다.</p>
+          <p class="sec-sub">구역별 사업 단계·실거래·초투 기준을 정리했습니다.</p>
         </div>
-        <button class="sec-more" type="button" data-open-archive="district">전체 칼럼 보기 <span class="arrow" aria-hidden="true">→</span></button>
+        <a class="sec-more" href="https://blog.naver.com/dhlee0201" target="_blank" rel="noopener">블로그 칼럼 전체 보기 <span class="arrow" aria-hidden="true">→</span></a>
       </div>
 
       <div class="post-grid">
-        <button class="post post-thumb-card" type="button" data-open-archive="district">
+        <button class="post post-thumb-card" type="button" data-open-report="sinheung1">
           <div class="post-thumb">
             <img src="thumbs/sinheung1.jpg" alt="성남 신흥1구역 재개발 표지">
           </div>
@@ -1591,13 +1559,12 @@
             <h3>성남 신흥1구역, 15억 생활권 초투 5억 후반</h3>
             <p>수진역·신흥역 3,754세대와 11월 실거래, 토허제 진입 조건을 정리했습니다.</p>
             <div class="post-foot">
-              <span class="vol">Vol.16</span><span class="sep"></span><time>2026.12.15</time>
               <span class="go">보기 →</span>
             </div>
           </div>
         </button>
 
-        <button class="post post-thumb-card" type="button" data-open-archive="district">
+        <button class="post post-thumb-card" type="button" data-open-report="sangdo15">
           <div class="post-thumb">
             <img src="thumbs/sangdo15.jpg" alt="동작구 상도15구역 재개발 표지">
           </div>
@@ -1609,13 +1576,12 @@
             <h3>동작구 상도15구역, 19억 생활권 초투 4억대</h3>
             <p>사업시행인가 공람 단계 3,204세대와 대출 활용 진입 기준을 정리했습니다.</p>
             <div class="post-foot">
-              <span class="vol">Vol.15</span><span class="sep"></span><time>2026.12.15</time>
               <span class="go">보기 →</span>
             </div>
           </div>
         </button>
 
-        <button class="post post-thumb-card" type="button" data-open-archive="district">
+        <button class="post post-thumb-card" type="button" data-open-report="seongsu2">
           <div class="post-thumb">
             <div class="post-thumb-badge">
               <span class="b-kicker">TUMI REPORT</span>
@@ -1630,13 +1596,12 @@
             <h3>성수2지구, 신통기획 이후 초투 구간이 어떻게 달라졌나</h3>
             <p>사업 단계별 분담금 추정과 최근 실매물 초투 구간을 함께 정리했습니다.</p>
             <div class="post-foot">
-              <span class="vol">Vol.14</span><span class="sep"></span><time>2026.12.11</time>
               <span class="go">보기 →</span>
             </div>
           </div>
         </button>
 
-        <button class="post post-thumb-card" type="button" data-open-archive="district">
+        <button class="post post-thumb-card" type="button" data-open-report="hannam5">
           <div class="post-thumb">
             <div class="post-thumb-badge">
               <span class="b-kicker">TUMI REPORT</span>
@@ -1651,13 +1616,11 @@
             <h3>한남5구역 매수 전 확인할 인허가 단계와 리스크</h3>
             <p>관리처분 이후 남은 절차와 승계조합원 매수 시 유의점을 순서대로 정리했습니다.</p>
             <div class="post-foot">
-              <span class="vol">Vol.13</span><span class="sep"></span><time>2026.12.04</time>
               <span class="go">보기 →</span>
             </div>
           </div>
         </button>
       </div>
-      <p class="archive-note">※ 위 카드의 회차·발행일·제목은 화면 배치 확인용 예시입니다. 실제 발행 글은 카페·블로그 기준으로 확정합니다.</p>
     </div>
   </section>
 
@@ -1670,7 +1633,6 @@
           <h2 class="sec-title">재개발 실무 Q&amp;A</h2>
           <p class="sec-sub">매수 전에 가장 많이 나오는 입주권·세금·규제 질문 5가지를 정리했습니다.</p>
         </div>
-        <button class="sec-more" type="button" data-open-archive="tax">전체 칼럼 보기 <span class="arrow" aria-hidden="true">→</span></button>
       </div>
 
       <div class="qa-list">
@@ -1890,78 +1852,83 @@
   <a class="btn btn-kakao" href="https://pf.kakao.com/_XWxjbs">카톡 상담</a>
 </div>
 
-<!-- ============ ARCHIVE MODAL ============ -->
-<div class="modal-backdrop" id="archiveModal" role="dialog" aria-modal="true" aria-labelledby="archiveTitle" aria-hidden="true">
+<!-- ============ REPORT DETAIL MODAL ============ -->
+<div class="modal-backdrop" id="reportModal" role="dialog" aria-modal="true" aria-labelledby="reportTitle" aria-hidden="true">
   <div class="modal">
     <div class="modal-head">
       <div>
-        <h2 id="archiveTitle">전체 칼럼 보기</h2>
-        <p>구역 리포트와 재개발 실무 Q&amp;A를 유형별로 모았습니다.</p>
+        <h2 id="reportTitle">구역 리포트</h2>
+        <p>구역 핵심 요약과 상담 안내입니다.</p>
       </div>
-      <button class="modal-close" id="archiveClose" type="button" aria-label="닫기">✕</button>
-    </div>
-    <div class="filter-row" role="group" aria-label="칼럼 유형 필터">
-      <button class="chip is-active" type="button" data-filter="all">전체</button>
-      <button class="chip" type="button" data-filter="district">구역 분석</button>
-      <button class="chip" type="button" data-filter="tax">세무</button>
-      <button class="chip" type="button" data-filter="rule">규제</button>
-      <button class="chip" type="button" data-filter="case">사례</button>
+      <button class="modal-close" id="reportClose" type="button" aria-label="닫기">✕</button>
     </div>
     <div class="modal-body">
-      <div class="modal-list" id="modalList">
-        <article class="m-item" data-cat="district">
-          <div class="tag-row"><span class="tag tag-district">성수2지구</span><span class="tag tag-type">구역 분석</span></div>
-          <h3>성수2지구, 신통기획 이후 초투 구간이 어떻게 달라졌나</h3>
-          <div class="post-foot"><span class="vol">Vol.14</span><span class="sep"></span><time>2026.12.11</time></div>
-        </article>
-        <article class="m-item" data-cat="district">
-          <div class="tag-row"><span class="tag tag-district">한남5구역</span><span class="tag tag-type">구역 분석</span></div>
-          <h3>한남5구역 매수 전 확인할 인허가 단계와 리스크</h3>
-          <div class="post-foot"><span class="vol">Vol.13</span><span class="sep"></span><time>2026.12.04</time></div>
-        </article>
-        <article class="m-item" data-cat="district">
-          <div class="tag-row"><span class="tag tag-district">압구정</span><span class="tag tag-type">실거래</span></div>
-          <h3>압구정 30평대, 최근 한 달 실거래와 호가 차이</h3>
-          <div class="post-foot"><span class="vol">Vol.12</span><span class="sep"></span><time>2026.11.27</time></div>
-        </article>
-        <article class="m-item" data-cat="district">
-          <div class="tag-row"><span class="tag tag-district">노량진 · 상도</span><span class="tag tag-type">신통기획</span></div>
-          <h3>노량진·상도권 신통기획 구역, 지금 비교해 볼 세 곳</h3>
-          <div class="post-foot"><span class="vol">Vol.11</span><span class="sep"></span><time>2026.11.20</time></div>
-        </article>
-        <article class="m-item" data-cat="tax">
-          <div class="tag-row"><span class="tag tag-district">관리처분</span><span class="tag tag-type type-tax">세무</span></div>
-          <h3>관리처분인가 이후 승계조합원 매수 시 취득세 체크포인트</h3>
-          <div class="post-foot"><span class="vol">Vol.09</span><span class="sep"></span><time>2026.12.09</time></div>
-        </article>
-        <article class="m-item" data-cat="tax">
-          <div class="tag-row"><span class="tag tag-district">입주권</span><span class="tag tag-type type-tax">세무</span></div>
-          <h3>입주권 보유 중 일반 주택 추가 취득, 일시적 2주택이 되는 경우</h3>
-          <div class="post-foot"><span class="vol">Vol.08</span><span class="sep"></span><time>2026.12.02</time></div>
-        </article>
-        <article class="m-item" data-cat="rule">
-          <div class="tag-row"><span class="tag tag-district">토지거래허가</span><span class="tag tag-type type-rule">규제</span></div>
-          <h3>토지거래허가구역에서 재개발 물건 살 때, 허가 요건과 순서</h3>
-          <div class="post-foot"><span class="vol">Vol.07</span><span class="sep"></span><time>2026.11.25</time></div>
-        </article>
-        <article class="m-item" data-cat="case">
-          <div class="tag-row"><span class="tag tag-district">지위양도</span><span class="tag tag-type">사례</span></div>
-          <h3>조합원 지위양도, 예외 요건에 해당하는지 확인하는 순서</h3>
-          <div class="post-foot"><span class="vol">Vol.06</span><span class="sep"></span><time>2026.11.18</time></div>
-        </article>
-        <article class="m-item" data-cat="district">
-          <div class="tag-row"><span class="tag tag-district">신당10 · 창신</span><span class="tag tag-type">구역 분석</span></div>
-          <h3>신당·창신권 정비구역, 사업 단계부터 비교하기</h3>
-          <div class="post-foot"><span class="vol">Vol.10</span><span class="sep"></span><time>2026.11.13</time></div>
-        </article>
-        <article class="m-item" data-cat="tax">
-          <div class="tag-row"><span class="tag tag-district">분담금</span><span class="tag tag-type type-tax">세무</span></div>
-          <h3>분담금 납부 시점과 자금 계획, 어디서 틀어지나</h3>
-          <div class="post-foot"><span class="vol">Vol.05</span><span class="sep"></span><time>2026.11.06</time></div>
-        </article>
+
+      <div class="rp" data-report-panel="sinheung1">
+        <p class="rp-kicker">성남 신흥1구역 · 구역 분석</p>
+        <h3>성남 신흥1구역, 15억 생활권 초투 5억 후반</h3>
+        <p class="rp-lede">성남 원도심 3,754세대 대단지입니다. 사업시행인가와 조합원 평형배정까지 마쳐 매수할 때 들어갈 평형이 이미 정해져 있는 구역입니다.</p>
+        <ul class="rp-points">
+          <li><strong>사업 단계</strong> 2020년 12월 정비구역 지정, 2025년 12월 사업시행인가를 마쳤고 지금은 관리처분계획인가를 준비하고 있습니다.</li>
+          <li><strong>입지</strong> 8호선 수진역 도보 5분(362m)·신흥역 도보 8분(658m) 더블 역세권에 판교테크노밸리 배후 수요가 겹치는 자리입니다.</li>
+          <li><strong>가격 구조</strong> 인근 신축 84㎡가 15억 원 안팎에 거래되는 생활권에서 초기투자금 5억 후반대부터, 물건에 따라 8억 원 초반까지 나뉩니다.</li>
+          <li><strong>규제</strong> 성남 아파트가 토지거래허가구역이어도 재개발 단독·다세대는 허가 절차와 실거주 의무 없이 매수할 수 있습니다.</li>
+        </ul>
+        <a class="rp-blog" href="https://blog.naver.com/dhlee0201/224516970750" target="_blank" rel="noopener">블로그에서 전문 보기 <span aria-hidden="true">→</span></a>
+        <div class="rp-cta">
+          <a class="btn btn-kakao" href="https://pf.kakao.com/_XWxjbs">카톡으로 상담</a>
+          <a class="btn btn-outline" href="tel:02-2294-7777">전화 02-2294-7777</a>
+        </div>
+        <p class="rp-note">매물마다 승계 보증금과 대지지분 구조가 달라, 실제 초기투자금은 담당자 1:1 확인으로 안내드립니다.</p>
       </div>
-      <p class="modal-empty" id="modalEmpty">해당 유형의 칼럼이 아직 없습니다.</p>
-      <p class="modal-foot-note">※ 이 화면은 구조 확인용 시안입니다. 회차·발행일·제목은 실제 발행 이력과 다를 수 있으며, 발행 시 카페·블로그 원문으로 연결됩니다.</p>
+
+      <div class="rp" data-report-panel="sangdo15">
+        <p class="rp-kicker">동작 상도15구역 · 구역 분석</p>
+        <h3>동작구 상도15구역, 19억 생활권 초투 4억대</h3>
+        <p class="rp-lede">2026년 11월 사업시행계획인가 공람까지 온 3,204세대·최고 35층 대단지입니다. 입주 시점은 2036~2038년으로 안내되고 있습니다.</p>
+        <ul class="rp-points">
+          <li><strong>사업 단계</strong> 2025년 4월 정비구역 지정, 2026년 5월 정비사업 통합심의 조건부 가결, 2026년 11월 25일 사업시행계획인가 공람·공고까지 진행됐습니다.</li>
+          <li><strong>입지</strong> 7호선 신대방삼거리역 도보 12분(780m), 보라매공원·보라매병원 1.2km, 상도초 통학권입니다.</li>
+          <li><strong>가격 구조</strong> 바로 옆 신축 84㎡가 19억~22억 원에 거래되는 생활권에서 초기투자금 4억 원대부터 살펴볼 수 있습니다.</li>
+          <li><strong>규제</strong> 동작구는 조정대상지역·투기과열지구이고 토지거래허가구역(2027년 1월 28일까지)이라, 허가로 매수하면 2년 실거주 요건이 붙습니다.</li>
+        </ul>
+        <div class="rp-cta">
+          <a class="btn btn-kakao" href="https://pf.kakao.com/_XWxjbs">카톡으로 상담</a>
+          <a class="btn btn-outline" href="tel:02-2294-7777">전화 02-2294-7777</a>
+        </div>
+        <p class="rp-note">현재 확인되는 매물과 초기투자금 조건은 담당자 1:1 확인으로 안내드립니다.</p>
+      </div>
+
+      <div class="rp" data-report-panel="seongsu2">
+        <p class="rp-kicker">성수2지구 · 구역 분석</p>
+        <h3>성수2지구, 신통기획 이후 초투 구간이 어떻게 달라졌나</h3>
+        <p class="rp-lede">신통기획 이후 사업 단계별 분담금 추정과 최근 실매물 초투 구간을 함께 보는 구역입니다.</p>
+        <ul class="rp-points">
+          <li><strong>분담금</strong> 사업 단계가 올라가면서 추정 분담금이 달라지는 구간을 정리했습니다.</li>
+          <li><strong>초투 구간</strong> 최근 실매물 기준 초기투자금과 물건별 편차를 함께 봅니다.</li>
+        </ul>
+        <div class="rp-cta">
+          <a class="btn btn-kakao" href="https://pf.kakao.com/_XWxjbs">카톡으로 상담</a>
+          <a class="btn btn-outline" href="tel:02-2294-7777">전화 02-2294-7777</a>
+        </div>
+        <p class="rp-note">지금 나와 있는 매물과 초기투자금 조건은 담당자 1:1 확인으로 안내드립니다.</p>
+      </div>
+
+      <div class="rp" data-report-panel="hannam5">
+        <p class="rp-kicker">한남5구역 · 구역 분석</p>
+        <h3>한남5구역 매수 전 확인할 인허가 단계와 리스크</h3>
+        <p class="rp-lede">관리처분 이후 남은 절차와 승계조합원으로 매수할 때의 유의점을 순서대로 보는 구역입니다.</p>
+        <ul class="rp-points">
+          <li><strong>남은 절차</strong> 관리처분 이후 이주·철거·착공·준공까지 어떤 순서로 진행되는지 확인합니다.</li>
+          <li><strong>승계조합원 매수</strong> 권리·의무 승계와 분담금 정산에서 확인해야 할 항목을 정리했습니다.</li>
+        </ul>
+        <div class="rp-cta">
+          <a class="btn btn-kakao" href="https://pf.kakao.com/_XWxjbs">카톡으로 상담</a>
+          <a class="btn btn-outline" href="tel:02-2294-7777">전화 02-2294-7777</a>
+        </div>
+        <p class="rp-note">현재 매물과 승계 조건은 담당자 1:1 확인으로 안내드립니다.</p>
+      </div>
+
     </div>
   </div>
 </div>
@@ -2026,63 +1993,49 @@
     a.addEventListener("click", closePopover);
   });
 
-  /* archive modal */
-  var modal = document.getElementById("archiveModal");
-  var modalClose = document.getElementById("archiveClose");
-  var chips = Array.prototype.slice.call(document.querySelectorAll(".chip"));
-  var items = Array.prototype.slice.call(document.querySelectorAll("#modalList .m-item"));
-  var emptyMsg = document.getElementById("modalEmpty");
-  var lastFocus = null;
+  /* report detail modal */
+  var reportModal = document.getElementById("reportModal");
+  var reportClose = document.getElementById("reportClose");
+  var reportPanels = Array.prototype.slice.call(document.querySelectorAll("[data-report-panel]"));
+  var reportLastFocus = null;
 
-  function applyFilter(filter) {
-    var shown = 0;
-    items.forEach(function (item) {
-      var match = filter === "all" || item.getAttribute("data-cat") === filter;
-      item.classList.toggle("is-hidden", !match);
-      if (match) shown += 1;
+  function openReport(key) {
+    var found = false;
+    reportPanels.forEach(function (panel) {
+      var match = panel.getAttribute("data-report-panel") === key;
+      panel.classList.toggle("is-active", match);
+      if (match) found = true;
     });
-    emptyMsg.classList.toggle("is-shown", shown === 0);
-    chips.forEach(function (chip) {
-      chip.classList.toggle("is-active", chip.getAttribute("data-filter") === filter);
-    });
-  }
-
-  function openModal(filter) {
-    lastFocus = document.activeElement;
-    applyFilter(filter || "all");
+    if (!found) return;
+    reportLastFocus = document.activeElement;
     closeDrawer();
-    modal.classList.add("is-open");
-    modal.setAttribute("aria-hidden", "false");
+    reportModal.classList.add("is-open");
+    reportModal.setAttribute("aria-hidden", "false");
     body.classList.add("modal-open"); /* lock scroll */
-    modalClose.focus();
+    reportClose.focus();
   }
-  function closeModal() {
-    if (!modal.classList.contains("is-open")) return;
-    modal.classList.remove("is-open");
-    modal.setAttribute("aria-hidden", "true");
+  function closeReport() {
+    if (!reportModal.classList.contains("is-open")) return;
+    reportModal.classList.remove("is-open");
+    reportModal.setAttribute("aria-hidden", "true");
     body.classList.remove("modal-open");
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
+    if (reportLastFocus && reportLastFocus.focus) reportLastFocus.focus();
   }
 
-  document.querySelectorAll("[data-open-archive]").forEach(function (btn) {
+  document.querySelectorAll("[data-open-report]").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      openModal(btn.getAttribute("data-open-archive"));
+      openReport(btn.getAttribute("data-open-report"));
     });
   });
-  modalClose.addEventListener("click", closeModal);
-  modal.addEventListener("click", function (e) {
-    if (e.target === modal) closeModal();
-  });
-  chips.forEach(function (chip) {
-    chip.addEventListener("click", function () {
-      applyFilter(chip.getAttribute("data-filter"));
-    });
+  reportClose.addEventListener("click", closeReport);
+  reportModal.addEventListener("click", function (e) {
+    if (e.target === reportModal) closeReport();
   });
 
   /* esc closes everything */
   document.addEventListener("keydown", function (e) {
     if (e.key !== "Escape") return;
-    if (modal.classList.contains("is-open")) closeModal();
+    if (reportModal.classList.contains("is-open")) closeReport();
     else if (fabPopover.classList.contains("is-open")) closePopover();
     else closeDrawer();
   });
