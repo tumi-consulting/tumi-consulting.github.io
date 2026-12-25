@@ -304,6 +304,7 @@
     }
     .b-lead { background: var(--green-soft); color: var(--green); }
     .b-call { background: var(--orange-soft); color: var(--orange); }
+    .b-kakao { background: #FEE500; color: #191919; }
     .b-search { background: var(--blue-soft); color: var(--blue); }
     .b-view { background: #F3F4F6; color: #4B5563; }
     .b-test { background: #FEF3C7; color: #92400E; }
@@ -409,7 +410,6 @@
       .dash { padding: 14px 12px 44px; }
       .title-group h1 { font-size: 20px; }
       .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .kpi-grid > .kpi:last-child { grid-column: 1 / -1; }
       .kpi-val { font-size: 23px; }
       .log-row { grid-template-columns: 64px 74px minmax(0, 1fr); gap: 6px; }
       .log-time { font-size: 11px; }
@@ -505,7 +505,7 @@
     <div class="grid-3">
       <div class="panel">
         <h2>📣 유입경로별 현황</h2>
-        <p class="panel-sub">utm_source 기준 · 방문 → 전화 → 접수</p>
+        <p class="panel-sub">utm_source 기준 · 방문 → 전화·카톡 → 접수</p>
         <div id="sourceBars"></div>
       </div>
       <div class="panel">
@@ -520,13 +520,14 @@
       <div class="panel-head">
         <div>
           <h2>🧾 최근 활동 로그</h2>
-          <p class="panel-sub">검색·전화 클릭·접수 기록 (최신순)</p>
+          <p class="panel-sub">검색·전화·카톡 클릭·접수 기록 (최신순)</p>
         </div>
       </div>
       <div class="pill-group" style="margin-bottom: 8px;">
         <button class="btn-sm active" type="button" id="fAll" onclick="setLogFilter('all')">전체</button>
         <button class="btn-sm" type="button" id="fSearch" onclick="setLogFilter('search')">검색</button>
         <button class="btn-sm" type="button" id="fCall" onclick="setLogFilter('call')">전화 클릭</button>
+        <button class="btn-sm" type="button" id="fKakao" onclick="setLogFilter('kakao')">카톡 클릭</button>
         <button class="btn-sm" type="button" id="fLead" onclick="setLogFilter('lead')">접수</button>
       </div>
       <div class="log-list" id="logList"></div>
@@ -622,6 +623,15 @@
       var k = String(s || "").trim().toLowerCase();
       return SOURCE_LABEL[k] || (k || "직접 방문");
     }
+
+    /* cta_kakao의 place 값(버튼 위치 코드)을 한국어로 */
+    var KAKAO_PLACE_LABEL = {
+      zone: "구역 카드",
+      form: "접수 폼",
+      done: "접수 완료",
+      note: "안내 카드",
+      footer: "하단"
+    };
 
     /* sell_search의 matched 값이 결과 문자열이 아니라 kind인 경우 한국어로 */
     var KIND_LABEL = {
@@ -777,10 +787,10 @@
     function toggleHideTest(v) { hideTest = !!v; renderDashboard(); }
     function setLogFilter(f) {
       logFilter = f;
-      ["fAll", "fSearch", "fCall", "fLead"].forEach(function (id) {
+      ["fAll", "fSearch", "fCall", "fKakao", "fLead"].forEach(function (id) {
         document.getElementById(id).classList.remove("active");
       });
-      var map = { all: "fAll", search: "fSearch", call: "fCall", lead: "fLead" };
+      var map = { all: "fAll", search: "fSearch", call: "fCall", kakao: "fKakao", lead: "fLead" };
       document.getElementById(map[f]).classList.add("active");
       renderLogs(periodLogs());
     }
@@ -833,6 +843,10 @@
       var callSess = {};
       calls.forEach(function (l) { if (l.session_id) callSess[l.session_id] = 1; });
 
+      var kakaos = logs.filter(function (l) { return l.event === "cta_kakao"; });
+      var kakaoSess = {};
+      kakaos.forEach(function (l) { if (l.session_id) kakaoSess[l.session_id] = 1; });
+
       var leads = logs.filter(function (l) { return l.event === "cta_lead"; });
       var realLeads = leads.filter(function (l) { return !isInternalPhone(l.phone); });
       var convRate = visitCount ? Math.round((leads.length / visitCount) * 100) : 0;
@@ -847,6 +861,9 @@
         '<div class="kpi"><div class="kpi-label">전화 버튼 클릭</div>' +
           '<div class="kpi-val">' + calls.length + '<span class="unit">회</span></div>' +
           '<div class="kpi-sub">' + Object.keys(callSess).length + '명이 클릭</div></div>' +
+        '<div class="kpi"><div class="kpi-label">카톡 버튼 클릭</div>' +
+          '<div class="kpi-val">' + kakaos.length + '<span class="unit">회</span></div>' +
+          '<div class="kpi-sub">' + Object.keys(kakaoSess).length + '명이 클릭</div></div>' +
         '<div class="kpi hero"><div class="kpi-label">매도 접수</div>' +
           '<div class="kpi-val">' + leads.length + '<span class="unit">건</span></div>' +
           '<div class="kpi-sub">' + (realLeads.length !== leads.length ? '외부 ' + realLeads.length + '건 · 테스트 ' + (leads.length - realLeads.length) + '건' : '연락처 남긴 손님') + '</div></div>' +
@@ -947,7 +964,7 @@
       var map = {};
       function row(src) {
         var k = String(src || "direct");
-        if (!map[k]) map[k] = { visit: {}, search: 0, call: 0, lead: 0 };
+        if (!map[k]) map[k] = { visit: {}, search: 0, call: 0, kakao: 0, lead: 0 };
         return map[k];
       }
       logs.forEach(function (l) {
@@ -955,13 +972,14 @@
         if (l.event === "sell_page_view" && l.session_id) r.visit[l.session_id] = 1;
         if (l.event === "sell_search") r.search += 1;
         if (l.event === "cta_call") r.call += 1;
+        if (l.event === "cta_kakao") r.kakao += 1;
         if (l.event === "cta_lead") r.lead += 1;
       });
       var entries = Object.keys(map).map(function (src) {
         var r = map[src];
-        return [src, Object.keys(r.visit).length, r.search, r.call, r.lead];
+        return [src, Object.keys(r.visit).length, r.search, r.call, r.lead, r.kakao];
       }).sort(function (a, b) {
-        return (b[1] + b[3] + b[4] * 3) - (a[1] + a[3] + a[4] * 3);
+        return (b[1] + b[3] + b[5] + b[4] * 3) - (a[1] + a[3] + a[5] + a[4] * 3);
       });
 
       var el = document.getElementById("sourceBars");
@@ -975,7 +993,7 @@
         var w = Math.max(4, Math.round((e[1] / max) * 100));
         return '<div class="bar-row">' +
             '<div class="bar-head"><span class="k">' + esc(label) + '</span>' +
-            '<span class="v">방문 ' + e[1] + ' · 전화 ' + e[3] + ' · <b style="color:var(--orange)">접수 ' + e[4] + '</b></span></div>' +
+            '<span class="v">방문 ' + e[1] + ' · 전화 ' + e[3] + ' · 카톡 ' + e[5] + ' · <b style="color:var(--orange)">접수 ' + e[4] + '</b></span></div>' +
             '<div class="bar-track"><div class="bar-fill dark" style="width:' + w + '%"></div></div>' +
           '</div>';
       }).join("");
@@ -998,15 +1016,16 @@
 
     function logMatches(l) {
       if (!filterText) return true;
-      var hay = [l.q, l.matched, l.zone, l.value, l.name, l.house, l.phone, arr(l.zones).join(" "), sourceLabel(l.source)].join(" ").toLowerCase();
+      var hay = [l.q, l.matched, l.zone, l.place, l.value, l.name, l.house, l.phone, arr(l.zones).join(" "), sourceLabel(l.source)].join(" ").toLowerCase();
       return hay.indexOf(filterText) >= 0;
     }
 
     function renderLogs(logs) {
       var kinds = {
-        all: ["sell_search", "sell_chip", "cta_call", "cta_lead"],
+        all: ["sell_search", "sell_chip", "cta_call", "cta_kakao", "cta_lead"],
         search: ["sell_search", "sell_chip"],
         call: ["cta_call"],
+        kakao: ["cta_kakao"],
         lead: ["cta_lead"]
       }[logFilter] || [];
 
@@ -1039,6 +1058,11 @@
           var ph = String(l.phone || "").trim();
           body = esc(l.zone || "대표전화") +
                  (ph ? ' · <a href="' + esc(telHref(ph)) + '" style="color:var(--orange);font-weight:800;text-decoration:none">' + esc(ph) + "</a>" : "");
+        } else if (l.event === "cta_kakao") {
+          badge = '<span class="badge b-kakao">카톡 클릭</span>';
+          var placeLbl = KAKAO_PLACE_LABEL[String(l.place || "")] || String(l.place || "");
+          body = esc(l.zone || "카카오톡 채널") +
+                 (placeLbl ? ' <span class="mut">· ' + esc(placeLbl) + "</span>" : "");
         } else if (l.event === "cta_lead") {
           var internal = isInternalPhone(l.phone);
           badge = '<span class="badge ' + (internal ? "b-test" : "b-lead") + '">' + (internal ? "내부 테스트" : "접수") + "</span>";
