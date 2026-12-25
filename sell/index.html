@@ -312,6 +312,33 @@
       cursor: pointer;
     }
     footer { padding: 22px 20px 26px; }
+    /* 김제경 소장 유료상담 문의 (2026-12-25) — 하단 안내 카드 */
+    .consult-card {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+    .consult-label { font-size: 12.5px; font-weight: 700; color: var(--muted); line-height: 1.45; }
+    .consult-label b { font-weight: 800; color: var(--charcoal); }
+    .consult-phone {
+      display: inline-flex; align-items: center; gap: 5px;
+      flex: none;
+      margin-left: auto;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--orange-soft);
+      color: var(--orange);
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      font-variant-numeric: tabular-nums;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .consult-phone:active { filter: brightness(0.95); }
     .footer-note {
       font-size: 11.5px;
       color: #9A938B;
@@ -372,6 +399,10 @@
     </main>
 
     <footer>
+      <div class="consult-card">
+        <span class="consult-label"><b>김제경 소장</b> 유료상담 문의 :</span>
+        <a class="consult-phone" href="tel:01065234474" data-zone="김제경 소장 유료상담" data-phone="010-6523-4474">📞 010-6523-4474</a>
+      </div>
       <div class="footer-note">
         투미재개발부동산중개법인(주) · 서울 전지역 재개발·재건축 전문<br/>
         대표전화 <a href="tel:02-2294-7777">02-2294-7777</a><br/>
