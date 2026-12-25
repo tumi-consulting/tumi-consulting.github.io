@@ -427,25 +427,27 @@
       line-height: 1.5;
     }
 
-    /* 6~10위 '조건 더 보기' — 상위 5장 아래 보조 버튼, 누르면 카드가 이어서 펼쳐짐 */
-    .more-toggle-wrap { margin: 2px 0 0; }
+    /* 6~10위 '조건 더 보기' — 상위 5장 아래, 누르면 카드가 이어서 펼쳐짐 (2026-12-25 눈에 띄게 강조) */
+    .more-toggle-wrap { margin: 6px 0 2px; }
 
     .btn-more-zones {
       display: block;
       width: 100%;
-      padding: 13px 12px;
-      border-radius: 12px;
-      border: 1px dashed #D9D2C7;
-      background: rgba(255,255,255,0.65);
-      color: #57534E;
-      font-size: 14px;
-      font-weight: 700;
+      padding: 17px 14px;
+      border-radius: 14px;
+      border: 2px solid #FF6B00;
+      background: #FFF2E8;
+      color: #C2410C;
+      font-size: 16.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
       font-family: inherit;
       cursor: pointer;
-      transition: background 0.15s;
+      box-shadow: 0 4px 14px rgba(255, 107, 0, 0.18);
+      transition: background 0.15s, transform 0.1s;
     }
 
-    .btn-more-zones:active { background: #F1ECE4; }
+    .btn-more-zones:active { background: #FFE2CB; transform: scale(0.99); }
 
     .more-list-wrap { padding-top: 10px; }
     .more-list-wrap .zone-card:last-child { margin-bottom: 0; }
@@ -853,7 +855,7 @@
         ],
         "phone": "010-7258-4474",
         "phoneLabel": "담당자 직통 전화 · 010-7258-4474",
-        "jaegebalUrl": "https://jaeview.com/map/hwagokdong-354"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.53399_126.84018_16"
       },
       {
         "name": "미아258구역",
@@ -881,7 +883,7 @@
         ],
         "phone": "010-9894-4474",
         "phoneLabel": "담당자 직통 전화 · 010-9894-4474",
-        "jaegebalUrl": "https://jaeview.com/map/miadong-258"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.62494_127.0315_15"
       },
       {
         "name": "능동 신통 A12",
@@ -909,7 +911,7 @@
         ],
         "phone": "010-6561-4474",
         "phoneLabel": "담당자 직통 전화 · 010-6561-4474",
-        "jaegebalUrl": "https://jaeview.com/map/neungdong-367-2-a-12"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.5544_127.08013_16"
       },
       {
         "name": "미아130구역",
@@ -938,7 +940,7 @@
         ],
         "phone": "010-9894-4474",
         "phoneLabel": "담당자 직통 전화 · 010-9894-4474",
-        "jaegebalUrl": "https://jaeview.com/map/miadong-130-ildae"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.62277_127.03023_16"
       },
       {
         "name": "간데메공원 도심복합",
@@ -966,7 +968,7 @@
         ],
         "phone": "010-7257-4474",
         "phoneLabel": "담당자 직통 전화 · 010-7257-4474",
-        "jaegebalUrl": "https://jaegebal.com/develops/3439"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.573391_127.048923_16"
       },
       {
         "name": "상도17구역",
@@ -994,7 +996,7 @@
         ],
         "phone": "010-9252-4474",
         "phoneLabel": "담당자 직통 전화 · 010-9252-4474",
-        "jaegebalUrl": "https://jaegebal.com/develops/4587"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.498211_126.946069_17"
       },
       {
         "name": "독바위역세권 재개발",
@@ -1022,7 +1024,7 @@
         ],
         "phone": "02-2294-7777",
         "phoneLabel": "투미 대표전화 · 02-2294-7777",
-        "jaegebalUrl": "https://jaeview.com/map/dokbawiyeoksegwon"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.61805_126.93185_16"
       },
       {
         "name": "현석동 재개발",
@@ -1050,7 +1052,7 @@
         ],
         "phone": "02-2294-7777",
         "phoneLabel": "투미 대표전화 · 02-2294-7777",
-        "jaegebalUrl": "https://jaegebal.com/develops/4209"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.54457_126.93285_17"
       },
       {
         "name": "고덕 1구역 (신통추진지)",
@@ -1078,7 +1080,7 @@
         ],
         "phone": "010-6561-4474",
         "phoneLabel": "담당자 직통 전화 · 010-6561-4474",
-        "jaegebalUrl": "https://jaegebal.com/develops/4631"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.561269_127.153872_16"
       },
       {
         "name": "논현동 공공도심복합",
@@ -1106,7 +1108,7 @@
         ],
         "phone": "02-2294-7777",
         "phoneLabel": "투미 대표전화 · 02-2294-7777",
-        "jaegebalUrl": "https://jaegebal.com/develops/4879"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.509122_127.028972_16"
       },
       {
         "name": "행당동 한양대역세권",
@@ -1135,7 +1137,7 @@
         ],
         "phone": "02-2294-7777",
         "phoneLabel": "투미 대표전화 · 02-2294-7777",
-        "jaegebalUrl": "https://jaegebal.com/develops/5299"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.556675_127.041883_17"
       },
       {
         "name": "장위13-2구역",
@@ -1163,7 +1165,7 @@
         ],
         "phone": "010-9894-4474",
         "phoneLabel": "담당자 직통 전화 · 010-9894-4474",
-        "jaegebalUrl": "https://jaeview.com/map/jangwi-13-2"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.61579_127.04619_16"
       },
       {
         "name": "장위13-1구역",
@@ -1191,7 +1193,7 @@
         ],
         "phone": "010-9894-4474",
         "phoneLabel": "담당자 직통 전화 · 010-9894-4474",
-        "jaegebalUrl": "https://jaeview.com/map/jangwi-13-1"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.616_127.04367_15"
       },
       {
         "name": "사당23구역",
@@ -1219,7 +1221,7 @@
         ],
         "phone": "010-7257-4474",
         "phoneLabel": "담당자 직통 전화 · 010-7257-4474",
-        "jaegebalUrl": "https://jaeview.com/map/sadang-23"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.49323_126.97763_16"
       },
       {
         "name": "이태원2구역",
@@ -1247,7 +1249,7 @@
         ],
         "phone": "02-2294-7777",
         "phoneLabel": "투미 대표전화 · 02-2294-7777",
-        "jaegebalUrl": "https://jaegebal.com/develops/4646"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.541005_126.991596_16"
       },
       {
         "name": "자양4동 신통B",
@@ -1275,7 +1277,7 @@
         ],
         "phone": "010-6561-4474",
         "phoneLabel": "담당자 직통 전화 · 010-6561-4474",
-        "jaegebalUrl": "https://jaeview.com/map/jayang-4-dongb"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.53787_127.06489_16"
       },
       {
         "name": "상도23구역",
@@ -1303,7 +1305,7 @@
         ],
         "phone": "010-9252-4474",
         "phoneLabel": "담당자 직통 전화 · 010-9252-4474",
-        "jaegebalUrl": "https://jaeview.com/map/sangdo-23"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.50009_126.93937_16"
       },
       {
         "name": "여의대방신길역세권",
@@ -1331,7 +1333,7 @@
         ],
         "phone": "010-7258-4474",
         "phoneLabel": "담당자 직통 전화 · 010-7258-4474",
-        "jaegebalUrl": "https://jaegebal.com/develops/4203"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.51504_126.92396_16"
       },
       {
         "name": "상수·당인 신통기획 (당인동15-22)",
@@ -1362,7 +1364,7 @@
         ],
         "phone": "010-5226-4474",
         "phoneLabel": "담당자 직통 전화 · 010-5226-4474",
-        "jaegebalUrl": "https://jaegebal.com/develops/4286"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.546335_126.920933_17"
       },
       {
         "name": "사당21구역",
@@ -1390,7 +1392,7 @@
         ],
         "phone": "010-7257-4474",
         "phoneLabel": "담당자 직통 전화 · 010-7257-4474",
-        "jaegebalUrl": "https://jaegebal.com/develops/4142"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.48113_126.97984_17"
       },
       {
         "name": "구의2동 A 신통",
@@ -1418,7 +1420,7 @@
         ],
         "phone": "02-2294-7777",
         "phoneLabel": "투미 대표전화 · 02-2294-7777",
-        "jaegebalUrl": "https://jaegebal.com/develops/4141"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.55088_127.09401_16"
       },
       {
         "name": "사당15구역",
@@ -1446,7 +1448,7 @@
         ],
         "phone": "010-7257-4474",
         "phoneLabel": "담당자 직통 전화 · 010-7257-4474",
-        "jaegebalUrl": "https://jaeview.com/map/sadang-15"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.48062_126.97599_15"
       },
       {
         "name": "장위14구역",
@@ -1474,7 +1476,7 @@
         ],
         "phone": "010-9894-4474",
         "phoneLabel": "담당자 직통 전화 · 010-9894-4474",
-        "jaegebalUrl": "https://jaeview.com/map/jangwi-14"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.61288_127.04424_15"
       },
       {
         "name": "장위15구역",
@@ -1502,7 +1504,7 @@
         ],
         "phone": "010-9894-4474",
         "phoneLabel": "담당자 직통 전화 · 010-9894-4474",
-        "jaegebalUrl": "https://jaeview.com/map/jangwi-15"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.60984_127.04819_15"
       },
       {
         "name": "둔촌동 모아타운",
@@ -1530,7 +1532,7 @@
         ],
         "phone": "010-6561-4474",
         "phoneLabel": "담당자 직통 전화 · 010-6561-4474",
-        "jaegebalUrl": "https://jaeview.com/map/dunchondong-77-41"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.5306_127.14024_16"
       },
       {
         "name": "미아2구역",
@@ -1558,7 +1560,7 @@
         ],
         "phone": "010-9894-4474",
         "phoneLabel": "담당자 직통 전화 · 010-9894-4474",
-        "jaegebalUrl": "https://jaeview.com/map/mia-2"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.61657_127.02549_16"
       },
       {
         "name": "가재울7구역",
@@ -1586,7 +1588,7 @@
         ],
         "phone": "010-5226-4474",
         "phoneLabel": "담당자 직통 전화 · 010-5226-4474",
-        "jaegebalUrl": "https://jaeview.com/map/gajaeul-7"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.5784_126.91347_16"
       },
       {
         "name": "마천2구역",
@@ -1614,7 +1616,7 @@
         ],
         "phone": "010-4661-4474",
         "phoneLabel": "담당자 직통 전화 · 010-4661-4474",
-        "jaegebalUrl": "https://jaeview.com/map/macheon-2"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.49528_127.153_16"
       },
       {
         "name": "마천5구역",
@@ -1642,7 +1644,7 @@
         ],
         "phone": "010-4661-4474",
         "phoneLabel": "담당자 직통 전화 · 010-4661-4474",
-        "jaegebalUrl": "https://jaeview.com/map/macheon-5"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.49888_127.14971_16"
       },
       {
         "name": "동후암1구역 (무허가)",
@@ -1670,7 +1672,7 @@
         ],
         "phone": "010-9894-4474",
         "phoneLabel": "담당자 직통 전화 · 010-9894-4474",
-        "jaegebalUrl": "https://jaeview.com/map/donghuam-1"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.55234_126.97899_16"
       },
       {
         "name": "동후암1구역",
@@ -1698,7 +1700,7 @@
         ],
         "phone": "010-9894-4474",
         "phoneLabel": "담당자 직통 전화 · 010-9894-4474",
-        "jaegebalUrl": "https://jaeview.com/map/donghuam-1"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.55234_126.97899_16"
       },
       {
         "name": "용산1구역",
@@ -1726,7 +1728,7 @@
         ],
         "phone": "010-9894-4474",
         "phoneLabel": "담당자 직통 전화 · 010-9894-4474",
-        "jaegebalUrl": "https://jaegebal.com/develops/3697"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.54512_126.98231_16"
       },
       {
         "name": "염리5구역",
@@ -1754,7 +1756,7 @@
         ],
         "phone": "010-6540-4474",
         "phoneLabel": "담당자 직통 전화 · 010-6540-4474",
-        "jaegebalUrl": "https://jaeview.com/map/yeomni-5"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.5479_126.94553_16"
       },
       {
         "name": "갈현1구역",
@@ -1782,7 +1784,7 @@
         ],
         "phone": "010-4661-4474",
         "phoneLabel": "담당자 직통 전화 · 010-4661-4474",
-        "jaegebalUrl": "https://jaeview.com/map/galhyeon-1"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.62543_126.91529_15"
       },
       {
         "name": "마천3구역",
@@ -1810,7 +1812,7 @@
         ],
         "phone": "010-4661-4474",
         "phoneLabel": "담당자 직통 전화 · 010-4661-4474",
-        "jaegebalUrl": "https://jaeview.com/map/macheon-3"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.49413_127.15649_15"
       },
       {
         "name": "영등포1-11구역",
@@ -1838,7 +1840,7 @@
         ],
         "phone": "010-7258-4474",
         "phoneLabel": "담당자 직통 전화 · 010-7258-4474",
-        "jaegebalUrl": "https://jaeview.com/map/yeongdeungpo-1-11"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.52099_126.90609_17"
       },
       {
         "name": "마천1구역",
@@ -1866,7 +1868,7 @@
         ],
         "phone": "010-4661-4474",
         "phoneLabel": "담당자 직통 전화 · 010-4661-4474",
-        "jaegebalUrl": "https://jaeview.com/map/macheon-1"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.4974_127.1516_16"
       },
       {
         "name": "불광5구역",
@@ -1894,7 +1896,7 @@
         ],
         "phone": "010-4661-4474",
         "phoneLabel": "담당자 직통 전화 · 010-4661-4474",
-        "jaegebalUrl": "https://jaeview.com/map/bulgwang-5"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.61456_126.93062_15"
       },
       {
         "name": "청량리6구역",
@@ -1923,7 +1925,7 @@
         ],
         "phone": "010-7257-4474",
         "phoneLabel": "담당자 직통 전화 · 010-7257-4474",
-        "jaegebalUrl": "https://jaeview.com/map/cheongnyangni-6"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.58898_127.04113_16"
       },
       {
         "name": "중림동398구역",
@@ -1951,7 +1953,7 @@
         ],
         "phone": "010-6540-4474",
         "phoneLabel": "담당자 직통 전화 · 010-6540-4474",
-        "jaegebalUrl": "https://jaeview.com/map/jungnimdong-398"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.55811_126.96293_17"
       },
       {
         "name": "북아현3구역",
@@ -1979,7 +1981,7 @@
         ],
         "phone": "010-6540-4474",
         "phoneLabel": "담당자 직통 전화 · 010-6540-4474",
-        "jaegebalUrl": "https://jaeview.com/map/bugahyeon-3"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.56301_126.95911_15"
       },
       {
         "name": "염리4구역",
@@ -2007,7 +2009,7 @@
         ],
         "phone": "010-6540-4474",
         "phoneLabel": "담당자 직통 전화 · 010-6540-4474",
-        "jaegebalUrl": "https://jaeview.com/map/yeomni-4"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.55539_126.9474_17"
       },
       {
         "name": "후암 특별계획구역 4-1",
@@ -2036,7 +2038,7 @@
         ],
         "phone": "010-9894-4474",
         "phoneLabel": "담당자 직통 전화 · 010-9894-4474",
-        "jaegebalUrl": "https://jaegebal.com/develops/2668"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.54849_126.97416_16"
       },
       {
         "name": "장위10구역",
@@ -2064,7 +2066,7 @@
         ],
         "phone": "010-9894-4474",
         "phoneLabel": "담당자 직통 전화 · 010-9894-4474",
-        "jaegebalUrl": "https://jaeview.com/map/jangwi-10"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.61271_127.05204_16"
       },
       {
         "name": "한남5구역",
@@ -2093,7 +2095,7 @@
         ],
         "phone": "010-9062-4474",
         "phoneLabel": "담당자 직통 전화 · 010-9062-4474",
-        "jaegebalUrl": "https://jaeview.com/map/hannam-5"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.52322_126.99688_15"
       },
       {
         "name": "금호21구역",
@@ -2121,7 +2123,7 @@
         ],
         "phone": "010-4661-4474",
         "phoneLabel": "담당자 직통 전화 · 010-4661-4474",
-        "jaegebalUrl": "https://jaeview.com/map/geumho-21"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.54957_127.02361_16"
       },
       {
         "name": "마천4구역",
@@ -2149,7 +2151,7 @@
         ],
         "phone": "010-4661-4474",
         "phoneLabel": "담당자 직통 전화 · 010-4661-4474",
-        "jaegebalUrl": "https://jaeview.com/map/macheon-4"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.4926_127.15485_16"
       },
       {
         "name": "사직2구역",
@@ -2177,7 +2179,7 @@
         ],
         "phone": "010-6540-4474",
         "phoneLabel": "담당자 직통 전화 · 010-6540-4474",
-        "jaegebalUrl": "https://jaeview.com/map/sajik-2"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.57297_126.96661_17"
       },
       {
         "name": "남산1구역",
@@ -2205,7 +2207,7 @@
         ],
         "phone": "010-9894-4474",
         "phoneLabel": "담당자 직통 전화 · 010-9894-4474",
-        "jaegebalUrl": "https://jaeview.com/map/namsan-1"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.54694_126.98327_16"
       },
       {
         "name": "행당8구역",
@@ -2233,7 +2235,7 @@
         ],
         "phone": "010-4661-4474",
         "phoneLabel": "담당자 직통 전화 · 010-4661-4474",
-        "jaegebalUrl": "https://jaegebal.com/develops/4147"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.55958_127.03006_17"
       },
       {
         "name": "북아현2구역 (2호선 아현역)",
@@ -2261,7 +2263,7 @@
         ],
         "phone": "010-6540-4474",
         "phoneLabel": "담당자 직통 전화 · 010-6540-4474",
-        "jaegebalUrl": "https://jaeview.com/map/bugahyeon-2"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.55979_126.95843_16"
       },
       {
         "name": "자양4동 신통A",
@@ -2289,7 +2291,7 @@
         ],
         "phone": "010-6561-4474",
         "phoneLabel": "담당자 직통 전화 · 010-6561-4474",
-        "jaegebalUrl": "https://jaeview.com/map/jayang-4-a"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.53534_127.06388_15"
       },
       {
         "name": "노량진7구역",
@@ -2317,7 +2319,7 @@
         ],
         "phone": "010-7258-4474",
         "phoneLabel": "담당자 직통 전화 · 010-7258-4474",
-        "jaegebalUrl": "https://jaeview.com/map/noryangjin-7"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.50661_126.93377_17"
       },
       {
         "name": "남영동 업무지구 2구역",
@@ -2345,7 +2347,7 @@
         ],
         "phone": "010-9894-4474",
         "phoneLabel": "담당자 직통 전화 · 010-9894-4474",
-        "jaegebalUrl": "https://jaeview.com/map/namnyeongdongeommujigu-2"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.54312_126.97194_17"
       },
       {
         "name": "한남4구역",
@@ -2373,7 +2375,7 @@
         ],
         "phone": "010-9062-4474",
         "phoneLabel": "담당자 직통 전화 · 010-9062-4474",
-        "jaegebalUrl": "https://jaeview.com/map/hannam-4"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.5272_127.00014_15"
       },
       {
         "name": "노량진1구역 (메가 뉴타운)",
@@ -2401,7 +2403,7 @@
         ],
         "phone": "010-7258-4474",
         "phoneLabel": "담당자 직통 전화 · 010-7258-4474",
-        "jaegebalUrl": "https://jaeview.com/map/noryangjin-1"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.51002_126.93798_16"
       },
       {
         "name": "성수3지구",
@@ -2429,7 +2431,7 @@
         ],
         "phone": "010-6561-4474",
         "phoneLabel": "담당자 직통 전화 · 010-6561-4474",
-        "jaegebalUrl": "https://jaeview.com/map/seongsu-jeollyak-3"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.53668_127.05555_16"
       },
       {
         "name": "노량진5구역",
@@ -2457,7 +2459,7 @@
         ],
         "phone": "010-7258-4474",
         "phoneLabel": "담당자 직통 전화 · 010-7258-4474",
-        "jaegebalUrl": "https://jaeview.com/map/noryangjin-5"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.5107_126.9355_16"
       },
       {
         "name": "성수1지구",
@@ -2485,7 +2487,7 @@
         ],
         "phone": "010-6561-4474",
         "phoneLabel": "담당자 직통 전화 · 010-6561-4474",
-        "jaegebalUrl": "https://jaeview.com/map/seongsu-jeollyak-1"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.53861_127.04846_16"
       },
       {
         "name": "노량진3구역",
@@ -2513,7 +2515,7 @@
         ],
         "phone": "010-7258-4474",
         "phoneLabel": "담당자 직통 전화 · 010-7258-4474",
-        "jaegebalUrl": "https://jaeview.com/map/noryangjin-3"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.51001_126.94207_16"
       },
       {
         "name": "동후암3구역",
@@ -2541,7 +2543,7 @@
         ],
         "phone": "010-9894-4474",
         "phoneLabel": "담당자 직통 전화 · 010-9894-4474",
-        "jaegebalUrl": "https://jaeview.com/map/donghuam-3"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.54814_126.98084_17"
       },
       {
         "name": "노량진6구역",
@@ -2569,7 +2571,7 @@
         ],
         "phone": "010-7258-4474",
         "phoneLabel": "담당자 직통 전화 · 010-7258-4474",
-        "jaegebalUrl": "https://jaeview.com/map/noryangjin-6"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.50776_126.93684_16"
       },
       {
         "name": "한남3구역",
@@ -2597,7 +2599,7 @@
         ],
         "phone": "010-9062-4474",
         "phoneLabel": "담당자 직통 전화 · 010-9062-4474",
-        "jaegebalUrl": "https://jaeview.com/map/hannam-3"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.53037_127.00213_15"
       },
       {
         "name": "목동 10단지 재건축",
@@ -2625,7 +2627,7 @@
         ],
         "phone": "010-7258-4474",
         "phoneLabel": "담당자 직통 전화 · 010-7258-4474",
-        "jaegebalUrl": "https://jaeview.com/map/mokdong-10-danji"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.51692_126.85769_15"
       },
       {
         "name": "목동 5단지 재건축",
@@ -2653,7 +2655,7 @@
         ],
         "phone": "02-2294-7777",
         "phoneLabel": "투미 대표전화 · 02-2294-7777",
-        "jaegebalUrl": "https://jaeview.com/map/mokdong-5-danji"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.53399_126.88059_16"
       },
       {
         "name": "한강로3가 65-100 신통",
@@ -2681,7 +2683,7 @@
         ],
         "phone": "010-3558-4474",
         "phoneLabel": "담당자 직통 전화 · 010-3558-4474",
-        "jaegebalUrl": "https://jaeview.com/map/hangangno-3-ga-65-100"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.52278_126.96414_16"
       },
       {
         "name": "노량진4구역",
@@ -2709,7 +2711,7 @@
         ],
         "phone": "010-7258-4474",
         "phoneLabel": "담당자 직통 전화 · 010-7258-4474",
-        "jaegebalUrl": "https://jaeview.com/map/noryangjin-4"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.50824_126.94204_16"
       },
       {
         "name": "노량진2구역",
@@ -2737,7 +2739,7 @@
         ],
         "phone": "010-7258-4474",
         "phoneLabel": "담당자 직통 전화 · 010-7258-4474",
-        "jaegebalUrl": "https://jaeview.com/map/noryangjin-2"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.50708_126.93907_17"
       },
       {
         "name": "신당10구역",
@@ -2765,7 +2767,7 @@
         ],
         "phone": "010-2021-4474",
         "phoneLabel": "담당자 직통 전화 · 010-2021-4474",
-        "jaegebalUrl": "https://jaeview.com/map/sindang-10"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.56365_127.01263_16"
       },
       {
         "name": "노고산동 재개발",
@@ -2793,7 +2795,7 @@
         ],
         "phone": "010-5226-4474",
         "phoneLabel": "담당자 직통 전화 · 010-5226-4474",
-        "jaegebalUrl": "https://jaeview.com/map/nogosandong-12-17"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.55428_126.94074_16"
       },
       {
         "name": "상도15구역",
@@ -2821,7 +2823,7 @@
         ],
         "phone": "010-9252-4474",
         "phoneLabel": "담당자 직통 전화 · 010-9252-4474",
-        "jaegebalUrl": "https://jaeview.com/map/sangdo-15"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.49581_126.93564_16"
       },
       {
         "name": "신흥1구역",
@@ -2849,7 +2851,7 @@
         ],
         "phone": "010-4661-4474",
         "phoneLabel": "담당자 직통 전화 · 010-4661-4474",
-        "jaegebalUrl": "https://jaeview.com/map/sinheung-1"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.44065_127.14014_16"
       },
       {
         "name": "중곡동 D2구역",
@@ -2877,7 +2879,7 @@
         ],
         "phone": "02-2294-7777",
         "phoneLabel": "투미 대표전화 · 02-2294-7777",
-        "jaegebalUrl": "https://jaeview.com/map/junggokdongd-2"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.55897_127.08536_16"
       },
       {
         "name": "중곡동 C3구역",
@@ -2905,7 +2907,7 @@
         ],
         "phone": "02-2294-7777",
         "phoneLabel": "투미 대표전화 · 02-2294-7777",
-        "jaegebalUrl": "https://jaegebal.com/develops/4900"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.560443_127.082718_17"
       },
       {
         "name": "남산2구역",
@@ -2933,7 +2935,7 @@
         ],
         "phone": "010-9894-4474",
         "phoneLabel": "담당자 직통 전화 · 010-9894-4474",
-        "jaegebalUrl": "https://jaeview.com/map/namsan-2"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.54906_126.98303_16"
       },
       {
         "name": "상계2구역",
@@ -2961,7 +2963,7 @@
         ],
         "phone": "010-2021-4474",
         "phoneLabel": "담당자 직통 전화 · 010-2021-4474",
-        "jaegebalUrl": "https://jaeview.com/map/sanggye-2"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.67153_127.07913_16"
       },
       {
         "name": "창신9구역",
@@ -2990,7 +2992,7 @@
         ],
         "phone": "010-2021-4474",
         "phoneLabel": "담당자 직통 전화 · 010-2021-4474",
-        "jaegebalUrl": "https://jaeview.com/map/changsin-9"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.57678_127.01073_15"
       },
       {
         "name": "성북2구역",
@@ -3018,7 +3020,7 @@
         ],
         "phone": "010-3558-4474",
         "phoneLabel": "담당자 직통 전화 · 010-3558-4474",
-        "jaegebalUrl": "https://jaeview.com/map/seongbuk-2"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.59289_126.99184_16"
       },
       {
         "name": "상계5구역",
@@ -3046,7 +3048,7 @@
         ],
         "phone": "010-2021-4474",
         "phoneLabel": "담당자 직통 전화 · 010-2021-4474",
-        "jaegebalUrl": "https://jaeview.com/map/nowon-sanggye-5"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.66859_127.07899_15"
       },
       {
         "name": "압구정 1·3·4·5구역 재건축",
@@ -3075,7 +3077,7 @@
         ],
         "phone": "02-2294-7777",
         "phoneLabel": "투미 대표전화 · 02-2294-7777",
-        "jaegebalUrl": "https://jaeview.com/map/apgujeong-teukbyeolgyehoekguyeok-1"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.52466_127.01914_16"
       },
       {
         "name": "여의도시범 재건축",
@@ -3104,7 +3106,7 @@
         ],
         "phone": "010-7258-4474",
         "phoneLabel": "담당자 직통 전화 · 010-7258-4474",
-        "jaegebalUrl": "https://jaeview.com/map/yeouidosibeomapateu"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.52066_126.9372_16"
       },
       {
         "name": "은마아파트 재건축",
@@ -3133,7 +3135,7 @@
         ],
         "phone": "02-2294-7777",
         "phoneLabel": "투미 대표전화 · 02-2294-7777",
-        "jaegebalUrl": "https://jaeview.com/map/eunmaapateu"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.49742_127.06538_15"
       },
       {
         "name": "목동 7·9단지 재건축",
@@ -3162,7 +3164,7 @@
         ],
         "phone": "02-2294-7777",
         "phoneLabel": "투미 대표전화 · 02-2294-7777",
-        "jaegebalUrl": "https://jaeview.com/map/mokdong-7-danji"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.5281_126.86749_16"
       },
       {
         "name": "방배 5·15구역 재건축",
@@ -3191,7 +3193,7 @@
         ],
         "phone": "02-2294-7777",
         "phoneLabel": "투미 대표전화 · 02-2294-7777",
-        "jaegebalUrl": "https://jaeview.com/map/bangbae-15"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.48035_126.98648_15"
       },
       {
         "name": "한남2구역",
@@ -3220,7 +3222,7 @@
         ],
         "phone": "010-9062-4474",
         "phoneLabel": "담당자 직통 전화 · 010-9062-4474",
-        "jaegebalUrl": "https://jaeview.com/map/hannam-2"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.5312_126.99782_15"
       },
       {
         "name": "흑석9구역",
@@ -3249,7 +3251,7 @@
         ],
         "phone": "010-7258-4474",
         "phoneLabel": "담당자 직통 전화 · 010-7258-4474",
-        "jaegebalUrl": "https://jaeview.com/map/heukseok-9"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.50495_126.96291_16"
       },
       {
         "name": "방배 13·14구역 재건축",
@@ -3278,7 +3280,7 @@
         ],
         "phone": "02-2294-7777",
         "phoneLabel": "투미 대표전화 · 02-2294-7777",
-        "jaegebalUrl": "https://jaeview.com/map/bangbae-13"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.47765_126.99092_16"
       },
       {
         "name": "잠실 미성·크로바 재건축",
@@ -3307,7 +3309,7 @@
         ],
         "phone": "02-2294-7777",
         "phoneLabel": "투미 대표전화 · 02-2294-7777",
-        "jaegebalUrl": "https://jaegebal.com/develops/2768"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.51724_127.10706_17"
       },
       {
         "name": "흑석11구역",
@@ -3336,7 +3338,7 @@
         ],
         "phone": "010-7258-4474",
         "phoneLabel": "담당자 직통 전화 · 010-7258-4474",
-        "jaegebalUrl": "https://jaeview.com/map/heukseok-11"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.50505_126.9693_16"
       },
       {
         "name": "신길2구역",
@@ -3366,7 +3368,7 @@
         ],
         "phone": "010-9252-4474",
         "phoneLabel": "담당자 직통 전화 · 010-9252-4474",
-        "jaegebalUrl": "https://jaeview.com/map/singilje-2"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.51285_126.9136_15"
       },
       {
         "name": "응봉1구역",
@@ -3394,7 +3396,7 @@
         ],
         "phone": "010-2021-4474",
         "phoneLabel": "응봉1구역 담당자 · 010-2021-4474",
-        "jaegebalUrl": "https://jaeview.com/map/eungbong-1"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.54944_127.03193_17"
       },
       {
         "name": "한남1구역",
@@ -3423,7 +3425,7 @@
         ],
         "phone": "010-9062-4474",
         "phoneLabel": "담당자 직통 전화 · 010-9062-4474",
-        "jaegebalUrl": "https://jaegebal.com/develops/2065"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.53261_126.99274_16"
       },
       {
         "name": "노량진동 모아타운 3차",
@@ -3452,7 +3454,7 @@
         ],
         "phone": "010-7258-4474",
         "phoneLabel": "담당자 직통 전화 · 010-7258-4474",
-        "jaegebalUrl": "https://jaeview.com/map/noryangjindong-221-24"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.50943_126.94559_17"
       },
       {
         "name": "청파2구역",
@@ -3481,7 +3483,7 @@
         ],
         "phone": "010-9062-4474",
         "phoneLabel": "담당자 직통 전화 · 010-9062-4474",
-        "jaegebalUrl": "https://jaeview.com/map/cheongpa-2"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.54914_126.96667_16"
       },
       {
         "name": "공덕8구역",
@@ -3510,7 +3512,7 @@
         ],
         "phone": "010-9062-4474",
         "phoneLabel": "담당자 직통 전화 · 010-9062-4474",
-        "jaegebalUrl": "https://jaeview.com/map/gongdeok-8"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.54928_126.96105_16"
       },
       {
         "name": "봉천14구역",
@@ -3538,7 +3540,7 @@
         ],
         "phone": "010-9252-4474",
         "phoneLabel": "담당자 직통 전화 · 010-9252-4474",
-        "jaegebalUrl": "https://jaeview.com/map/bongcheon-14"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.49005_126.95858_16"
       },
       {
         "name": "신림1구역",
@@ -3567,7 +3569,7 @@
         ],
         "phone": "02-2294-7777",
         "phoneLabel": "투미 대표전화 · 02-2294-7777",
-        "jaegebalUrl": "https://jaeview.com/map/sillim-1"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.47069_126.93061_15"
       },
       {
         "name": "장위12구역",
@@ -3596,7 +3598,7 @@
         ],
         "phone": "010-9894-4474",
         "phoneLabel": "담당자 직통 전화 · 010-9894-4474",
-        "jaegebalUrl": "https://jaeview.com/map/jangwi-12"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.61338_127.0388_16"
       },
       {
         "name": "신정역세권 재개발",
@@ -3625,7 +3627,7 @@
         ],
         "phone": "010-7258-4474",
         "phoneLabel": "담당자 직통 전화 · 010-7258-4474",
-        "jaegebalUrl": "https://jaegebal.com/develops/1402"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.52623_126.85303_16"
       },
       {
         "name": "전농8구역",
@@ -3653,7 +3655,7 @@
         ],
         "phone": "010-7257-4474",
         "phoneLabel": "담당자 직통 전화 · 010-7257-4474",
-        "jaegebalUrl": "https://jaeview.com/map/jeonnong-8"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.57914_127.05488_16"
       },
       {
         "name": "금호16구역",
@@ -3681,7 +3683,7 @@
         ],
         "phone": "010-4661-4474",
         "phoneLabel": "담당자 직통 전화 · 010-4661-4474",
-        "jaegebalUrl": "https://jaeview.com/map/geumho-16"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.55169_127.01799_17"
       },
       {
         "name": "상도16구역",
@@ -3709,7 +3711,7 @@
         ],
         "phone": "010-9252-4474",
         "phoneLabel": "담당자 직통 전화 · 010-9252-4474",
-        "jaegebalUrl": "https://jaeview.com/map/sangdodong-214-sangdo-16"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.49592_126.94517_16"
       },
       {
         "name": "응봉동 모아타운",
@@ -3737,7 +3739,7 @@
         ],
         "phone": "010-2021-4474",
         "phoneLabel": "담당자 직통 전화 · 010-2021-4474",
-        "jaegebalUrl": "https://jaeview.com/map/eungbongdong-265"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.55265_127.03041_17"
       },
       {
         "name": "불광동442구역",
@@ -3770,7 +3772,7 @@
         ],
         "phone": "010-6540-4474",
         "phoneLabel": "담당자 직통 전화 · 010-6540-4474",
-        "jaegebalUrl": "https://jaeview.com/map/bulgwangdong-442"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.62477_126.92611_16"
       },
       {
         "name": "불광동445구역",
@@ -3804,7 +3806,7 @@
         ],
         "phone": "010-6540-4474",
         "phoneLabel": "불광동445구역 담당자 · 010-6540-4474",
-        "jaegebalUrl": "https://jaeview.com/map/bulgwangdong-445"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.62641_126.92302_16"
       },
       {
         "name": "수진1구역",
@@ -3835,7 +3837,7 @@
         ],
         "phone": "010-4661-4474",
         "phoneLabel": "수진1구역 담당자 · 010-4661-4474",
-        "jaegebalUrl": "https://jaeview.com/map/sujin-1"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.43821_127.13591_16"
       },
       {
         "name": "신흥3구역",
@@ -3867,7 +3869,7 @@
         ],
         "phone": "010-4661-4474",
         "phoneLabel": "신흥3구역 담당자 · 010-4661-4474",
-        "jaegebalUrl": "https://jaeview.com/map/sinheung-3"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.44327_127.14636_16"
       },
       {
         "name": "홍제3동 신통기획",
@@ -3887,7 +3889,7 @@
         "pool": "recent",
         "basis": "initial",
         "fresh": "2026-12-23",
-        "point": "<strong>초투 1.8억부터</strong> <span class=\"zp-f\">· 매매 2억</span> <span class=\"zp-f\">· 전세보증금 2,000만</span> <span class=\"zp-f\">· 무허가(뚜껑)</span> <span class=\"zp-f\">· 취득세율 4.6%</span> <span class=\"zp-f\">· 2,521세대</span> <span class=\"zp-f zp-wrap\">· 토지거래허가 예외(실거주 없음)</span>",
+        "point": "<strong>초투 1.8억부터</strong> <span class=\"zp-f\">· 매매 2억</span> <span class=\"zp-f\">· 전세보증금 2,000만</span> <span class=\"zp-f\">· 무허가(뚜껑)</span> <span class=\"zp-f\">· 취득세율 4.6%</span> <span class=\"zp-f\">· 2,521세대</span> <span class=\"zp-f zp-wrap\">· 토지거래허가(주임사로 허가 가능)</span>",
         "tags": [
           "초투 1.8억",
           "매매 2억",
@@ -3897,11 +3899,11 @@
           "2,521세대",
           "3호선 홍제역 10분",
           "신속통합기획 확정",
-          "토지거래허가 예외"
+          "토지거래허가 — 허가 요건"
         ],
         "phone": "010-9252-4474",
         "phoneLabel": "홍제3동 신통기획 담당자 · 010-9252-4474",
-        "jaegebalUrl": "https://jaeview.com/map/hongje-3"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.59249_126.95126_15"
       },
       {
         "name": "장위11구역",
@@ -3934,7 +3936,7 @@
         ],
         "phone": "010-9894-4474",
         "phoneLabel": "장위11구역 담당자 · 010-9894-4474",
-        "jaegebalUrl": "https://jaeview.com/map/jangwi-11"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.61015_127.05294_16"
       },
       {
         "name": "역삼동 도심복합개발 추진지",
@@ -3966,7 +3968,7 @@
         ],
         "phone": "010-6561-4474",
         "phoneLabel": "역삼동 도심복합개발 추진지 담당자 · 010-6561-4474",
-        "jaegebalUrl": "https://jaeview.com/map/district/gangnam-gu"
+        "jaegebalUrl": "https://jaeview.com/map?at=37.49521_127.04068_16"
       }
     ];
 
@@ -4303,17 +4305,6 @@
       return { pool: sel.pool, zones: sel.top, more: sel.more };
     }
 
-    function getNextBudgetZones(excludeNames, pool) {
-      const idx = BUDGET_OPTIONS.findIndex(o => o.id === state.budget);
-      const nextIds = [];
-      if (idx + 1 < BUDGET_OPTIONS.length) nextIds.push(BUDGET_OPTIONS[idx + 1].id);
-      if (idx - 1 >= 0) nextIds.push(BUDGET_OPTIONS[idx - 1].id);
-      const targetPool = pool === "archive" ? "archive" : "recent";
-      let list = ZONES.filter(z => z.pool === targetPool && z.budgets.some(b => nextIds.includes(b)) && !excludeNames.includes(z.name));
-      if (state.live === "no") list = list.filter(z => z.liveNoOk);
-      return list.sort((a, b) => a.minB - b.minB);
-    }
-
     function getJaegebalUrl(z) {
       return z.jaegebalUrl || "https://jaegebal.com/";
     }
@@ -4496,9 +4487,6 @@
       // 사업단계를 골랐는데 상위 5장에 다른 단계 구역이 섞였을 때만 안내 1줄을 띄운다
       const offSpeedNotice = state.speed !== "any" && matched.some(z => !z.speed.includes(state.speed));
       const isArchive = result.pool === "archive";
-      const moreZones = getNextBudgetZones(matchedNames.concat(result.more.map(z => z.name)), result.pool);
-      const moreCount = Math.max(moreZones.length, 3);
-      const morePreview = moreZones.slice(0, 2).map(z => z.name.split(" (")[0]).join(", ");
 
       trackEvent("result_view", {
         budget: budgetLabel,
@@ -4553,11 +4541,6 @@
           ${result.more.map(z => zoneCardHtml(z, budgetLabel)).join("")}
         </div>
         ` : ""}
-
-        <div class="more-zones-box">
-          <strong>➕ 예산을 한 단계 넓히면 인접 금액대 구역 ${moreCount}곳이 더 있습니다.</strong>
-          ${morePreview ? `<b>${morePreview}</b> 외 비공개 급매까지 전화·신청으로 정확한 리스트를 받아보세요.` : `예산 전후 <b>비공개 급매·인접 구역</b>은 전화·신청으로 받아보세요.`}
-        </div>
 
         <div class="cta-stack">
           <a href="tel:02-2294-7777" class="btn-primary" onclick="trackEvent('cta_call', { budget: '${budgetLabel}', zones: '${matchedNames.join(', ')}' })">
