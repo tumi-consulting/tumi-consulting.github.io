@@ -1594,6 +1594,47 @@
     * { transition: none !important; animation: none !important; }
   }
 </style>
+<style id="home-search-style">
+  /* ---------- 메인 통합 검색 (2026-12-26) ---------- */
+  .home-search-band { padding: 16px 0 0; }
+  .home-search { position: relative; max-width: 760px; margin: 0 auto; }
+  .hs-form { position: relative; display: flex; align-items: center; gap: 10px; height: 58px; padding: 0 12px 0 20px; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 999px; box-shadow: var(--shadow-soft); transition: border-color 0.15s ease, box-shadow 0.15s ease; }
+  .hs-form:focus-within { border-color: var(--navy); box-shadow: 0 0 0 4px rgba(19, 28, 43, 0.07), var(--shadow-soft); }
+  .hs-ico { flex: 0 0 auto; width: 20px; height: 20px; color: var(--muted-2); }
+  .hs-form input { -webkit-appearance: none; appearance: none; flex: 1 1 auto; min-width: 0; height: 100%; padding: 0; border: 0; outline: none; background: transparent; font: inherit; font-size: 16px; font-weight: 600; letter-spacing: -0.02em; color: var(--text); }
+  .hs-form input::-webkit-search-cancel-button, .hs-form input::-webkit-search-decoration { -webkit-appearance: none; display: none; }
+  .hs-form input::placeholder { color: var(--muted-2); font-weight: 500; }
+  .hs-clear { display: none; flex: 0 0 auto; width: 36px; height: 36px; border: 0; border-radius: 50%; background: var(--bg); color: var(--muted); font-size: 15px; line-height: 1; cursor: pointer; align-items: center; justify-content: center; }
+  .hs-clear:hover { color: var(--navy); background: #EFEBE3; }
+  .home-search.has-value .hs-clear { display: inline-flex; }
+  .hs-panel { position: absolute; left: 0; right: 0; top: calc(100% + 10px); z-index: 45; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 18px 48px rgba(19, 28, 43, 0.16); padding: 10px; max-height: min(68vh, 540px); overflow-y: auto; overscroll-behavior: contain; }
+  .hs-panel[hidden] { display: none; }
+  .hs-meta { padding: 6px 10px 8px; font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: -0.01em; }
+  .hs-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+  .hs-item { min-width: 0; }
+  .hs-link { display: flex; align-items: flex-start; gap: 10px; padding: 11px 10px; border-radius: 12px; }
+  .hs-link:hover, .hs-link:focus-visible { background: var(--bg); }
+  .hs-badge { flex: 0 0 auto; margin-top: 1px; font-size: 11px; font-weight: 800; border-radius: 6px; padding: 4px 7px; line-height: 1.2; white-space: nowrap; letter-spacing: -0.01em; }
+  .hs-badge.is-analysis { background: rgba(19, 28, 43, 0.07); color: #2A3546; }
+  .hs-badge.is-column { background: var(--orange-soft); color: #C75200; }
+  .hs-badge.is-qa { background: rgba(25, 92, 168, 0.09); color: #1B5FA8; }
+  .hs-main { flex: 1 1 auto; min-width: 0; display: grid; gap: 3px; }
+  .hs-title { font-size: 14.5px; font-weight: 700; color: var(--navy); line-height: 1.45; letter-spacing: -0.02em; word-break: keep-all; overflow-wrap: anywhere; }
+  .hs-sub { font-size: 12.5px; color: var(--muted); line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; word-break: keep-all; }
+  .hs-go { flex: 0 0 auto; color: #C9C4B9; font-size: 14px; margin-top: 2px; }
+  .hs-mark { background: rgba(255, 107, 0, 0.16); color: inherit; border-radius: 3px; padding: 0 1px; }
+  .hs-empty { padding: 22px 10px 20px; text-align: center; font-size: 14px; font-weight: 600; color: var(--muted); }
+  @media (max-width: 640px) {
+    .home-search-band { padding-top: 12px; }
+    .hs-form { height: 52px; padding: 0 8px 0 15px; gap: 8px; }
+    .hs-ico { width: 18px; height: 18px; }
+    .hs-form input { font-size: 15px; }
+    .hs-clear { width: 34px; height: 34px; }
+    .hs-panel { border-radius: 16px; padding: 8px; }
+    .hs-link { padding: 10px 8px; gap: 8px; }
+    .hs-title { font-size: 14px; }
+  }
+</style>
 <!-- ============ STRUCTURED DATA (JSON-LD) ============ -->
 <script type="application/ld+json">
 {
@@ -1808,6 +1849,23 @@
     </div>
   </section>
 
+  <!-- ============ UNIFIED SEARCH (2026-12-26) ============ -->
+  <section class="home-search-band" aria-label="통합 검색">
+    <div class="wrap">
+      <div class="home-search" id="homeSearch">
+        <form class="hs-form" id="hsForm" role="search" autocomplete="off">
+          <svg class="hs-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input id="hsInput" type="search" placeholder="구역명·키워드 검색 (예: 성수, 마천, 재초환, 무허가)" aria-label="구역명·키워드 통합 검색" aria-controls="hsPanel" autocomplete="off" enterkeyhint="search" />
+          <button class="hs-clear" id="hsClear" type="button" aria-label="검색어 지우기">✕</button>
+        </form>
+        <div class="hs-panel" id="hsPanel" hidden>
+          <div class="hs-meta" id="hsMeta" aria-live="polite"></div>
+          <ul class="hs-list" id="hsList"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ REPORT ARCHIVE ============ -->
   <section class="section" id="report">
     <div class="wrap">
@@ -1859,10 +1917,18 @@
         <a class="sec-more" href="/home/column/">전체 보기 <span class="arrow" aria-hidden="true">→</span></a>
       </div>
 
-      <div class="column-empty">
-        <span class="ce-status"><span class="dot" aria-hidden="true"></span>첫 칼럼 · 영상 요약 준비 중</span>
-        <h3>김제경 소장의 칼럼과 투미TV 롱폼 영상 요약이 이곳에 차례로 올라옵니다</h3>
-        <p>첫 글이 정리되는 대로 이곳에 차례로 올려 드립니다.</p>
+      <div class="post-grid">
+        <a class="post post-thumb-card" href="/home/posts/jaechohwan.html">
+          <div class="post-thumb">
+            <img src="/home/images/jaechohwan-1226/1.png" alt="재초환 부과 시작 — 반포 현대 2.2억, 매매 전 특약 필수" width="1024" height="1024" loading="lazy" decoding="async" />
+          </div>
+          <div class="post-body">
+            <div class="tag-row"><span class="tag tag-district">투미TV 요약</span><span class="tag tag-type">재초환</span></div>
+            <h3>재초환 부과 시작, 반포 현대 2.2억…매매 전 특약 필수</h3>
+            <p>재초환 부담금이 실제 고지서로 날아오기 시작했습니다. 2026년 11월 기준 반포 현대 재건축은 조합원 1인당 평균 2억 2천만 원이 부과됐습니다. 매매 전 특약으로 부담 주체를 정해 두지 않으면 나중에 다툴 수밖에 없습니다.</p>
+            <div class="post-foot"><span class="foot-label">투미 칼럼</span><span class="sep"></span><time datetime="2026-12-26">2026.12.26</time><span class="go">글 보기 →</span></div>
+          </div>
+        </a>
       </div>
     </div>
   </section>
@@ -2206,6 +2272,181 @@
       window.scrollTo({ top: top, behavior: "smooth" });
     });
   });
+})();
+</script>
+<script id="home-search-js">
+(function () {
+  "use strict";
+  var FALLBACK = {  "updated": "2026-12-26",  "analysis": [    {      "id": "seongsu4",      "title": "성수전략4구역 재개발, 한강변 64층에 20억 초반대 진입",      "url": "/home/posts/seongsu4.html",      "thumb": "/home/images/seongsu4-1226/1.png",      "thumbAlt": "성수전략4구역 재개발 — 한강변 64층, 초투 20억 초반대",      "date": "2026-12-26",      "area": "서울 성동구",      "stage": "사업시행인가 공람",      "excerpt": "성수전략4구역이 사업시행계획인가 공람에 들어갔습니다. 한강 바로 앞 최고 64층 대단지, 지금 20억 초반대부터 들어갈 수 있는 문이 열려 있습니다.",      "tags": [        "성수전략4구역",        "성수전략정비구역",        "성수동재개발",        "성수르엘S70",        "성동구재개발"      ]    },    {      "id": "macheon2",      "title": "마천2구역 재개발, 조합설립인가에 6억 중후반대 진입",      "url": "/home/posts/macheon2.html",      "thumb": "/home/images/macheon2-1226/1.png",      "thumbAlt": "마천2구역 재개발 — 조합설립인가, 초투 6억 중후반대",      "date": "2026-12-26",      "area": "서울 송파구",      "stage": "조합설립인가",      "excerpt": "마천2구역이 2026년 12월 24일 조합설립인가를 받았습니다. 마천역 초역세권·마천초 초품아 입지에 지금 6억 중후반대부터 들어갈 수 있는 문이 열려 있습니다.",      "tags": [        "마천2구역",        "마천2구역재개발",        "거여마천뉴타운",        "마천역재개발",        "송파구재개발"      ]    }  ],  "column": [    {      "id": "jaechohwan",      "title": "재초환 부과 시작, 반포 현대 2.2억…매매 전 특약 필수",      "url": "/home/posts/jaechohwan.html",      "thumb": "/home/images/jaechohwan-1226/1.png",      "thumbAlt": "재초환 부과 시작 — 반포 현대 2.2억 · 매매 전 특약 필수",      "date": "2026-12-26",      "area": "투미TV 요약",      "stage": "재초환",      "excerpt": "재초환 부담금이 실제 고지서로 날아오기 시작했습니다. 2026년 11월 기준 반포 현대 재건축은 조합원 1인당 평균 2억 2천만 원이 부과됐습니다. 매매 전 특약으로 부담 주체를 정해 두지 않으면 나중에 다툴 수밖에 없습니다.",      "tags": [        "재초환",        "재건축초과이익환수제",        "재건축부담금",        "재건축재개발",        "투미TV"      ]    }  ],  "qa": [    {      "id": "q1",      "question": "무허가주택도 입주권이 나오나요?",      "summary": "결론부터 말씀드리면, 무허가건물확인원이 있으면 나옵니다.",      "answer": "\u003cp class=\"qa-conclusion\"\u003e\u003cstrong\u003e결론부터 말씀드리면, 무허가건물확인원이 있으면 나옵니다.\u003c/strong\u003e\u003c/p\u003e\n\u003cp\u003e구청에서 무허가건물확인원이 발급된다는 것 자체가 기준 날짜 이전부터 있던 건물로 공식 인정받았다는 뜻입니다. 다만 확인원이 있더라도 아래 조건을 맞춰야 실제로 입주권을 받을 수 있습니다.\u003c/p\u003e\n\u003col\u003e\n\u003cli\u003e\u003cstrong\u003e실제로 주거용으로 사용하고 있어야 합니다\u003c/strong\u003e (창고·점포 등이 아닌 사람이 사는 집)\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003e신축·증축·개축의 흔적이 없어야 합니다\u003c/strong\u003e (기존 건물에서 새로 짓거나 넓히면 인정되지 않을 수 있음)\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003e해당 구역 조합 정관에서 인정해야 합니다\u003c/strong\u003e (대부분 인정하지만 구역별 확인 필요)\u003c/li\u003e\n\u003c/ol\u003e\n\u003cdiv class=\"qa-cta\"\u003e\n\u003cp class=\"qa-cta-label\"\u003e담당자 1:1 확인\u003c/p\u003e\n\u003cp class=\"qa-cta-text\"\u003e물건지 주소만 알려주시면 해당 구역 정관과 건물 상태 기준으로 입주권이 나오는지 바로 확인해 드립니다.\u003c/p\u003e\n\u003c/div\u003e",      "date": "2026-12-15",      "category": "입주권"    },    {      "id": "q2",      "question": "무허가주택 거래 시 장점이 뭔가요?",      "summary": "적은 초기 투자금으로 원하는 구역에 들어갈 수 있고, 유주택자에게는 취득세 면에서도 유리합니다.",      "answer": "\u003cp class=\"qa-conclusion\"\u003e\u003cstrong\u003e적은 초기 투자금으로 원하는 구역에 들어갈 수 있고, 유주택자에게는 취득세 면에서도 유리합니다.\u003c/strong\u003e\u003c/p\u003e\n\u003cp\u003e무허가주택은 같은 구역의 일반 빌라·단독주택보다 집값 자체가 저렴해서 \u003cstrong\u003e훨씬 적은 돈으로 원하는 재개발 구역에 진입\u003c/strong\u003e할 수 있는 것이 가장 큰 장점입니다.\u003c/p\u003e\n\u003cp\u003e세금 면에서는 매수하시는 분의 상황에 따라 장단점이 갈립니다.\u003c/p\u003e\n\u003cul\u003e\n\u003cli\u003e\u003cstrong\u003e유주택자\u003c/strong\u003e가 매수할 때는 일반 주택과 달리 취득세 중과 부담을 줄일 수 있어 \u003cstrong\u003e오히려 더 유리\u003c/strong\u003e한 경우가 많습니다. (단, 건물 연식에 따라 달라 확인 필요)\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003e무주택자\u003c/strong\u003e가 매수할 때는 일반 주택보다 \u003cstrong\u003e취득세가 더 나오지만\u003c/strong\u003e, 그만큼 훨씬 적은 초기 투자금으로 원하는 구역의 입주권을 확보할 수 있다는 장점이 큽니다.\u003c/li\u003e\n\u003c/ul\u003e\n\u003cdiv class=\"qa-cta\"\u003e\n\u003cp class=\"qa-cta-label\"\u003e담당자 1:1 확인\u003c/p\u003e\n\u003cp class=\"qa-cta-text\"\u003e물건 연식과 현재 상황에 따라 취득세와 예상 분담금이 달라집니다. 관심 구역과 예산을 알려주시면 내 조건에 맞는지 1:1로 짚어 드립니다.\u003c/p\u003e\n\u003c/div\u003e",      "date": "2026-12-15",      "category": "세금·거래"    },    {      "id": "q3",      "question": "재개발도 초과이익환수제(재초환) 걸리나요?",      "summary": "아니요, 재개발은 걸리지 않습니다.",      "answer": "\u003cp class=\"qa-conclusion\"\u003e\u003cstrong\u003e아니요, 재개발은 걸리지 않습니다.\u003c/strong\u003e\u003c/p\u003e\n\u003cp\u003e초과이익환수제는 이름 그대로 \u003cstrong\u003e재건축\u003c/strong\u003e(및 소규모재건축)에만 붙는 제도입니다.\u003c/p\u003e\n\u003cp\u003e재개발은 집값이 아무리 많이 올라도 조합원 1인당 수억 원씩 내는 초과이익 부담금이 \u003cstrong\u003e0원\u003c/strong\u003e입니다.\u003c/p\u003e\n\u003cp class=\"qa-sub\"\u003e\u003cstrong\u003e그럼 재개발에는 규제가 없나요?\u003c/strong\u003e\u003c/p\u003e\n\u003cul\u003e\n\u003cli\u003e초과이익 부담금은 없지만, 대신 사업 계획에 따라 \u003cstrong\u003e임대주택 비율\u003c/strong\u003e이나 공공시설 기부 같은 조건이 붙습니다.\u003c/li\u003e\n\u003cli\u003e분양가상한제는 서울 전체가 아니라 \u003cstrong\u003e강남·서초·송파·용산 4개 구\u003c/strong\u003e의 일반분양에만 적용됩니다.\u003c/li\u003e\n\u003cli\u003e서울 전역이 토지거래허가구역이라 \u003cstrong\u003e아파트\u003c/strong\u003e를 살 땐 구청 허가와 실거주 조건이 붙지만, 재개발 구역의 \u003cstrong\u003e빌라·단독주택\u003c/strong\u003e은 허가 대상이 아니어서 상대적으로 거래가 자유롭습니다.\u003c/li\u003e\n\u003c/ul\u003e\n\u003cdiv class=\"qa-cta\"\u003e\n\u003cp class=\"qa-cta-label\"\u003e담당자 1:1 확인\u003c/p\u003e\n\u003cp class=\"qa-cta-text\"\u003e관심 구역의 임대 비율과 사업성 구조까지 함께 봐야 진짜 수익이 보입니다. 구역명을 알려주시면 바로 정리해 드립니다.\u003c/p\u003e\n\u003c/div\u003e",      "date": "2026-12-15",      "category": "규제"    },    {      "id": "q4",      "question": "조합설립되면 전매제한 걸리는 거 아닌가요?",      "summary": "재건축과 헷갈리기 쉽습니다. 재개발은 ‘관리처분인가’ 전까지 팔 수 있습니다.",      "answer": "\u003cp class=\"qa-conclusion\"\u003e\u003cstrong\u003e재건축과 헷갈리기 쉽습니다. 재개발은 ‘관리처분인가’ 전까지 팔 수 있습니다.\u003c/strong\u003e\u003c/p\u003e\n\u003cp\u003e서울 전역이 투기과열지구로 묶여 있어도, \u003cstrong\u003e재개발\u003c/strong\u003e과 \u003cstrong\u003e재건축\u003c/strong\u003e은 매도가 막히는 시점이 완전히 다릅니다.\u003c/p\u003e\n\u003cul\u003e\n\u003cli\u003e\u003cstrong\u003e재건축\u003c/strong\u003e: 조합설립인가가 나면 바로 팔 수 없게 막힙니다.\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003e재개발\u003c/strong\u003e: 훨씬 뒤 단계인 \u003cstrong\u003e관리처분계획인가\u003c/strong\u003e가 나야 조합원 지위를 넘기는 것이 막힙니다.\u003c/li\u003e\n\u003c/ul\u003e\n\u003cp\u003e그래서 재개발은 조합이 생긴 뒤에도 중간에 팔고 나올 수 있는 기간이 훨씬 깁니다.\u003c/p\u003e\n\u003cp class=\"qa-sub\"\u003e\u003cstrong\u003e예외로 팔 수 있는 경우\u003c/strong\u003e\u003c/p\u003e\n\u003cul\u003e\n\u003cli\u003e\u003cstrong\u003e2018년 1월 24일 이전\u003c/strong\u003e에 이미 사업시행인가를 신청한 오래된 구역(노량진·청량리·북아현 등)은 관리처분인가가 지나도 거래가 가능합니다.\u003c/li\u003e\n\u003cli\u003e제한에 걸린 구역이라도 집주인이 \u003cstrong\u003e1주택자로 10년 보유·5년 거주\u003c/strong\u003e했거나, 직장·질병 등으로 가족 모두가 다른 지역으로 이사하는 등 예외 사유에 해당하면 팔 수 있습니다. (단, 여러 사람이 지분으로 나눠 가진 경우는 각자 요건을 따져야 합니다.)\u003c/li\u003e\n\u003c/ul\u003e\n\u003cdiv class=\"qa-cta\"\u003e\n\u003cp class=\"qa-cta-label\"\u003e담당자 1:1 확인\u003c/p\u003e\n\u003cp class=\"qa-cta-text\"\u003e보고 계신 구역이 현재 제한 전인지, 매도인이 예외 요건에 해당하는지 구역명만 주시면 바로 확인해 드립니다.\u003c/p\u003e\n\u003c/div\u003e",      "date": "2026-12-15",      "category": "전매·매도"    },    {      "id": "q5",      "question": "재개발 투자가 재건축이나 아파트 투자보다 특별히 좋은 점이 있나요?",      "summary": "적은 돈으로 시작할 수 있고, 토지거래허가·초과이익환수제 부담이 없으며, 보유세도 가볍습니다.",      "answer": "\u003cp class=\"qa-conclusion\"\u003e\u003cstrong\u003e적은 돈으로 시작할 수 있고, 토지거래허가·초과이익환수제 부담이 없으며, 보유세도 가볍습니다.\u003c/strong\u003e\u003c/p\u003e\n\u003col\u003e\n\u003cli\u003e\u003cstrong\u003e초기 투자금이 낮습니다\u003c/strong\u003e: 아파트가 아니라 오래된 빌라·단독주택을 사서 새 아파트로 바꾸는 구조라 진입 문턱이 낮습니다.\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003e토지거래허가를 안 받아도 됩니다\u003c/strong\u003e: 서울 아파트는 구청 허가와 실거주 조건이 붙지만, 재개발 구역의 빌라·단독주택은 허가 대상이 아니어서 매수가 훨씬 자유롭습니다.\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003e공시가격이 낮아 보유세 부담이 적습니다\u003c/strong\u003e: 사업이 진행되는 동안 내는 재산세·종부세 등 보유세 부담이 일반 아파트에 비해 훨씬 가볍습니다.\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003e초과이익환수제(재초환)가 없습니다\u003c/strong\u003e: 재건축처럼 나중에 부담금을 수억 원씩 낼 걱정이 없습니다.\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003e출구가 오래 열려 있습니다\u003c/strong\u003e: 재건축은 조합설립 후 거래가 막히지만, 재개발은 관리처분인가 전까지 팔고 나올 수 있어 자금 운용이 유연합니다.\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003e일반분양 물량이 많습니다\u003c/strong\u003e: 기존 집이 적고 저층인 곳에 고층 아파트를 짓기 때문에 일반분양 수익이 커져 조합원 분담금을 줄이는 데 유리합니다.\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003e이미 완성된 도심 입지입니다\u003c/strong\u003e: 교통·학군·상권이 이미 자리 잡은 서울 도심에 새 아파트를 갖는 구조입니다.\u003c/li\u003e\n\u003c/ol\u003e\n\u003cdiv class=\"qa-cta\"\u003e\n\u003cp class=\"qa-cta-label\"\u003e담당자 1:1 확인\u003c/p\u003e\n\u003cp class=\"qa-cta-text\"\u003e내 예산과 투자 기간에 맞춰 어떤 구역이 가장 유리할지 구역별 예상 분담금까지 넣어 비교해 드립니다.\u003c/p\u003e\n\u003c/div\u003e",      "date": "2026-12-15",      "category": "투자"    }  ]};
+  var root = document.getElementById("homeSearch");
+  var form = document.getElementById("hsForm");
+  var input = document.getElementById("hsInput");
+  var clearBtn = document.getElementById("hsClear");
+  var panel = document.getElementById("hsPanel");
+  var meta = document.getElementById("hsMeta");
+  var list = document.getElementById("hsList");
+  if (!root || !input || !panel || !list) return;
+
+  var ITEMS = [];
+  var loaded = false;
+
+  function stripHtml(s) {
+    return String(s == null ? "" : s).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+  }
+  function norm(s) { return String(s == null ? "" : s).toLowerCase().replace(/\s+/g, " ").trim(); }
+
+  function makeItems(json) {
+    var out = [];
+    (json && json.analysis || []).forEach(function (p) {
+      out.push({ cat: "구역 분석", key: "analysis", href: p.url, title: p.title, sub: stripHtml(p.excerpt),
+        fields: [p.title, p.excerpt, p.area, p.stage, (p.tags || []).join(" ")] });
+    });
+    (json && json.column || []).forEach(function (p) {
+      out.push({ cat: "투미 칼럼", key: "column", href: p.url, title: p.title, sub: stripHtml(p.excerpt),
+        fields: [p.title, p.excerpt, p.area, p.stage, (p.tags || []).join(" ")] });
+    });
+    (json && json.qa || []).forEach(function (q) {
+      out.push({ cat: "실무 Q&A", key: "qa", href: "/home/qa/", title: q.question, sub: stripHtml(q.summary || q.answer),
+        fields: [q.question, q.summary, stripHtml(q.answer), q.category] });
+    });
+    out.forEach(function (it) {
+      it.hay = norm(it.fields.join(" "));
+      it.hayTitle = norm(it.title);
+    });
+    return out;
+  }
+
+  function setData(json) {
+    ITEMS = makeItems(json);
+    loaded = true;
+    if (input.value.trim()) render();
+  }
+
+  function highlight(el, text, tokens) {
+    var str = String(text == null ? "" : text);
+    var low = str.toLowerCase();
+    var ranges = [];
+    tokens.forEach(function (t) {
+      if (!t) return;
+      var from = 0, idx;
+      while ((idx = low.indexOf(t, from)) !== -1) {
+        ranges.push([idx, idx + t.length]);
+        from = idx + t.length;
+      }
+    });
+    if (!ranges.length) { el.textContent = str; return; }
+    ranges.sort(function (a, b) { return a[0] - b[0] || b[1] - a[1]; });
+    var merged = [];
+    ranges.forEach(function (r) {
+      var last = merged[merged.length - 1];
+      if (last && r[0] <= last[1]) { last[1] = Math.max(last[1], r[1]); }
+      else merged.push([r[0], r[1]]);
+    });
+    var pos = 0;
+    merged.forEach(function (r) {
+      if (r[0] > pos) el.appendChild(document.createTextNode(str.slice(pos, r[0])));
+      var m = document.createElement("mark");
+      m.className = "hs-mark";
+      m.textContent = str.slice(r[0], r[1]);
+      el.appendChild(m);
+      pos = r[1];
+    });
+    if (pos < str.length) el.appendChild(document.createTextNode(str.slice(pos)));
+  }
+
+  function render() {
+    var q = input.value.trim();
+    root.classList.toggle("has-value", !!q);
+    if (!q) { panel.hidden = true; list.innerHTML = ""; meta.textContent = ""; return; }
+    var tokens = norm(q).split(" ").filter(Boolean);
+    var res = [];
+    ITEMS.forEach(function (it, i) {
+      var ok = tokens.every(function (t) { return it.hay.indexOf(t) !== -1; });
+      if (!ok) return;
+      var score = 0;
+      tokens.forEach(function (t) {
+        if (it.hayTitle.indexOf(t) !== -1) score += 3;
+        if (norm(it.sub).indexOf(t) !== -1) score += 1;
+      });
+      res.push({ it: it, score: score, i: i });
+    });
+    res.sort(function (a, b) { return b.score - a.score || a.i - b.i; });
+    var counts = { analysis: 0, column: 0, qa: 0 };
+    res.forEach(function (r) { counts[r.it.key]++; });
+
+    list.innerHTML = "";
+    if (!res.length) {
+      meta.textContent = "'" + q + "' 검색 결과 0건";
+      var empty = document.createElement("li");
+      empty.className = "hs-empty";
+      empty.textContent = "일치하는 글이 없습니다.";
+      list.appendChild(empty);
+      panel.hidden = false;
+      return;
+    }
+    meta.textContent = "'" + q + "' 검색 결과 " + res.length + "건 · 구역 분석 " + counts.analysis
+      + " · 투미 칼럼 " + counts.column + " · 실무 Q&A " + counts.qa;
+
+    res.slice(0, 20).forEach(function (r) {
+      var it = r.it;
+      var li = document.createElement("li");
+      li.className = "hs-item";
+      var a = document.createElement("a");
+      a.className = "hs-link";
+      a.href = it.href;
+      a.setAttribute("data-cat", it.key);
+      var badge = document.createElement("span");
+      badge.className = "hs-badge is-" + it.key;
+      badge.textContent = it.cat;
+      var main = document.createElement("span");
+      main.className = "hs-main";
+      var title = document.createElement("span");
+      title.className = "hs-title";
+      highlight(title, it.title, tokens);
+      var sub = document.createElement("span");
+      sub.className = "hs-sub";
+      highlight(sub, it.sub, tokens);
+      main.appendChild(title);
+      if (it.sub) main.appendChild(sub);
+      var go = document.createElement("span");
+      go.className = "hs-go";
+      go.setAttribute("aria-hidden", "true");
+      go.textContent = "→";
+      a.appendChild(badge);
+      a.appendChild(main);
+      a.appendChild(go);
+      li.appendChild(a);
+      list.appendChild(li);
+    });
+    panel.hidden = false;
+  }
+
+  form.addEventListener("submit", function (e) { e.preventDefault(); render(); });
+  input.addEventListener("input", render);
+  input.addEventListener("focus", function () { if (input.value.trim()) render(); });
+  clearBtn.addEventListener("click", function () {
+    input.value = "";
+    root.classList.remove("has-value");
+    panel.hidden = true;
+    list.innerHTML = "";
+    meta.textContent = "";
+    input.focus();
+  });
+  input.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { panel.hidden = true; }
+  });
+  document.addEventListener("click", function (e) {
+    if (!root.contains(e.target)) panel.hidden = true;
+  });
+
+  /* 인라인 fallback 으로 즉시 동작 → posts.json 한 번 불러와 최신 데이터로 교체 */
+  setData(FALLBACK);
+  if (typeof fetch === "function") {
+    fetch("/home/data/posts.json", { cache: "no-store" })
+      .then(function (res) { if (!res.ok) throw new Error("HTTP " + res.status); return res.json(); })
+      .then(setData)
+      .catch(function () { /* fallback 유지 */ });
+  }
 })();
 </script>
 </body>

@@ -67,8 +67,15 @@
   "mainEntity": {
     "@type": "ItemList",
     "itemListOrder": "https://schema.org/ItemListOrderDescending",
-    "numberOfItems": 0,
-    "itemListElement": []
+    "numberOfItems": 1,
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "url": "https://tumi7777.com/home/posts/jaechohwan.html",
+        "name": "재초환 부과 시작, 반포 현대 2.2억…매매 전 특약 필수"
+      }
+    ]
   }
 }
 </script>
@@ -641,6 +648,8 @@
     color: var(--navy);
     line-height: 1.3;
   }
+  .sec-title .sec-title-link { color: inherit; text-decoration: none; transition: color 0.15s ease; }
+  .sec-title .sec-title-link:hover { color: var(--orange-deep); }
   .sec-sub {
     margin: 8px 0 0;
     font-size: 14px;
@@ -1794,25 +1803,26 @@
           <h1>투미 칼럼</h1>
           <p class="cat-sub">김제경 소장이 직접 쓰는 시장 인사이트와 투미TV 롱폼 영상 핵심 요약을 모아 두는 곳입니다.</p>
         </div>
-        <span class="cat-count" id="catCount" hidden>총 <strong>0</strong>편</span>
+        <span class="cat-count" id="catCount">총 <strong>1</strong>편</span>
       </div>
 
-      <div class="cat-toolbar" id="catToolbar" hidden>
+      <div class="cat-toolbar" id="catToolbar">
         <div class="cat-search" id="searchWrap">
           <input id="searchInput" type="search" placeholder="칼럼·영상 키워드 검색" aria-label="투미 칼럼 검색" autocomplete="off" />
           <svg class="s-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
           <button class="s-clear" id="searchClear" type="button" aria-label="검색어 지우기">✕</button>
         </div>
-        <div class="cat-filters" id="areaFilters" role="group" aria-label="지역 필터" hidden>
-          
+        <div class="cat-filters" id="areaFilters" role="group" aria-label="지역 필터">
+          <button type="button" class="cat-chip is-active" data-area="all" aria-pressed="true">전체 <span class="n">1</span></button>
+          <button type="button" class="cat-chip" data-area="투미TV 요약" aria-pressed="false">투미TV 요약 <span class="n">1</span></button>
         </div>
       </div>
 
-      <div class="cat-grid" id="catList" hidden>
-        
+      <div class="cat-grid" id="catList">
+        <article class="cat-card"><a class="cat-card-link" href="/home/posts/jaechohwan.html"><div class="cat-thumb"><img src="/home/images/jaechohwan-1226/1.png" alt="재초환 부과 시작 — 반포 현대 2.2억 · 매매 전 특약 필수" width="1024" height="1024" loading="lazy" decoding="async" /></div><div class="cat-body"><div class="tag-row"><span class="tag tag-district">투미TV 요약</span><span class="tag tag-type">재초환</span></div><h3>재초환 부과 시작, 반포 현대 2.2억…매매 전 특약 필수</h3><p>재초환 부담금이 실제 고지서로 날아오기 시작했습니다. 2026년 11월 기준 반포 현대 재건축은 조합원 1인당 평균 2억 2천만 원이 부과됐습니다. 매매 전 특약으로 부담 주체를 정해 두지 않으면 나중에 다툴 수밖에 없습니다.</p><div class="post-foot"><span class="foot-label">투미 칼럼</span><span class="sep" aria-hidden="true"></span><time datetime="2026-12-26">2026.12.26</time><span class="go">글 보기 →</span></div></div></a></article>
       </div>
 
-      <div class="column-empty cat-empty" id="columnEmpty">
+      <div class="column-empty cat-empty" id="columnEmpty" hidden>
         <span class="ce-status"><span class="dot" aria-hidden="true"></span>첫 칼럼 · 영상 요약 준비 중</span>
         <h3>투미TV 롱폼 요약과 김제경 소장의 칼럼이 곧 올라옵니다</h3>
         <p>첫 글이 정리되는 대로 이곳에 차례로 올려 드립니다.</p>
