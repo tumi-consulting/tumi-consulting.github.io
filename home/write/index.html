@@ -269,11 +269,11 @@
 
 <header class="appbar">
   <div class="inner">
-    <a class="brand" href="/home/" aria-label="투미 홈페이지로"><span class="mark" aria-hidden="true">ㅌ</span><span>투미</span></a>
+    <a class="brand" href="/" aria-label="투미 홈페이지로"><span class="mark" aria-hidden="true">ㅌ</span><span>투미</span></a>
     <span class="divider" aria-hidden="true"></span>
     <div class="page-title">구역 분석 글쓰기<span>홈페이지 /home/posts/ · 직원용</span></div>
     <span class="badge-auth"><span class="dot"></span>검색엔진 비공개 · 직원용</span>
-    <a class="link-home" href="/home/">← 홈페이지</a>
+    <a class="link-home" href="/">← 홈페이지</a>
   </div>
 </header>
 
@@ -572,7 +572,7 @@ var POST_CSS = "\n  :root {\n    --bg: #F8F7F4;\n    --surface: #FFFFFF;\n    --
   var LS_CURRENT = "tumiHomeWrite.current.v1";
   var LS_DRAFTS = "tumiHomeWrite.drafts.v1";
   var KAKAO = "https://pf.kakao.com/_XWxjbs";
-  var DIAG = "https://tumi7777.com/";
+  var DIAG = "https://tumi7777.com/diagnosis/";
   var SITE = "투미재개발부동산중개법인";
 
   var $ = function (id) { return document.getElementById(id); };
@@ -1088,7 +1088,7 @@ var POST_CSS = "\n  :root {\n    --bg: #F8F7F4;\n    --surface: #FFFFFF;\n    --
       "inLanguage": "ko-KR",
       "datePublished": dateIso,
       "dateModified": dateIso,
-      "author": { "@type": "Organization", "name": SITE, "url": "https://tumi7777.com/home/" },
+      "author": { "@type": "Organization", "name": SITE, "url": "https://tumi7777.com/" },
       "publisher": { "@type": "Organization", "name": SITE, "logo": { "@type": "ImageObject", "url": "https://tumi7777.com/og-tumi.jpg" } },
       "image": cover ? [cover] : [],
       "mainEntityOfPage": { "@type": "WebPage", "@id": url },
@@ -1113,11 +1113,11 @@ var POST_CSS = "\n  :root {\n    --bg: #F8F7F4;\n    --surface: #FFFFFF;\n    --
       '<style>' + POST_CSS + '</style>\n</head>\n<body>\n' +
       '<a class="skip-link" href="#main">본문 바로가기</a>\n' +
       '<header class="site-header"><div class="wrap nav">' +
-      '<a class="brand" href="/home/"><span class="mark" aria-hidden="true">ㅌ</span><span>투미</span><span class="sub">재개발부동산중개법인</span></a>' +
-      '<nav class="gnb"><a href="' + DIAG + '">구역 진단기</a><a href="/home/#report" class="is-active">구역 분석</a><a href="/home/#qa">재개발 실무 Q&amp;A</a><a href="https://tumi7777.com/sell/">매도 접수</a><a class="is-cta" href="' + KAKAO + '">카톡 상담</a></nav>' +
-      '<a class="m-back" href="/home/#report">← 목록</a></div></header>\n' +
+      '<a class="brand" href="/"><span class="mark" aria-hidden="true">ㅌ</span><span>투미</span><span class="sub">재개발부동산중개법인</span></a>' +
+      '<nav class="gnb"><a href="' + DIAG + '">구역 진단기</a><a href="/#report" class="is-active">구역 분석</a><a href="/#qa">재개발 실무 Q&amp;A</a><a href="https://tumi7777.com/sell/">매도 접수</a><a class="is-cta" href="' + KAKAO + '">카톡 상담</a></nav>' +
+      '<a class="m-back" href="/#report">← 목록</a></div></header>\n' +
       '<main id="main">\n' +
-      '<div class="wrap crumb"><a href="/home/">홈</a><span class="sep">›</span><a href="/home/#report">구역 분석</a><span class="sep">›</span><span>' + esc(area) + '</span><span class="sep">›</span><b>' + esc(zoneName) + '</b></div>\n' +
+      '<div class="wrap crumb"><a href="/">홈</a><span class="sep">›</span><a href="/#report">구역 분석</a><span class="sep">›</span><span>' + esc(area) + '</span><span class="sep">›</span><b>' + esc(zoneName) + '</b></div>\n' +
       '<div class="wrap layout"><article>\n' +
       '<div class="post-badges"><span class="badge-zone">' + esc(zoneName) + '</span><span class="badge-kind">' + esc(d.category || "구역 분석") + (area ? " · " + esc(area) : "") + '</span></div>\n' +
       '<h1 class="post-title">' + esc(d.title) + '</h1>\n' +
@@ -1135,7 +1135,7 @@ var POST_CSS = "\n  :root {\n    --bg: #F8F7F4;\n    --surface: #FFFFFF;\n    --
       '<div><dt>사업자등록번호</dt><dd>149-87-02435</dd></div><div><dt>소재지</dt><dd>서울특별시 성동구 왕십리로 410, L동 B120호 (하왕십리동, 센트라스)</dd></div>' +
       '</dl></div>\n' +
       '<div class="tags">' + tagsHtml + '</div>\n' +
-      '<a class="back-link" href="/home/#report"><span class="arrow" aria-hidden="true">←</span> 구역 분석 목록으로 돌아가기</a>\n' +
+      '<a class="back-link" href="/#report"><span class="arrow" aria-hidden="true">←</span> 구역 분석 목록으로 돌아가기</a>\n' +
       '</div></article>\n' +
       '<aside><div class="card toc-card"><div class="kicker">목차</div><ul class="toc">' + (tocHtml || '<li><span style="font-size:13px;color:#8A909C">소제목을 넣으면 여기에 차례가 생깁니다</span></li>') + '</ul></div>' +
       '<div class="card agent"><div class="kicker">구역 담당</div><div class="name"><b>' + esc(zoneName) + ' 담당자</b><span>투미 전속</span></div><div class="zone-line">' + esc(zoneName) + (area ? " · " + esc(area) : "") + '</div>' +
@@ -1147,7 +1147,7 @@ var POST_CSS = "\n  :root {\n    --bg: #F8F7F4;\n    --surface: #FFFFFF;\n    --
       '<div class="who"><div class="z">' + esc(zoneName) + ' 담당 · 평일 09:00~19:00</div><div class="num">' + esc(pretty) + '</div></div><div class="spacer"></div>' +
       '<a class="btn btn-tel" href="' + tel + '">전화 연결</a><a class="btn btn-kakao" href="' + KAKAO + '">카톡 상담</a><a class="btn btn-diag" href="' + DIAG + '">구역 진단기</a></div></div>\n' +
       '<footer class="site-footer"><div class="wrap"><div class="foot-top"><div class="foot-brand"><span class="brand"><span class="mark" aria-hidden="true">ㅌ</span><span>투미</span></span><p>서울 재개발·입주권 중개와 컨설팅.<br />서울 전지역 분석과 실매물 기준으로 매수·매도를 함께 봅니다.</p></div>' +
-      '<div class="foot-links"><a href="' + DIAG + '">구역 진단기</a><a href="/home/#report">구역 분석</a><a href="/home/#qa">재개발 실무 Q&amp;A</a><a href="https://tumi7777.com/sell/">매도 접수</a><a href="' + KAKAO + '">카카오톡 상담</a><a href="tel:02-2294-7777">02-2294-7777</a></div></div>' +
+      '<div class="foot-links"><a href="' + DIAG + '">구역 진단기</a><a href="/#report">구역 분석</a><a href="/#qa">재개발 실무 Q&amp;A</a><a href="https://tumi7777.com/sell/">매도 접수</a><a href="' + KAKAO + '">카카오톡 상담</a><a href="tel:02-2294-7777">02-2294-7777</a></div></div>' +
       '<div class="footer-legal"><p>본 사이트의 콘텐츠는 정보 제공을 목적으로 하며, 특정 물건의 매매를 권유하거나 세무·법률 자문을 제공하는 것이 아닙니다.</p><p class="copyright">© ' + nowD.getFullYear() + ' 투미재개발부동산중개법인. All rights reserved.</p></div></div></footer>\n' +
       '</body>\n</html>';
     return doc;

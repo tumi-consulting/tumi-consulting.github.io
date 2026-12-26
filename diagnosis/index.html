@@ -1,0 +1,4685 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="google-site-verification" content="Z6LFJaIefa5wA70x6M4vr9lLxpXm1sDU8PeL3UEzVKY" />
+  <meta name="naver-site-verification" content="e433bfe915bee3d03d031fc64873750f13502ef0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>TUMI | 나에게 맞는 재개발 구역 추천기</title>
+  <meta name="description" content="가용 자금·주택 수·실거주·선호 속도만 고르면 1분 만에 내 조건에 맞는 서울 재개발 구역을 무료로 진단해 드립니다." />
+  <meta name="keywords" content="재개발, 재건축, 서울 재개발, 재개발 구역 추천, 재개발 진단기, 초기투자금, 입주권, 모아타운, 신통기획, 재개발 매물, 투미재개발" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="투미재개발부동산중개법인(주)" />
+  <link rel="canonical" href="https://tumi7777.com/diagnosis/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="TUMI | 나에게 맞는 재개발 구역 추천기" />
+  <meta property="og:description" content="가용 자금과 조건만 고르면 1분 만에 내 조건에 딱 맞는 서울 재개발 구역을 추천해 드립니다." />
+  <meta property="og:url" content="https://tumi7777.com/diagnosis/" />
+  <meta property="og:site_name" content="TUMI 재개발 구역 추천기" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:image" content="https://tumi7777.com/og-tumi.jpg?v=3" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="내 예산으로 들어갈 서울 재개발 — TUMI 무료 구역 진단기" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="TUMI | 나에게 맞는 재개발 구역 추천기" />
+  <meta name="twitter:image" content="https://tumi7777.com/og-tumi.jpg?v=3" />
+  <meta name="twitter:description" content="가용 자금과 조건만 고르면 1분 만에 내 조건에 딱 맞는 서울 재개발 구역을 추천해 드립니다." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "TUMI 나에게 맞는 재개발 구역 추천기",
+    "url": "https://tumi7777.com/diagnosis/",
+    "description": "가용 자금과 조건만 고르면 1분 만에 내 조건에 맞는 서울 재개발 구역을 추천해 드립니다.",
+    "inLanguage": "ko-KR",
+    "publisher": { "@type": "Organization", "name": "투미재개발부동산중개법인(주)" }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #FAF8F5;
+      --surface: #FFFFFF;
+      --charcoal: #18181B;
+      --muted: #6B7280;
+      --border: #E7E3DC;
+      --orange: #FF6B00;
+      --orange-soft: #FFF2E8;
+      --danger-bg: #FEF2F2;
+      --danger-border: #FECACA;
+      --danger-text: #991B1B;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      background: #EFECE6;
+      color: var(--charcoal);
+      line-height: 1.5;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 460px;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 30px rgba(0,0,0,0.06);
+    }
+
+    .header {
+      padding: 13px 20px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      font-size: 18px;
+      line-height: 1.3;
+      color: var(--charcoal);
+    }
+
+    .logo-badge {
+      background: var(--charcoal);
+      color: #fff;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      letter-spacing: 0.1em;
+    }
+
+    .header-tag {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--orange);
+      background: var(--orange-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .progress-wrap { padding: 10px 20px 0; }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      background: #E5E0D8;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--orange);
+      border-radius: 999px;
+      transition: width 0.28s ease;
+    }
+
+    .main {
+      padding: 14px 20px 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .eyebrow {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--orange);
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+
+    h1.step-title {
+      margin: 0 0 6px;
+      font-size: 23px;
+      font-weight: 800;
+      line-height: 1.32;
+      letter-spacing: -0.02em;
+    }
+
+    .step-desc {
+      margin: 0 0 13px;
+      font-size: 15.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .grid-1 {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .opt-btn {
+      appearance: none;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 11px 15px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      color: var(--charcoal);
+    }
+
+    .opt-btn:active { transform: scale(0.98); }
+
+    .opt-btn.selected {
+      border-color: var(--orange);
+      background: var(--orange-soft);
+      box-shadow: 0 4px 14px rgba(255, 107, 0, 0.12);
+    }
+
+    .opt-title {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    /* 2단 예산 선택지는 폭이 좁아 한 줄에 들어가도록 살짝만 줄인다 */
+    .grid-2 .opt-title { font-size: 16.5px; letter-spacing: -0.02em; }
+
+    .opt-sub {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.38;
+    }
+
+    .opt-btn.selected .opt-sub { color: #9A4200; }
+
+    .nav-row {
+      margin-top: auto;
+      padding-top: 10px;
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-back {
+      padding: 12px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .summary-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .chip {
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: #ECE7DF;
+      color: var(--charcoal);
+    }
+
+    .chip.accent {
+      background: var(--charcoal);
+      color: #fff;
+    }
+
+    .zone-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+    }
+
+    .zone-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .zone-name { font-size: 19.5px; font-weight: 800; margin: 0; line-height: 1.3; }
+    /* 이름 끝 괄호 부가설명(예: "(당인동15-22)")이 하이픈에서 쪼개지지 않게 한 덩어리로 둔다 */
+    .zone-name .zone-sub { white-space: nowrap; }
+    .zone-area { font-size: 13.5px; color: var(--muted); font-weight: 600; }
+
+    .zone-stage {
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: var(--orange-soft);
+      color: var(--orange);
+      white-space: nowrap;
+    }
+
+    .zone-point {
+      font-size: 15px;
+      color: #57534E;
+      margin: 6px 0 10px;
+      line-height: 1.5;
+      word-break: keep-all;
+    }
+
+    /* 금액(초투·매매)만 또렷하게, 뒤 잡다한 사실은 한 톤 낮게 */
+    .zone-point .zp-f { white-space: nowrap; }
+    /* 길이 긴 허가 안내 조각만 예외로 줄바꿈 허용 */
+    .zone-point .zp-wrap { white-space: nowrap; }
+
+    .zone-point strong {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--charcoal);
+      letter-spacing: -0.02em;
+      margin-right: 1px;
+    }
+
+    .zone-call-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--orange-soft);
+      border: 1px solid #FFD6B8;
+      color: var(--orange);
+      font-size: 14px;
+      font-weight: 800;
+      text-decoration: none;
+      transition: transform 0.1s ease;
+    }
+    .zone-call-btn:active { transform: scale(0.98); }
+
+    .zone-actions {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+
+    /* 폭이 넓은 화면에서는 전화·입지 버튼을 나란히 */
+    @media (min-width: 421px) {
+      .zone-actions { grid-template-columns: 1fr auto; }
+    }
+
+    .zone-call-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1.5px solid #FFD8BF;
+      background: var(--orange-soft);
+      color: var(--orange);
+      font-size: 14px;
+      font-weight: 800;
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+
+    .zone-call-btn:active {
+      background: #FFE5D1;
+    }
+
+    .zone-map-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--charcoal);
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    /* 하단 안내 문구: 굵은 박스·배경 없이 시선을 뺏지 않게 */
+    .more-zones-box {
+      background: none;
+      border: none;
+      border-radius: 0;
+      padding: 0;
+      margin: 13px 2px 0;
+      font-size: 13px;
+      color: #8A8378;
+      line-height: 1.6;
+    }
+
+    .more-zones-box strong {
+      display: inline;
+      font-size: 13px;
+      font-weight: 700;
+      color: #57534E;
+      margin: 0;
+    }
+
+    .more-zones-box b { color: #57534E; font-weight: 700; }
+
+
+    /* 후보가 없을 때만 안내 문구를 살짝 또렷하게 */
+    .more-zones-box.empty-note { font-size: 13.5px; color: #57534E; }
+    .more-zones-box.empty-note strong { display: block; font-size: 13.5px; color: #27272A; margin-bottom: 2px; }
+
+    /* 사업단계 차순위 보충 안내 — 첫 카드 바로 위에 한 줄로 가볍게 */
+    .more-zones-box.speed-note {
+      margin: 2px 2px 11px;
+      padding: 8px 11px;
+      background: #F6F4EF;
+      border-radius: 8px;
+      font-size: 12.5px;
+      color: #6B655C;
+      line-height: 1.5;
+    }
+
+    /* 6~10위 '조건 더 보기' — 상위 5장 아래, 누르면 카드가 이어서 펼쳐짐 (2026-12-25 눈에 띄게 강조) */
+    .more-toggle-wrap { margin: 6px 0 2px; }
+
+    .btn-more-zones {
+      display: block;
+      width: 100%;
+      padding: 17px 14px;
+      border-radius: 14px;
+      border: 2px solid #FF6B00;
+      background: #FFF2E8;
+      color: #C2410C;
+      font-size: 16.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(255, 107, 0, 0.18);
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .btn-more-zones:active { background: #FFE2CB; transform: scale(0.99); }
+
+    .more-list-wrap { padding-top: 10px; }
+    .more-list-wrap .zone-card:last-child { margin-bottom: 0; }
+
+    .cta-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 16px;
+      border-radius: 14px;
+      border: none;
+      background: var(--orange);
+      color: #fff;
+      font-size: 17px;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(255, 107, 0, 0.25);
+    }
+
+    .btn-dark {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 15px;
+      border-radius: 14px;
+      border: none;
+      background: var(--charcoal);
+      color: #fff;
+      font-size: 16.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* 카톡 채널 추가 버튼 (2026-12-25) — 결과 하단, 급매소식 받기 */
+    .btn-kakao {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      margin-top: 12px;
+      padding: 15px;
+      border-radius: 14px;
+      background: #FEE500;
+      color: #191919;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+      text-decoration: none;
+    }
+    .btn-kakao svg { flex: none; width: 19px; height: 19px; }
+    .btn-kakao:active { filter: brightness(0.96); }
+
+    .btn-ghost {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* 결과 하단 이전/처음 버튼: 보조 링크로 작게 */
+    .cta-exit {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 4px 14px;
+    }
+    .cta-exit .btn-ghost {
+      width: auto;
+      padding: 6px 2px;
+      border: none;
+      background: none;
+      font-size: 13px;
+      font-weight: 600;
+      color: #8C857B;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      white-space: nowrap;
+    }
+
+    .lead-box {
+      margin-top: 12px;
+      background: var(--surface);
+      border: 1.5px solid var(--charcoal);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .lead-box h3 { margin: 0 0 7px; font-size: 17.5px; font-weight: 800; }
+    .lead-box p { margin: 0 0 14px; font-size: 14px; line-height: 1.55; color: var(--muted); }
+
+    .input {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 16px;
+      margin-bottom: 10px;
+      background: var(--bg);
+    }
+
+    .lead-done {
+      background: #ECFDF5;
+      border: 1px solid #A7F3D0;
+      color: #065F46;
+      border-radius: 14px;
+      padding: 16px;
+      font-size: 15.5px;
+      line-height: 1.65;
+      margin-top: 12px;
+    }
+
+    .tumi-intro {
+      margin-top: 26px;
+      padding: 18px 14px 16px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #FBFAF8;
+      text-align: center;
+    }
+    .tumi-intro p {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: #5B544B;
+      word-break: keep-all;
+      text-wrap: balance;
+    }
+    .tumi-intro .ti-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--charcoal);
+    }
+    .tumi-intro .ti-tel { margin-top: 5px; }
+    .tumi-intro .ti-tel-main {
+      margin-top: 11px;
+      padding-top: 11px;
+      border-top: 1px dashed var(--border);
+    }
+    .tumi-intro .ti-tel a {
+      display: inline-block;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--charcoal);
+      text-decoration: none;
+    }
+    .tumi-intro .ti-tel a:active { color: var(--orange); }
+
+    .footer-note {
+      margin-top: 24px;
+      font-size: 12.5px;
+      color: #8C857B;
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .sell-link {
+      display: block;
+      margin-top: 18px;
+      padding: 13px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #FFFFFF;
+      color: #4B5563;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.45;
+      text-align: center;
+      text-decoration: none;
+    }
+    .sell-link b { color: var(--charcoal); font-weight: 800; }
+    .sell-link:hover { border-color: #F5C9A8; background: #FFFAF5; }
+
+    .result-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .result-top .eyebrow { margin-bottom: 0; }
+
+    .btn-restart-mini {
+      appearance: none;
+      border: none;
+      background: none;
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 4px 2px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .share-wrap { margin: 20px 0 0; }
+
+    .btn-share {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: #44403C;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-share:active {
+      background: #F4F1EC;
+      transform: scale(0.985);
+    }
+
+    .share-hint {
+      margin-top: 6px;
+      font-size: 12.5px;
+      color: #A2958A;
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 32px;
+      transform: translate(-50%, 16px);
+      max-width: 88vw;
+      background: #18181B;
+      color: #fff;
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.4;
+      padding: 12px 18px;
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 80;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="logo">
+        <span class="logo-badge">TUMI</span>
+        <span>나에게 맞는 재개발 구역 추천기</span>
+      </div>
+      <span class="header-tag">1분 무료 체크</span>
+    </header>
+
+    <div class="progress-wrap" id="progressWrap">
+      <div class="progress-meta">
+        <span id="stepLabel">STEP 1 / 4</span>
+        <span id="stepPercent">25%</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill" style="width: 25%"></div>
+      </div>
+    </div>
+
+    <main class="main" id="mainContainer"></main>
+  </div>
+
+  <script>
+    // ==========================================
+    // [투미 마케팅 데이터 수집 엔진]
+    // 실제 배포 시 WEBHOOK_URL에 Google Apps Script / Supabase 주소를 넣으면
+    // 모든 방문자 데이터가 실시간으로 중앙 DB에 저장됩니다.
+    // ==========================================
+    const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbxG18KEo91B99Zt8MP-zMbdKr6M5i751d5BQNwNhwM62ovhdzmzr3yp7y-M4Lq2FoMoQw/exec"; // Google Apps Script 웹앱 (로그 중앙 적재)
+    const LOG_STORAGE_KEY = "tumi_diag_logs_v1";
+
+    // 매도 매물 접수(/sell/) 안내 링크 — 현재 UTM 유지
+    function sellLinkHref() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const src = params.get("utm_source") || params.get("src");
+        return "https://tumi7777.com/sell/" + (src ? "?utm_source=" + encodeURIComponent(src) : "");
+      } catch (e) {
+        return "https://tumi7777.com/sell/";
+      }
+    }
+    function sellLinkHtml() {
+      return '<a class="sell-link" href="' + sellLinkHref() + '">🏠 집을 내놓으실 분은 → <b>매도 매물 접수 · 담당자 찾기</b></a>';
+    }
+
+    function getUtmSource() {
+      const params = new URLSearchParams(window.location.search);
+      const src = params.get("utm_source") || params.get("src");
+      if (src) return src;
+      const ref = (document.referrer || "").toLowerCase();
+      if (ref.includes("threads")) return "threads";
+      if (ref.includes("instagram")) return "instagram";
+      if (ref.includes("naver")) return "naver_blog";
+      if (ref.includes("youtube")) return "youtube";
+      if (hasShareParams(params)) return "share_link";
+      return "direct";
+    }
+
+    // 공유 링크 판별: b(자금)·h(주택수)·l(실거주)·s(속도) 4개가 모두 있을 때
+    const DIAG_PARAM_KEYS = ["b", "h", "l", "s"];
+
+    function hasShareParams(params) {
+      return DIAG_PARAM_KEYS.every(k => (params.get(k) || "").length > 0);
+    }
+
+    function getDeviceType() {
+      return /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? "Mobile" : "PC";
+    }
+
+    const SESSION_ID = "sess_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+    const UTM_SOURCE = getUtmSource();
+    const DEVICE = getDeviceType();
+
+    function trackEvent(eventType, payload = {}) {
+      const now = new Date();
+      const record = {
+        session_id: SESSION_ID,
+        timestamp: now.toISOString(),
+        hour: now.getHours(),
+        date: now.toISOString().slice(0, 10),
+        source: UTM_SOURCE,
+        device: DEVICE,
+        event: eventType,
+        ...payload
+      };
+
+      // 로컬 저장 (관리자 페이지 즉시 연동용)
+      try {
+        const existing = JSON.parse(localStorage.getItem(LOG_STORAGE_KEY) || "[]");
+        existing.push(record);
+        localStorage.setItem(LOG_STORAGE_KEY, JSON.stringify(existing.slice(-2000)));
+      } catch (e) {}
+
+      // 중앙 DB 웹훅 전송 (설정 시)
+      if (WEBHOOK_URL) {
+        fetch(WEBHOOK_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(record)
+        }).catch(() => {});
+      }
+    }
+
+    // 페이지 진입 기록
+    trackEvent("page_view");
+
+    // 투미카페 '투자금액별 추천물건' 8개 공식 구간 반영
+    const BUDGET_OPTIONS = [
+      { id: "under2", label: "2억 미만", sub: "초소액 신통·모아타운" },
+      { id: "2to5",   label: "2억 ~ 5억 미만", sub: "소액 재개발·뚜껑·모아" },
+      { id: "5to10",  label: "5억 ~ 10억 미만", sub: "서울 핵심 중소형 진입" },
+      { id: "10to15", label: "10억 ~ 15억 미만", sub: "메이저 뉴타운·역세권" },
+      { id: "15to20", label: "15억 ~ 20억 미만", sub: "한강변·서부선·대장 84" },
+      { id: "20to30", label: "20억 ~ 30억 미만", sub: "성수·한남·목동 핵심" },
+      { id: "30to40", label: "30억 ~ 40억 미만", sub: "한남·성수 대형 급매" },
+      { id: "over40", label: "40억 이상", sub: "압구정·한남 하이엔드" }
+    ];
+
+    const HOUSE_OPTIONS = [
+      { id: "0", label: "무주택", sub: "생애최초·실거주·대출 여력 유리" },
+      { id: "1", label: "1주택 (갈아타기)", sub: "일시적 2주택·입주권 승계 체크 필요" },
+      { id: "1_add", label: "1주택 (추가매수)", sub: "기존 주택 보유·2주택 세금/규제 전략" },
+      { id: "2", label: "다주택", sub: "지위 양도 제한·취득세·세금 전략 필수" }
+    ];
+
+    const LIVE_OPTIONS = [
+      { id: "yes", label: "실거주 가능", sub: "토허제 아파트·이주 후 입주 등 모두 대응" },
+      { id: "no",  label: "전세 끼고 (실거주 불가)", sub: "빌라·다세대 등 갭투자 중심 추천" }
+    ];
+
+    const SPEED_OPTIONS = [
+      { id: "fast", label: "빠른 입주 (관리처분 ~ 이주)", sub: "사업 불확실성 적고 신축 입주 빠른 구역" },
+      { id: "mid",  label: "중기 핵심 (조합 ~ 사업시행)", sub: "시세차익과 속도의 균형이 좋은 구역" },
+      { id: "early",label: "초기 소액 (신통 · 모아타운)", sub: "적은 투자금으로 길게 보는 구역" },
+      { id: "any",  label: "상관없음 (가성비·저평가 우선)", sub: "조건 안에서 지금 가장 싼 구역 추천" }
+    ];
+
+    // fresh: 그 구역 최근 카페 매물 등록일(YYYY-MM-DD). 값이 없으면(null/생략) 중립 0점으로 처리한다.
+    // 이번 개편에서는 필드 자리만 만들어 두고 값은 채우지 않는다(별도 작업에서 채움).
+    const ZONES = [
+      {
+        "name": "화곡동 모아타운",
+        "area": "강서구",
+        "group": "화곡",
+        "stage": "모아타운 · 시공사 선정",
+        "budgets": [
+          "under2"
+        ],
+        "speed": [
+          "mid",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 0.59,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-11-02",
+        "point": "<strong>초투 0.59억부터</strong> <span class=\"zp-f\">· 풍경채 1,929세대</span> <span class=\"zp-f\">· 주택수 미산입</span>",
+        "tags": [
+          "초투 0.59억",
+          "1,929세대",
+          "주택수 미산입"
+        ],
+        "phone": "010-7258-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-7258-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.53399_126.84018_16"
+      },
+      {
+        "name": "미아258구역",
+        "area": "강북구",
+        "group": "미아",
+        "stage": "조합설립인가",
+        "budgets": [
+          "under2"
+        ],
+        "speed": [
+          "mid",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 1.8,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-11-20",
+        "point": "<strong>초투 1.8억부터</strong>",
+        "tags": [
+          "초투 1.8억",
+          "조합설립인가",
+          "소액·다주택 가능"
+        ],
+        "phone": "010-9894-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-9894-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.62494_127.0315_15"
+      },
+      {
+        "name": "능동 신통 A12",
+        "area": "광진구",
+        "group": "능동",
+        "stage": "신통 연번부여",
+        "budgets": [
+          "2to5"
+        ],
+        "speed": [
+          "early",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 2.0,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-12-23",
+        "point": "<strong>초투 약 2억부터</strong> <span class=\"zp-f\">· 군자역 초역세권</span> <span class=\"zp-f\">· 취득세 85% 감면</span>",
+        "tags": [
+          "초투 약 2억",
+          "군자역 초역세권",
+          "취득세 85% 감면"
+        ],
+        "phone": "010-6561-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-6561-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.5544_127.08013_16"
+      },
+      {
+        "name": "미아130구역",
+        "area": "강북구",
+        "group": "미아",
+        "stage": "정비구역 지정 · 추진위",
+        "budgets": [
+          "2to5"
+        ],
+        "speed": [
+          "early",
+          "mid",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 2.21,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-11-24",
+        "point": "<strong>초투 2.2억부터</strong>",
+        "tags": [
+          "초투 2.21억",
+          "동의율 70%",
+          "신통 추진지"
+        ],
+        "phone": "010-9894-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-9894-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.62277_127.03023_16"
+      },
+      {
+        "name": "간데메공원 도심복합",
+        "area": "동대문구",
+        "group": "간데메",
+        "stage": "민간도심복합 추진",
+        "budgets": [
+          "under2"
+        ],
+        "speed": [
+          "early",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 1.95,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-12-17",
+        "point": "<strong>초투 1.95억부터</strong> <span class=\"zp-f\">· 답십리</span> <span class=\"zp-f\">· 구역지정 전</span>",
+        "tags": [
+          "초투 1.95억",
+          "답십리",
+          "도심복합 추진지"
+        ],
+        "phone": "010-7257-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-7257-4474",
+        "jaegebalUrl": "https://jaegebal.com/develops/3439"
+      },
+      {
+        "name": "상도17구역",
+        "area": "동작구",
+        "group": "상도",
+        "stage": "도심복합 공모 준비",
+        "budgets": [
+          "2to5"
+        ],
+        "speed": [
+          "early",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 2.5,
+        "pool": "archive",
+        "basis": "initial",
+        "fresh": "2026-10-06",
+        "point": "<strong>초투 약 2.5억부터</strong> <span class=\"zp-f\">· 서부선 신상도역</span>",
+        "tags": [
+          "초투 약 2.5억",
+          "서부선 신상도역",
+          "도심복합"
+        ],
+        "phone": "010-9252-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-9252-4474",
+        "jaegebalUrl": "https://jaegebal.com/develops/4587"
+      },
+      {
+        "name": "독바위역세권 재개발",
+        "area": "은평구",
+        "group": "독바위",
+        "stage": "사업시행인가 · 재입찰",
+        "budgets": [
+          "2to5"
+        ],
+        "speed": [
+          "mid",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 2.8,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-11-05",
+        "point": "<strong>초투 2.8억부터</strong> <span class=\"zp-f\">· 은평 독바위역</span>",
+        "tags": [
+          "초투 2.8억",
+          "역세권 추진지",
+          "구역지정 이전"
+        ],
+        "phone": "02-2294-7777",
+        "phoneLabel": "투미 대표전화 · 02-2294-7777",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.61805_126.93185_16"
+      },
+      {
+        "name": "현석동 재개발",
+        "area": "마포구",
+        "group": "현석",
+        "stage": "정비계획 수립",
+        "budgets": [
+          "2to5"
+        ],
+        "speed": [
+          "early",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 2.8,
+        "pool": "archive",
+        "basis": "initial",
+        "fresh": "2026-10-06",
+        "point": "<strong>초투 2.8억부터</strong> <span class=\"zp-f\">· 한강 조망</span>",
+        "tags": [
+          "초투 2.8억",
+          "한강 조망",
+          "신통 추진지"
+        ],
+        "phone": "02-2294-7777",
+        "phoneLabel": "투미 대표전화 · 02-2294-7777",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.54457_126.93285_17"
+      },
+      {
+        "name": "고덕 1구역 (신통추진지)",
+        "area": "강동구",
+        "group": "고덕",
+        "stage": "신통 연번 신청",
+        "budgets": [
+          "2to5"
+        ],
+        "speed": [
+          "early",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 2.99,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-12-23",
+        "point": "<strong>초투 2.99억부터</strong> <span class=\"zp-f\">· 2028년 9호선 연장</span> <span class=\"zp-f\">· 주택수 미산입</span>",
+        "tags": [
+          "초투 2.99억",
+          "9호선 2028",
+          "주택수 미산입"
+        ],
+        "phone": "010-6561-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-6561-4474",
+        "jaegebalUrl": "https://jaegebal.com/develops/4631"
+      },
+      {
+        "name": "논현동 공공도심복합",
+        "area": "강남구",
+        "group": "논현",
+        "stage": "도심복합 공모 미선정",
+        "budgets": [
+          "2to5"
+        ],
+        "speed": [
+          "early",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 3.0,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-12-23",
+        "point": "<strong>초투 약 3억부터</strong> <span class=\"zp-f\">· 초대형 단지 계획</span> <span class=\"zp-f\">· 주택수 미산입</span>",
+        "tags": [
+          "초투 약 3억",
+          "강남권",
+          "주택수 미산입"
+        ],
+        "phone": "02-2294-7777",
+        "phoneLabel": "투미 대표전화 · 02-2294-7777",
+        "jaegebalUrl": "https://jaegebal.com/develops/4879"
+      },
+      {
+        "name": "행당동 한양대역세권",
+        "area": "성동구",
+        "group": "행당",
+        "stage": "정비구역 지정 · 추진위",
+        "budgets": [
+          "2to5"
+        ],
+        "speed": [
+          "early",
+          "mid",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 3.0,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-10-29",
+        "point": "<strong>초투 3억대부터</strong> <span class=\"zp-f\">· 노후도 84%</span> <span class=\"zp-f\">· 주택수 미산입</span>",
+        "tags": [
+          "초투 약 3억",
+          "노후도 84%",
+          "주택수 미산입"
+        ],
+        "phone": "02-2294-7777",
+        "phoneLabel": "투미 대표전화 · 02-2294-7777",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.556675_127.041883_17"
+      },
+      {
+        "name": "장위13-2구역",
+        "area": "성북구",
+        "group": "장위",
+        "stage": "조합설립 추진",
+        "budgets": [
+          "2to5"
+        ],
+        "speed": [
+          "mid",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 3.28,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-12-10",
+        "point": "<strong>초투 3.28억부터</strong>",
+        "tags": [
+          "초투 3.28억",
+          "장위뉴타운",
+          "초기 단계"
+        ],
+        "phone": "010-9894-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-9894-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.61579_127.04619_16"
+      },
+      {
+        "name": "장위13-1구역",
+        "area": "성북구",
+        "group": "장위",
+        "stage": "조합설립 추진",
+        "budgets": [
+          "2to5"
+        ],
+        "speed": [
+          "mid",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 3.37,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-12-10",
+        "point": "<strong>초투 3.37억부터</strong>",
+        "tags": [
+          "초투 3.37억",
+          "장위뉴타운",
+          "소액 진입"
+        ],
+        "phone": "010-9894-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-9894-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.616_127.04367_15"
+      },
+      {
+        "name": "사당23구역",
+        "area": "동작구",
+        "group": "사당",
+        "stage": "신통 연번부여",
+        "budgets": [
+          "2to5"
+        ],
+        "speed": [
+          "early",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 4.0,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-10-22",
+        "point": "<strong>초투 4억부터</strong> <span class=\"zp-f\">· 4</span> <span class=\"zp-f\">· 7호선 더블역세권</span>",
+        "tags": [
+          "초투 4억",
+          "더블역세권",
+          "직주근접"
+        ],
+        "phone": "010-7257-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-7257-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.49323_126.97763_16"
+      },
+      {
+        "name": "이태원2구역",
+        "area": "용산구",
+        "group": "이태원",
+        "stage": "신통 연번부여",
+        "budgets": [
+          "2to5"
+        ],
+        "speed": [
+          "early",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 4.0,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-12-24",
+        "point": "<strong>초투 약 4억부터</strong> <span class=\"zp-f\">· 취득세 85% 감면</span>",
+        "tags": [
+          "초투 약 4억",
+          "용산",
+          "취득세 85% 감면"
+        ],
+        "phone": "02-2294-7777",
+        "phoneLabel": "투미 대표전화 · 02-2294-7777",
+        "jaegebalUrl": "https://jaegebal.com/develops/4646"
+      },
+      {
+        "name": "자양4동 신통B",
+        "area": "광진구",
+        "group": "자양",
+        "stage": "신통 연번부여",
+        "budgets": [
+          "2to5"
+        ],
+        "speed": [
+          "early",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 4.0,
+        "pool": "archive",
+        "basis": "initial",
+        "fresh": "2026-10-06",
+        "point": "<strong>초투 약 4억부터</strong> <span class=\"zp-f\">· 49층 1,600세대</span> <span class=\"zp-f\">· 주택수 미산입</span>",
+        "tags": [
+          "초투 약 4억",
+          "49층·1,600세대",
+          "주택수 미산입"
+        ],
+        "phone": "010-6561-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-6561-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.53787_127.06489_16"
+      },
+      {
+        "name": "상도23구역",
+        "area": "동작구",
+        "group": "상도",
+        "stage": "신통 대상지 선정",
+        "budgets": [
+          "2to5"
+        ],
+        "speed": [
+          "early",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 4.76,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-12-03",
+        "point": "<strong>초투 4.76억부터</strong> <span class=\"zp-f\">· 숭실대입구역 도보권</span>",
+        "tags": [
+          "초투 4.76억",
+          "숭실대입구역 도보권",
+          "신통"
+        ],
+        "phone": "010-9252-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-9252-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.50009_126.93937_16"
+      },
+      {
+        "name": "여의대방신길역세권",
+        "area": "동작·영등포구",
+        "group": "대방신길",
+        "stage": "정비계획 수립",
+        "budgets": [
+          "2to5"
+        ],
+        "speed": [
+          "early",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 4.85,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-11-27",
+        "point": "<strong>초투 4.85억부터</strong> <span class=\"zp-f\">· 여의도 생활권</span> <span class=\"zp-f\">· 장기전세 병행</span>",
+        "tags": [
+          "초투 4.85억",
+          "여의도 생활권",
+          "장기전세 병행"
+        ],
+        "phone": "010-7258-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-7258-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.51504_126.92396_16"
+      },
+      {
+        "name": "상수·당인 신통기획 (당인동15-22)",
+        "area": "마포구",
+        "group": "상수·당인",
+        "stage": "신통 연번부여",
+        "budgets": [
+          "2to5"
+        ],
+        "speed": [
+          "early",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 4.65,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-12-22",
+        "point": "<strong>초투 4.65억부터</strong> <span class=\"zp-f\">· 매매 7억</span> <span class=\"zp-f\">· 전세 세팅 병행</span>",
+        "tags": [
+          "초투 4.65억",
+          "매매 7억",
+          "전세 세팅 병행",
+          "신통기획",
+          "신통 후보지",
+          "당인동15-22"
+        ],
+        "phone": "010-5226-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-5226-4474",
+        "jaegebalUrl": "https://jaegebal.com/develops/4286"
+      },
+      {
+        "name": "사당21구역",
+        "area": "동작구",
+        "group": "사당",
+        "stage": "신통 후보지 취소",
+        "budgets": [
+          "5to10"
+        ],
+        "speed": [
+          "early",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 5.0,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-11-20",
+        "point": "<strong>초투 5억부터</strong> <span class=\"zp-f zp-wrap\">· 토지거래허가(주임사로 허가 가능)</span>",
+        "tags": [
+          "초투 5억",
+          "토지거래허가 — 허가 요건",
+          "사당역권"
+        ],
+        "phone": "010-7257-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-7257-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.48113_126.97984_17"
+      },
+      {
+        "name": "구의2동 A 신통",
+        "area": "광진구",
+        "group": "구의",
+        "stage": "정비계획 수립",
+        "budgets": [
+          "5to10"
+        ],
+        "speed": [
+          "early",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 5.1,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-10-30",
+        "point": "<strong>초투 5.1억부터</strong> <span class=\"zp-f zp-wrap\">· 토지거래허가(주임사로 허가 가능)</span>",
+        "tags": [
+          "초투 5.1억",
+          "동의율 75% 임박",
+          "토지거래허가 — 허가 요건"
+        ],
+        "phone": "02-2294-7777",
+        "phoneLabel": "투미 대표전화 · 02-2294-7777",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.55088_127.09401_16"
+      },
+      {
+        "name": "사당15구역",
+        "area": "동작구",
+        "group": "사당",
+        "stage": "사업시행인가 공람",
+        "budgets": [
+          "5to10"
+        ],
+        "speed": [
+          "mid",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 5.59,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-12-23",
+        "point": "<strong>초투 5.59억부터</strong> <span class=\"zp-f\">· 3,000세대</span> <span class=\"zp-f\">· 2035 준공</span>",
+        "tags": [
+          "초투 5.59억",
+          "3,000세대",
+          "2035 준공"
+        ],
+        "phone": "010-7257-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-7257-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.48062_126.97599_15"
+      },
+      {
+        "name": "장위14구역",
+        "area": "성북구",
+        "group": "장위",
+        "stage": "조합설립인가",
+        "budgets": [
+          "5to10"
+        ],
+        "speed": [
+          "mid",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 5.1,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-12-10",
+        "point": "<strong>초투 5.1억부터</strong> <span class=\"zp-f\">· 매매 5.9억</span> <span class=\"zp-f\">· 장위뉴타운</span>",
+        "tags": [
+          "초투 5.1억",
+          "매매 5.9억",
+          "장위뉴타운"
+        ],
+        "phone": "010-9894-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-9894-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.61288_127.04424_15"
+      },
+      {
+        "name": "장위15구역",
+        "area": "성북구",
+        "group": "장위",
+        "stage": "통합심의 통과",
+        "budgets": [
+          "5to10"
+        ],
+        "speed": [
+          "mid",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 5.95,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-12-10",
+        "point": "<strong>초투 5.95억부터</strong> <span class=\"zp-f\">· 동북선 2027 개통</span> <span class=\"zp-f\">· 점유개정 매물</span>",
+        "tags": [
+          "초투 5.95억",
+          "동북선 2027",
+          "점유개정 매물"
+        ],
+        "phone": "010-9894-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-9894-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.60984_127.04819_15"
+      },
+      {
+        "name": "둔촌동 모아타운",
+        "area": "강동구",
+        "group": "둔촌",
+        "stage": "조합설립 · 시공사 선정",
+        "budgets": [
+          "5to10"
+        ],
+        "speed": [
+          "mid",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 6.0,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-12-23",
+        "point": "<strong>초투 6억대부터</strong> <span class=\"zp-f\">· 1,800세대</span> <span class=\"zp-f\">· 전매금지 5년 보유</span>",
+        "tags": [
+          "초투 6억대",
+          "1,800세대",
+          "전매금지 · 5년 보유"
+        ],
+        "phone": "010-6561-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-6561-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.5306_127.14024_16"
+      },
+      {
+        "name": "미아2구역",
+        "area": "강북구",
+        "group": "미아",
+        "stage": "통합심의 · 시공사 재입찰",
+        "budgets": [
+          "5to10"
+        ],
+        "speed": [
+          "mid",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 6.4,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-11-21",
+        "point": "<strong>초투 6.4억부터</strong> <span class=\"zp-f\">· 월세 수익 병행</span>",
+        "tags": [
+          "초투 6.4억",
+          "사업시행 준비",
+          "월세 수익 병행"
+        ],
+        "phone": "010-9894-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-9894-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.61657_127.02549_16"
+      },
+      {
+        "name": "가재울7구역",
+        "area": "서대문구",
+        "group": "가재울",
+        "stage": "사업시행인가 · 감정평가",
+        "budgets": [
+          "5to10"
+        ],
+        "speed": [
+          "mid",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 5.7,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-12-24",
+        "point": "<strong>초투 5.7억부터</strong> <span class=\"zp-f\">· 12월 감정평가</span> <span class=\"zp-f\">· 1~2월 평형신청</span>",
+        "tags": [
+          "초투 5.7억",
+          "감정평가 진행",
+          "관리처분 전"
+        ],
+        "phone": "010-5226-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-5226-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.5784_126.91347_16"
+      },
+      {
+        "name": "마천2구역",
+        "area": "송파구",
+        "group": "마천",
+        "stage": "추진위 승인 · 창립총회",
+        "budgets": [
+          "5to10"
+        ],
+        "speed": [
+          "mid",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 6.6,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-12-14",
+        "point": "<strong>초투 6.6억부터</strong>",
+        "tags": [
+          "초투 6.6억",
+          "신통 2차",
+          "송파"
+        ],
+        "phone": "010-4661-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-4661-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.49528_127.153_16"
+      },
+      {
+        "name": "마천5구역",
+        "area": "송파구",
+        "group": "마천",
+        "stage": "시공사 선정",
+        "budgets": [
+          "5to10"
+        ],
+        "speed": [
+          "mid",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 7.0,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-12-19",
+        "point": "<strong>초투 7억부터</strong>",
+        "tags": [
+          "초투 7억",
+          "신통 1차",
+          "송파"
+        ],
+        "phone": "010-4661-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-4661-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.49888_127.14971_16"
+      },
+      {
+        "name": "동후암1구역 (무허가)",
+        "area": "용산구",
+        "group": "후암",
+        "stage": "추진위 승인",
+        "budgets": [
+          "2to5"
+        ],
+        "speed": [
+          "mid",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 3.0,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-12-24",
+        "point": "<strong>초투 3억부터</strong> <span class=\"zp-f\">· 무허가 입주권 매물</span>",
+        "tags": [
+          "무허가 3억",
+          "입주권 가능",
+          "용산"
+        ],
+        "phone": "010-9894-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-9894-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.55234_126.97899_16"
+      },
+      {
+        "name": "동후암1구역",
+        "area": "용산구",
+        "group": "후암",
+        "stage": "추진위 승인",
+        "budgets": [
+          "5to10"
+        ],
+        "speed": [
+          "mid",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 7.4,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-12-24",
+        "point": "<strong>초투 7.4억부터</strong> <span class=\"zp-f\">· 용산 일반 다세대</span>",
+        "tags": [
+          "초투 7.4억",
+          "다세대",
+          "용산"
+        ],
+        "phone": "010-9894-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-9894-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.55234_126.97899_16"
+      },
+      {
+        "name": "용산1구역",
+        "area": "용산구",
+        "group": "용산",
+        "stage": "신통 후보지 · 정비계획",
+        "budgets": [
+          "5to10"
+        ],
+        "speed": [
+          "early",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 7.5,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-11-26",
+        "point": "<strong>초투 7.5억부터</strong> <span class=\"zp-f\">· 추진위 2027년 초 예상</span>",
+        "tags": [
+          "초투 7.5억",
+          "추진위 단계",
+          "용산"
+        ],
+        "phone": "010-9894-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-9894-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.54512_126.98231_16"
+      },
+      {
+        "name": "염리5구역",
+        "area": "마포구",
+        "group": "염리",
+        "stage": "추진위 승인",
+        "budgets": [
+          "5to10"
+        ],
+        "speed": [
+          "mid",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 7.6,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-12-09",
+        "point": "<strong>초투 7.6억부터</strong>",
+        "tags": [
+          "초투 7.6억",
+          "마포뉴타운",
+          "조합설립추진위"
+        ],
+        "phone": "010-6540-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-6540-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.5479_126.94553_16"
+      },
+      {
+        "name": "갈현1구역",
+        "area": "은평구",
+        "group": "갈현",
+        "stage": "착공",
+        "budgets": [
+          "5to10"
+        ],
+        "speed": [
+          "fast",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 7.76,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-11-07",
+        "point": "<strong>초투 7.76억부터</strong> <span class=\"zp-f\">· 74타입 입주권</span>",
+        "tags": [
+          "초투 7.76억",
+          "74타입 입주권",
+          "은평"
+        ],
+        "phone": "010-4661-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-4661-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.62543_126.91529_15"
+      },
+      {
+        "name": "마천3구역",
+        "area": "송파구",
+        "group": "마천",
+        "stage": "사업시행인가 · 분양신청",
+        "budgets": [
+          "5to10"
+        ],
+        "speed": [
+          "mid",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 8.6,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-12-24",
+        "point": "<strong>초투 8.6억부터</strong> <span class=\"zp-f\">· 카페 물건 29건</span>",
+        "tags": [
+          "초투 8.6억",
+          "물건 29건",
+          "촉진구역"
+        ],
+        "phone": "010-4661-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-4661-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.49413_127.15649_15"
+      },
+      {
+        "name": "영등포1-11구역",
+        "area": "영등포구",
+        "group": "영등포",
+        "stage": "관리처분인가 준비",
+        "budgets": [
+          "5to10"
+        ],
+        "speed": [
+          "mid",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 7,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-12-11",
+        "point": "<strong>초투 7억부터</strong>",
+        "tags": [
+          "초투 7억",
+          "촉진구역",
+          "영등포"
+        ],
+        "phone": "010-7258-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-7258-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.52099_126.90609_17"
+      },
+      {
+        "name": "마천1구역",
+        "area": "송파구",
+        "group": "마천",
+        "stage": "시공사 선정 · 통합심의",
+        "budgets": [
+          "5to10"
+        ],
+        "speed": [
+          "mid",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 7.7,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-12-17",
+        "point": "<strong>초투 7.7억부터</strong> <span class=\"zp-f\">· 마천 대단지 입주권</span>",
+        "tags": [
+          "초투 7.7억",
+          "마천 대단지",
+          "입주권"
+        ],
+        "phone": "010-4661-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-4661-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.4974_127.1516_16"
+      },
+      {
+        "name": "불광5구역",
+        "area": "은평구",
+        "group": "불광",
+        "stage": "철거 · 착공",
+        "budgets": [
+          "5to10"
+        ],
+        "speed": [
+          "fast",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 8.6,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-11-07",
+        "point": "<strong>초투 8.6억부터</strong> <span class=\"zp-f\">· 84타입 입주권</span>",
+        "tags": [
+          "초투 8.6억",
+          "84 입주권",
+          "은평"
+        ],
+        "phone": "010-4661-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-4661-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.61456_126.93062_15"
+      },
+      {
+        "name": "청량리6구역",
+        "area": "동대문구",
+        "group": "청량리",
+        "stage": "관리처분인가 준비",
+        "budgets": [
+          "5to10"
+        ],
+        "speed": [
+          "mid",
+          "fast",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 8.2,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-12-24",
+        "point": "<strong>초투 8.2억부터</strong> <span class=\"zp-f\">· 매매 10.2억</span> <span class=\"zp-f\">· P 5.4억</span>",
+        "tags": [
+          "초투 8.2억",
+          "매매 10.2억",
+          "P 5.4억"
+        ],
+        "phone": "010-7257-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-7257-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.58898_127.04113_16"
+      },
+      {
+        "name": "중림동398구역",
+        "area": "중구",
+        "group": "중림",
+        "stage": "시공사 선정",
+        "budgets": [
+          "5to10"
+        ],
+        "speed": [
+          "mid",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 9.4,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-12-10",
+        "point": "<strong>초투 9.4억부터</strong>",
+        "tags": [
+          "초투 9.4억",
+          "정비계획 단계",
+          "도심"
+        ],
+        "phone": "010-6540-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-6540-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.55811_126.96293_17"
+      },
+      {
+        "name": "북아현3구역",
+        "area": "서대문구",
+        "group": "북아현",
+        "stage": "사업시행인가 · 지연",
+        "budgets": [
+          "5to10"
+        ],
+        "speed": [
+          "mid",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 8.5,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-12-22",
+        "point": "<strong>초투 8.5억부터</strong> <span class=\"zp-f\">· 근저당 2억 승계 기준</span> <span class=\"zp-f\">· 2개월 14건</span>",
+        "tags": [
+          "초투 8.5억",
+          "2개월 14건",
+          "촉진구역"
+        ],
+        "phone": "010-6540-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-6540-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.56301_126.95911_15"
+      },
+      {
+        "name": "염리4구역",
+        "area": "마포구",
+        "group": "염리",
+        "stage": "조합설립인가",
+        "budgets": [
+          "10to15"
+        ],
+        "speed": [
+          "mid",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 10.4,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-12-08",
+        "point": "<strong>초투 10.4억부터</strong>",
+        "tags": [
+          "초투 10.4억",
+          "마포뉴타운",
+          "신축 입주권"
+        ],
+        "phone": "010-6540-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-6540-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.55539_126.9474_17"
+      },
+      {
+        "name": "후암 특별계획구역 4-1",
+        "area": "용산구",
+        "group": "후암",
+        "stage": "추진위 · 구역지정 준비",
+        "budgets": [
+          "10to15"
+        ],
+        "speed": [
+          "early",
+          "mid",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 10.8,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-10-29",
+        "point": "<strong>초투 10.8억부터</strong> <span class=\"zp-f\">· 전매제한</span> <span class=\"zp-f\">· 갭투자 가능</span>",
+        "tags": [
+          "초투 10.8억",
+          "전매제한",
+          "갭투자 가능"
+        ],
+        "phone": "010-9894-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-9894-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.54849_126.97416_16"
+      },
+      {
+        "name": "장위10구역",
+        "area": "성북구",
+        "group": "장위",
+        "stage": "분양 진행",
+        "budgets": [
+          "10to15"
+        ],
+        "speed": [
+          "fast",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 12.5,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-11-01",
+        "point": "<strong>초투 12.5억부터</strong> <span class=\"zp-f\">· 푸르지오 마크원</span> <span class=\"zp-f\">· 이주비 1.67억</span>",
+        "tags": [
+          "초투 12.5억",
+          "이주비대출 1.67억",
+          "멸실·착공 예정"
+        ],
+        "phone": "010-9894-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-9894-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.61271_127.05204_16"
+      },
+      {
+        "name": "한남5구역",
+        "area": "용산구",
+        "group": "한남",
+        "stage": "관리처분계획 수립",
+        "budgets": [
+          "10to15"
+        ],
+        "speed": [
+          "mid",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 11.9,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-12-22",
+        "point": "<strong>초투 11.9억부터</strong> <span class=\"zp-f\">· 주인근저당 20억</span>",
+        "tags": [
+          "초투 11.9억",
+          "주인근저당 20억",
+          "한남뉴타운",
+          "용산"
+        ],
+        "phone": "010-9062-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-9062-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.52322_126.99688_15"
+      },
+      {
+        "name": "금호21구역",
+        "area": "성동구",
+        "group": "금호",
+        "stage": "시공사 선정 · 통합심의",
+        "budgets": [
+          "10to15"
+        ],
+        "speed": [
+          "mid",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 11.5,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-12-09",
+        "point": "<strong>초투 11.5억부터</strong> <span class=\"zp-f\">· 매매 14.5억</span> <span class=\"zp-f\">· 갭투 가능</span>",
+        "tags": [
+          "초투 11.5억",
+          "매매 14.5억",
+          "비토지거래허가"
+        ],
+        "phone": "010-4661-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-4661-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.54957_127.02361_16"
+      },
+      {
+        "name": "마천4구역",
+        "area": "송파구",
+        "group": "마천",
+        "stage": "관리처분인가",
+        "budgets": [
+          "10to15"
+        ],
+        "speed": [
+          "fast",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 13.5,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-10-27",
+        "point": "<strong>초투 13.5억부터</strong> <span class=\"zp-f\">· 84타입 입주권</span>",
+        "tags": [
+          "초투 13.5억",
+          "84타입",
+          "송파"
+        ],
+        "phone": "010-4661-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-4661-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.4926_127.15485_16"
+      },
+      {
+        "name": "사직2구역",
+        "area": "종로구",
+        "group": "사직",
+        "stage": "사업시행인가",
+        "budgets": [
+          "10to15"
+        ],
+        "speed": [
+          "mid",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 13.85,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-12-03",
+        "point": "<strong>초투 13.85억부터</strong>",
+        "tags": [
+          "초투 13.85억",
+          "도심 정비",
+          "종로"
+        ],
+        "phone": "010-6540-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-6540-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.57297_126.96661_17"
+      },
+      {
+        "name": "남산1구역",
+        "area": "용산구",
+        "group": "남산",
+        "stage": "신통 후보지 · 정비계획",
+        "budgets": [
+          "10to15"
+        ],
+        "speed": [
+          "early",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 14.2,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-11-30",
+        "point": "<strong>초투 14.2억부터</strong> <span class=\"zp-f\">· 임대보증금 5.8억</span>",
+        "tags": [
+          "초투 14.2억",
+          "임대+거주 병행",
+          "용산"
+        ],
+        "phone": "010-9894-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-9894-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.54694_126.98327_16"
+      },
+      {
+        "name": "행당8구역",
+        "area": "성동구",
+        "group": "행당",
+        "stage": "신통 후보지 · 정비계획",
+        "budgets": [
+          "10to15"
+        ],
+        "speed": [
+          "early",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 14.45,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-10-23",
+        "point": "<strong>초투 14.45억부터</strong> <span class=\"zp-f\">· 왕십리 생활권</span>",
+        "tags": [
+          "초투 14.45억",
+          "신속통합 후보지",
+          "왕십리 생활권"
+        ],
+        "phone": "010-4661-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-4661-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.55958_127.03006_17"
+      },
+      {
+        "name": "북아현2구역 (2호선 아현역)",
+        "area": "서대문구",
+        "group": "북아현",
+        "stage": "이주 진행",
+        "budgets": [
+          "10to15"
+        ],
+        "speed": [
+          "fast",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": false,
+        "minB": 11.56,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-12-16",
+        "point": "<strong>초투 11.56억부터</strong> <span class=\"zp-f\">· 2,320세대</span> <span class=\"zp-f\">· 삼성물산</span> <span class=\"zp-f\">· DL이앤씨</span>",
+        "tags": [
+          "초투 11.56억",
+          "이주 돌입",
+          "1주택·예외요건 체크"
+        ],
+        "phone": "010-6540-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-6540-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.55979_126.95843_16"
+      },
+      {
+        "name": "자양4동 신통A",
+        "area": "광진구",
+        "group": "자양",
+        "stage": "조합설립인가",
+        "budgets": [
+          "15to20"
+        ],
+        "speed": [
+          "mid",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 16.0,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-12-23",
+        "point": "<strong>초투 약 16억부터</strong> <span class=\"zp-f\">· 49층 2,999세대</span>",
+        "tags": [
+          "초투 약 16억",
+          "49층·2,999세대",
+          "조합설립인가"
+        ],
+        "phone": "010-6561-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-6561-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.53534_127.06388_15"
+      },
+      {
+        "name": "노량진7구역",
+        "area": "동작구",
+        "group": "노량진",
+        "stage": "이주 완료 · 착공 준비",
+        "budgets": [
+          "15to20"
+        ],
+        "speed": [
+          "fast",
+          "any"
+        ],
+        "liveNoOk": false,
+        "multiOk": true,
+        "minB": 17.9,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-11-20",
+        "point": "<strong>초투 17.9억부터</strong> <span class=\"zp-f\">· 84타입</span> <span class=\"zp-f zp-wrap\">· 토지거래허가(주임사로 허가 가능)</span>",
+        "tags": [
+          "초투 17.9억",
+          "84타입",
+          "토지거래허가 — 허가 요건"
+        ],
+        "phone": "010-7258-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-7258-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.50661_126.93377_17"
+      },
+      {
+        "name": "남영동 업무지구 2구역",
+        "area": "용산구",
+        "group": "남영",
+        "stage": "통합심의 통과",
+        "budgets": [
+          "15to20"
+        ],
+        "speed": [
+          "mid",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 18.3,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-11-20",
+        "point": "<strong>초투 18.3억부터</strong>",
+        "tags": [
+          "초투 18.3억",
+          "통합심의 통과",
+          "근생 물건"
+        ],
+        "phone": "010-9894-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-9894-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.54312_126.97194_17"
+      },
+      {
+        "name": "한남4구역",
+        "area": "용산구",
+        "group": "한남",
+        "stage": "관리처분계획 수립",
+        "budgets": [
+          "15to20"
+        ],
+        "speed": [
+          "mid",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 19.2,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-12-04",
+        "point": "<strong>초투 19.2억부터</strong> <span class=\"zp-f\">· 46~53평 단독</span> <span class=\"zp-f\">· 다세대</span>",
+        "tags": [
+          "초투 19.2억",
+          "46~53평",
+          "한남뉴타운"
+        ],
+        "phone": "010-9062-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-9062-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.5272_127.00014_15"
+      },
+      {
+        "name": "노량진1구역 (메가 뉴타운)",
+        "area": "동작구",
+        "group": "노량진",
+        "stage": "이주 진행",
+        "budgets": [
+          "15to20"
+        ],
+        "speed": [
+          "fast",
+          "any"
+        ],
+        "liveNoOk": false,
+        "multiOk": false,
+        "minB": 19.5,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-11-26",
+        "point": "<strong>초투 19.5억부터</strong> <span class=\"zp-f\">· 3,103세대</span> <span class=\"zp-f zp-wrap\">· 토지거래허가(주임사로 허가 가능)</span>",
+        "tags": [
+          "초투 19.5억",
+          "3,103세대",
+          "토지거래허가 — 허가 요건"
+        ],
+        "phone": "010-7258-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-7258-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.51002_126.93798_16"
+      },
+      {
+        "name": "성수3지구",
+        "area": "성동구",
+        "group": "성수",
+        "stage": "시공사 선정 · 통합심의",
+        "budgets": [
+          "10to20"
+        ],
+        "speed": [
+          "mid",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 15.0,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-12-23",
+        "point": "<strong>초투 15억대부터</strong> <span class=\"zp-f\">· 래미안 2,203세대</span>",
+        "tags": [
+          "초투 20.5억",
+          "2,203세대",
+          "삼성 래미안"
+        ],
+        "phone": "010-6561-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-6561-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.53668_127.05555_16"
+      },
+      {
+        "name": "노량진5구역",
+        "area": "동작구",
+        "group": "노량진",
+        "stage": "착공",
+        "budgets": [
+          "20to30"
+        ],
+        "speed": [
+          "fast",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": false,
+        "minB": 22.0,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-11-13",
+        "point": "<strong>초투 22억부터</strong> <span class=\"zp-f\">· 대우써밋 45평</span>",
+        "tags": [
+          "초투 22억",
+          "대우써밋 45평",
+          "전매제한"
+        ],
+        "phone": "010-7258-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-7258-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.5107_126.9355_16"
+      },
+      {
+        "name": "성수1지구",
+        "area": "성동구",
+        "group": "성수",
+        "stage": "시공사 선정",
+        "budgets": [
+          "20to30"
+        ],
+        "speed": [
+          "mid",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 21.9,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-12-23",
+        "point": "<strong>초투 21.9억부터</strong> <span class=\"zp-f\">· 리베니크자이 3,014세대</span>",
+        "tags": [
+          "초투 21.9억",
+          "3,014세대",
+          "GS건설 시공"
+        ],
+        "phone": "010-6561-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-6561-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.53861_127.04846_16"
+      },
+      {
+        "name": "노량진3구역",
+        "area": "동작구",
+        "group": "노량진",
+        "stage": "이주 진행",
+        "budgets": [
+          "20to30"
+        ],
+        "speed": [
+          "fast",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 22.5,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-11-16",
+        "point": "<strong>초투 22.5억부터</strong> <span class=\"zp-f\">· 84타입 입주권</span>",
+        "tags": [
+          "초투 22.5억",
+          "84 입주권",
+          "노량진"
+        ],
+        "phone": "010-7258-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-7258-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.51001_126.94207_16"
+      },
+      {
+        "name": "동후암3구역",
+        "area": "용산구",
+        "group": "후암",
+        "stage": "추진위 승인",
+        "budgets": [
+          "20to30"
+        ],
+        "speed": [
+          "mid",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 22.6,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-11-30",
+        "point": "<strong>초투 22.6억부터</strong> <span class=\"zp-f\">· 다세대</span> <span class=\"zp-f\">· 다가구</span> <span class=\"zp-f\">· 실거주 적합</span>",
+        "tags": [
+          "초투 22.6억",
+          "다세대·다가구",
+          "실거주 적합"
+        ],
+        "phone": "010-9894-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-9894-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.54814_126.98084_17"
+      },
+      {
+        "name": "노량진6구역",
+        "area": "동작구",
+        "group": "노량진",
+        "stage": "착공",
+        "budgets": [
+          "20to30"
+        ],
+        "speed": [
+          "fast",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 22.7,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-10-31",
+        "point": "<strong>초투 약 22.7억부터</strong> <span class=\"zp-f\">· 한강변 대단지</span>",
+        "tags": [
+          "초투 약 22.7억",
+          "입주권",
+          "한강변"
+        ],
+        "phone": "010-7258-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-7258-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.50776_126.93684_16"
+      },
+      {
+        "name": "한남3구역",
+        "area": "용산구",
+        "group": "한남",
+        "stage": "착공",
+        "budgets": [
+          "20to30"
+        ],
+        "speed": [
+          "fast",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 25.7,
+        "pool": "archive",
+        "basis": "initial",
+        "fresh": "2026-10-10",
+        "point": "<strong>초투 25.7억부터</strong>",
+        "tags": [
+          "초투 25.7억",
+          "25평 입주권",
+          "한남뉴타운"
+        ],
+        "phone": "010-9062-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-9062-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.53037_127.00213_15"
+      },
+      {
+        "name": "목동 10단지 재건축",
+        "area": "양천구",
+        "group": "목동",
+        "stage": "시공사 선정",
+        "budgets": [
+          "20to30"
+        ],
+        "speed": [
+          "mid",
+          "any"
+        ],
+        "liveNoOk": false,
+        "multiOk": false,
+        "minB": 20.8,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-11-21",
+        "point": "<strong>초투 20.8억부터</strong>",
+        "tags": [
+          "초투 20.8억",
+          "목동 재건축",
+          "지분 14.9평"
+        ],
+        "phone": "010-7258-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-7258-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.51692_126.85769_15"
+      },
+      {
+        "name": "목동 5단지 재건축",
+        "area": "양천구",
+        "group": "목동",
+        "stage": "사업시행자 지정",
+        "budgets": [
+          "20to30"
+        ],
+        "speed": [
+          "mid",
+          "any"
+        ],
+        "liveNoOk": false,
+        "multiOk": false,
+        "minB": 26.5,
+        "pool": "recent",
+        "basis": "sale",
+        "fresh": "2026-11-26",
+        "point": "<strong>매매 26.5억부터</strong> <span class=\"zp-f zp-wrap\">· 토지거래허가(주임사로 허가 가능)</span>",
+        "tags": [
+          "매매가 26.5억",
+          "토지거래허가 — 허가 요건",
+          "매매가 기준"
+        ],
+        "phone": "02-2294-7777",
+        "phoneLabel": "투미 대표전화 · 02-2294-7777",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.53399_126.88059_16"
+      },
+      {
+        "name": "한강로3가 65-100 신통",
+        "area": "용산구",
+        "group": "한강로",
+        "stage": "신통 후보지 신청",
+        "budgets": [
+          "20to30"
+        ],
+        "speed": [
+          "early",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 23.0,
+        "pool": "archive",
+        "basis": "sale",
+        "fresh": "2026-10-10",
+        "point": "<strong>매매 23억부터</strong> <span class=\"zp-f\">· 영구 한강조망</span>",
+        "tags": [
+          "매매가 23억",
+          "영구 한강조망",
+          "매매가 기준"
+        ],
+        "phone": "010-3558-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-3558-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.52278_126.96414_16"
+      },
+      {
+        "name": "노량진4구역",
+        "area": "동작구",
+        "group": "노량진",
+        "stage": "철거 · 착공 준비",
+        "budgets": [
+          "20to30"
+        ],
+        "speed": [
+          "fast",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 21.0,
+        "pool": "recent",
+        "basis": "sale",
+        "fresh": "2026-12-23",
+        "point": "<strong>매매 21억부터</strong> <span class=\"zp-f\">· 보유세 부담 없음</span>",
+        "tags": [
+          "매매가 21억",
+          "멸실 입주권",
+          "매매가 기준"
+        ],
+        "phone": "010-7258-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-7258-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.50824_126.94204_16"
+      },
+      {
+        "name": "노량진2구역",
+        "area": "동작구",
+        "group": "노량진",
+        "stage": "착공",
+        "budgets": [
+          "15to20"
+        ],
+        "speed": [
+          "fast",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 19.32,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-11-16",
+        "point": "<strong>초투 19.32억부터</strong> <span class=\"zp-f\">· 84타입 입주권</span>",
+        "tags": [
+          "초투 19.32억",
+          "84 입주권",
+          "2029년 입주"
+        ],
+        "phone": "010-7258-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-7258-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.50708_126.93907_17"
+      },
+      {
+        "name": "신당10구역",
+        "area": "중구",
+        "group": "신당",
+        "stage": "조합설립인가",
+        "budgets": [
+          "15to20"
+        ],
+        "speed": [
+          "mid",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 15.5,
+        "pool": "recent",
+        "basis": "sale",
+        "fresh": "2026-11-12",
+        "point": "<strong>매매 15.5억부터</strong> <span class=\"zp-f\">· 단독주택</span>",
+        "tags": [
+          "매매가 15.5억",
+          "단독주택",
+          "매매가 기준"
+        ],
+        "phone": "010-2021-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-2021-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.56365_127.01263_16"
+      },
+      {
+        "name": "노고산동 재개발",
+        "area": "마포구",
+        "group": "노고산",
+        "stage": "신통 연번부여",
+        "budgets": [
+          "2to5"
+        ],
+        "speed": [
+          "early",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 4.1,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-12-09",
+        "point": "<strong>초투 4.1억부터</strong> <span class=\"zp-f\">· 매매 5.5억</span> <span class=\"zp-f\">· 2호선 신촌·이대역</span>",
+        "tags": [
+          "초투 4.1억",
+          "매매 5.5억",
+          "2호선 신촌·이대"
+        ],
+        "phone": "010-5226-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-5226-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.55428_126.94074_16"
+      },
+      {
+        "name": "상도15구역",
+        "area": "동작구",
+        "group": "상도",
+        "stage": "사업시행인가 공람",
+        "budgets": [
+          "2to5"
+        ],
+        "speed": [
+          "mid",
+          "any"
+        ],
+        "liveNoOk": false,
+        "multiOk": true,
+        "minB": 4.0,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-12-23",
+        "point": "<strong>초투 4억부터</strong> <span class=\"zp-f\">· 대출 활용</span> <span class=\"zp-f\">· 매매 7억</span>",
+        "tags": [
+          "초투 4억",
+          "매매 7억",
+          "사업시행인가 공람"
+        ],
+        "phone": "010-9252-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-9252-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.49581_126.93564_16"
+      },
+      {
+        "name": "신흥1구역",
+        "area": "성남 수정구",
+        "group": "신흥",
+        "stage": "사업시행인가 · 평형배정",
+        "budgets": [
+          "5to10"
+        ],
+        "speed": [
+          "mid",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 5.9,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-12-23",
+        "point": "<strong>초투 5.9억부터</strong> <span class=\"zp-f\">· 3,754세대</span> <span class=\"zp-f\">· 평형배정 완료</span>",
+        "tags": [
+          "초투 5.9억",
+          "3,754세대",
+          "사업시행인가"
+        ],
+        "phone": "010-4661-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-4661-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.44065_127.14014_16"
+      },
+      {
+        "name": "중곡동 D2구역",
+        "area": "광진구",
+        "group": "중곡",
+        "stage": "신통 연번부여",
+        "budgets": [
+          "5to10"
+        ],
+        "speed": [
+          "early",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 7.8,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-11-21",
+        "point": "<strong>초투 7.8억부터</strong> <span class=\"zp-f\">· 신축 다세대</span> <span class=\"zp-f\">· 추가분담금 유리</span>",
+        "tags": [
+          "초투 7.8억",
+          "추가분담금 유리",
+          "신통기획 후보지"
+        ],
+        "phone": "02-2294-7777",
+        "phoneLabel": "투미 대표전화 · 02-2294-7777",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.55897_127.08536_16"
+      },
+      {
+        "name": "중곡동 C3구역",
+        "area": "광진구",
+        "group": "중곡",
+        "stage": "도심복합 공모 준비",
+        "budgets": [
+          "5to10"
+        ],
+        "speed": [
+          "early",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 7.0,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-11-23",
+        "point": "<strong>초투 7억부터</strong> <span class=\"zp-f\">· 다세대</span>",
+        "tags": [
+          "초투 7억",
+          "다세대",
+          "군자역 도보 6분"
+        ],
+        "phone": "02-2294-7777",
+        "phoneLabel": "투미 대표전화 · 02-2294-7777",
+        "jaegebalUrl": "https://jaegebal.com/develops/4900"
+      },
+      {
+        "name": "남산2구역",
+        "area": "용산구",
+        "group": "남산",
+        "stage": "신통 연번부여",
+        "budgets": [
+          "5to10"
+        ],
+        "speed": [
+          "early",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 6.0,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-10-29",
+        "point": "<strong>초투 6억부터</strong> <span class=\"zp-f\">· 갭투자 가능</span>",
+        "tags": [
+          "초투 6억",
+          "갭투자 가능",
+          "용산 재개발"
+        ],
+        "phone": "010-9894-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-9894-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.54906_126.98303_16"
+      },
+      {
+        "name": "상계2구역",
+        "area": "노원구",
+        "group": "상계",
+        "stage": "관리처분인가",
+        "budgets": [
+          "2to5"
+        ],
+        "speed": [
+          "fast",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 2.8,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-12-18",
+        "point": "<strong>초투 2.8억부터</strong> <span class=\"zp-f\">· 전매제한 예외 빌라</span>",
+        "tags": [
+          "초투 2.8억",
+          "전매제한 예외",
+          "관리처분인가 고시"
+        ],
+        "phone": "010-2021-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-2021-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.67153_127.07913_16"
+      },
+      {
+        "name": "창신9구역",
+        "area": "종로구",
+        "group": "창신",
+        "stage": "구역지정 · 신탁 지정",
+        "budgets": [
+          "2to5"
+        ],
+        "speed": [
+          "early",
+          "mid",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 4.7,
+        "pool": "archive",
+        "basis": "sale",
+        "fresh": "2026-10-14",
+        "point": "<strong>매매 4.7억부터</strong> <span class=\"zp-f\">· 주임사 물건</span>",
+        "tags": [
+          "매매가 4.7억",
+          "조합설립 신청",
+          "매매가 기준"
+        ],
+        "phone": "010-2021-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-2021-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.57678_127.01073_15"
+      },
+      {
+        "name": "성북2구역",
+        "area": "성북구",
+        "group": "성북",
+        "stage": "사업시행인가",
+        "budgets": [
+          "2to5"
+        ],
+        "speed": [
+          "mid",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 4.5,
+        "pool": "archive",
+        "basis": "sale",
+        "fresh": "2026-10-10",
+        "point": "<strong>매매 4.5억부터</strong>",
+        "tags": [
+          "매매가 4.5억",
+          "테라스하우스",
+          "매매가 기준"
+        ],
+        "phone": "010-3558-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-3558-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.59289_126.99184_16"
+      },
+      {
+        "name": "상계5구역",
+        "area": "노원구",
+        "group": "상계",
+        "stage": "통합심의 · 사업시행 준비",
+        "budgets": [
+          "2to5"
+        ],
+        "speed": [
+          "mid",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 2.35,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-12-18",
+        "point": "<strong>초투 2.35억부터</strong> <span class=\"zp-f\">· 취득세 4.4% 고정</span>",
+        "tags": [
+          "초투 2.35억",
+          "무허가(뚜껑)",
+          "비례율 109.45%"
+        ],
+        "phone": "010-2021-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-2021-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.66859_127.07899_15"
+      },
+      {
+        "name": "압구정 1·3·4·5구역 재건축",
+        "area": "강남구",
+        "group": "압구정",
+        "stage": "시공사 선정 · 통합심의",
+        "budgets": [
+          "over40"
+        ],
+        "speed": [
+          "mid",
+          "any"
+        ],
+        "liveNoOk": false,
+        "multiOk": false,
+        "minB": 38.0,
+        "pool": "archive",
+        "basis": "past",
+        "fresh": "2025-01-02",
+        "point": "<strong>초투 38억~95억</strong> <span class=\"zp-f\">· 과거 기록</span>",
+        "tags": [
+          "과거 시세",
+          "초투 38억~95억",
+          "토지거래허가 — 허가 요건",
+          "최근 신규 매물 없음"
+        ],
+        "phone": "02-2294-7777",
+        "phoneLabel": "투미 대표전화 · 02-2294-7777",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.52466_127.01914_16"
+      },
+      {
+        "name": "여의도시범 재건축",
+        "area": "영등포구",
+        "group": "여의도",
+        "stage": "사업시행인가 · 시공사",
+        "budgets": [
+          "over40"
+        ],
+        "speed": [
+          "mid",
+          "any"
+        ],
+        "liveNoOk": false,
+        "multiOk": false,
+        "minB": 46.0,
+        "pool": "archive",
+        "basis": "past",
+        "fresh": "2026-01-16",
+        "point": "<strong>매매 46억</strong> <span class=\"zp-f\">· 46평형</span> <span class=\"zp-f\">· 과거 기록</span>",
+        "tags": [
+          "과거 시세",
+          "46평 46억",
+          "한강 영구조망",
+          "최근 신규 매물 없음"
+        ],
+        "phone": "010-7258-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-7258-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.52066_126.9372_16"
+      },
+      {
+        "name": "은마아파트 재건축",
+        "area": "강남구",
+        "group": "은마",
+        "stage": "사업시행인가",
+        "budgets": [
+          "30to40"
+        ],
+        "speed": [
+          "mid",
+          "any"
+        ],
+        "liveNoOk": false,
+        "multiOk": false,
+        "minB": 36.0,
+        "pool": "archive",
+        "basis": "past",
+        "fresh": "2025-09-13",
+        "point": "<strong>매매 36억</strong> <span class=\"zp-f\">· 실입주</span> <span class=\"zp-f\">· 과거 기록</span>",
+        "tags": [
+          "과거 시세",
+          "매매 36억",
+          "실입주",
+          "최근 신규 매물 없음"
+        ],
+        "phone": "02-2294-7777",
+        "phoneLabel": "투미 대표전화 · 02-2294-7777",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.49742_127.06538_15"
+      },
+      {
+        "name": "목동 7·9단지 재건축",
+        "area": "양천구",
+        "group": "목동",
+        "stage": "조합설립 · 시공사 선정",
+        "budgets": [
+          "30to40"
+        ],
+        "speed": [
+          "mid",
+          "any"
+        ],
+        "liveNoOk": false,
+        "multiOk": false,
+        "minB": 30.0,
+        "pool": "archive",
+        "basis": "past",
+        "fresh": "2026-06-17",
+        "point": "<strong>매매 30억~36.5억</strong> <span class=\"zp-f\">· 과거 기록</span>",
+        "tags": [
+          "과거 시세",
+          "매매 30억~36.5억",
+          "목동 재건축",
+          "최근 신규 매물 없음"
+        ],
+        "phone": "02-2294-7777",
+        "phoneLabel": "투미 대표전화 · 02-2294-7777",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.5281_126.86749_16"
+      },
+      {
+        "name": "방배 5·15구역 재건축",
+        "area": "서초구",
+        "group": "방배",
+        "stage": "5구역 준공 · 15 조합",
+        "budgets": [
+          "30to40"
+        ],
+        "speed": [
+          "mid",
+          "any"
+        ],
+        "liveNoOk": false,
+        "multiOk": false,
+        "minB": 35.0,
+        "pool": "archive",
+        "basis": "past",
+        "fresh": "2026-08-20",
+        "point": "<strong>매매 35억~39.3억</strong> <span class=\"zp-f\">· 입주권</span> <span class=\"zp-f\">· 과거 기록</span>",
+        "tags": [
+          "과거 시세",
+          "매매 35억~39.3억",
+          "입주권",
+          "최근 신규 매물 없음"
+        ],
+        "phone": "02-2294-7777",
+        "phoneLabel": "투미 대표전화 · 02-2294-7777",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.48035_126.98648_15"
+      },
+      {
+        "name": "한남2구역",
+        "area": "용산구",
+        "group": "한남",
+        "stage": "이주 완료 · 철거 준비",
+        "budgets": [
+          "30to40"
+        ],
+        "speed": [
+          "fast",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 32.0,
+        "pool": "archive",
+        "basis": "past",
+        "fresh": "2026-03-23",
+        "point": "<strong>매매 32억</strong> <span class=\"zp-f\">· 과거 기록</span>",
+        "tags": [
+          "과거 시세",
+          "매매 32억",
+          "한남뉴타운",
+          "최근 신규 매물 없음"
+        ],
+        "phone": "010-9062-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-9062-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.5312_126.99782_15"
+      },
+      {
+        "name": "흑석9구역",
+        "area": "동작구",
+        "group": "흑석",
+        "stage": "착공",
+        "budgets": [
+          "30to40"
+        ],
+        "speed": [
+          "fast",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 30.0,
+        "pool": "archive",
+        "basis": "past",
+        "fresh": "2026-05-28",
+        "point": "<strong>매매 30억</strong> <span class=\"zp-f\">· 84 입주권</span> <span class=\"zp-f\">· 과거 기록</span>",
+        "tags": [
+          "과거 시세",
+          "매매 30억",
+          "84 입주권",
+          "최근 신규 매물 없음"
+        ],
+        "phone": "010-7258-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-7258-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.50495_126.96291_16"
+      },
+      {
+        "name": "방배 13·14구역 재건축",
+        "area": "서초구",
+        "group": "방배",
+        "stage": "철거 · 착공",
+        "budgets": [
+          "20to30"
+        ],
+        "speed": [
+          "fast",
+          "any"
+        ],
+        "liveNoOk": false,
+        "multiOk": false,
+        "minB": 23.4,
+        "pool": "archive",
+        "basis": "past",
+        "fresh": "2026-09-09",
+        "point": "<strong>매매 23억대</strong> <span class=\"zp-f\">· 34평 입주권</span> <span class=\"zp-f\">· 과거 기록</span>",
+        "tags": [
+          "과거 시세",
+          "매매 23억대",
+          "34평 입주권",
+          "최근 신규 매물 없음"
+        ],
+        "phone": "02-2294-7777",
+        "phoneLabel": "투미 대표전화 · 02-2294-7777",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.47765_126.99092_16"
+      },
+      {
+        "name": "잠실 미성·크로바 재건축",
+        "area": "송파구",
+        "group": "잠실",
+        "stage": "준공 · 입주",
+        "budgets": [
+          "20to30"
+        ],
+        "speed": [
+          "fast",
+          "any"
+        ],
+        "liveNoOk": false,
+        "multiOk": false,
+        "minB": 24.3,
+        "pool": "archive",
+        "basis": "past",
+        "fresh": "2025-04-29",
+        "point": "<strong>매매 24.3억</strong> <span class=\"zp-f\">· 과거 기록</span>",
+        "tags": [
+          "과거 시세",
+          "매매 24.3억",
+          "잠실 재건축",
+          "최근 신규 매물 없음"
+        ],
+        "phone": "02-2294-7777",
+        "phoneLabel": "투미 대표전화 · 02-2294-7777",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.51724_127.10706_17"
+      },
+      {
+        "name": "흑석11구역",
+        "area": "동작구",
+        "group": "흑석",
+        "stage": "분양 · 착공",
+        "budgets": [
+          "20to30"
+        ],
+        "speed": [
+          "fast",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 21.49,
+        "pool": "archive",
+        "basis": "past",
+        "fresh": "2025-03-19",
+        "point": "<strong>초투 21.49억</strong> <span class=\"zp-f\">· 과거 기록</span>",
+        "tags": [
+          "과거 시세",
+          "초투 21.49억",
+          "촉진구역",
+          "최근 신규 매물 없음"
+        ],
+        "phone": "010-7258-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-7258-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.50505_126.9693_16"
+      },
+      {
+        "name": "신길2구역",
+        "area": "영등포구",
+        "group": "신길",
+        "stage": "현물보상 · 이주 준비",
+        "budgets": [
+          "20to30"
+        ],
+        "speed": [
+          "mid",
+          "fast",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 20.0,
+        "pool": "archive",
+        "basis": "past",
+        "fresh": "2026-07-27",
+        "point": "<strong>초투 20억 예상</strong> <span class=\"zp-f\">· 매매 27억</span> <span class=\"zp-f\">· 과거 기록</span>",
+        "tags": [
+          "과거 시세",
+          "매매 27억",
+          "초투 20억 예상",
+          "최근 신규 매물 없음"
+        ],
+        "phone": "010-9252-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-9252-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.51285_126.9136_15"
+      },
+      {
+        "name": "응봉1구역",
+        "area": "성동구",
+        "group": "응봉",
+        "stage": "관리처분인가",
+        "budgets": [
+          "10to15"
+        ],
+        "speed": [
+          "fast",
+          "any"
+        ],
+        "liveNoOk": false,
+        "multiOk": false,
+        "minB": 14.5,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-12-09",
+        "point": "<strong>초투 14.5억부터</strong> <span class=\"zp-f\">· 매매 18.5억</span> <span class=\"zp-f\">· 2027년 4월 이주</span>",
+        "tags": [
+          "초투 14.5억",
+          "매매 18.5억",
+          "2027년 4월 이주"
+        ],
+        "phone": "010-2021-4474",
+        "phoneLabel": "응봉1구역 담당자 · 010-2021-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.54944_127.03193_17"
+      },
+      {
+        "name": "한남1구역",
+        "area": "용산구",
+        "group": "한남",
+        "stage": "구역지정 준비",
+        "budgets": [
+          "15to20"
+        ],
+        "speed": [
+          "early",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 19.0,
+        "pool": "archive",
+        "basis": "past",
+        "fresh": "2026-06-20",
+        "point": "<strong>매매 19억</strong> <span class=\"zp-f\">· 과거 기록</span>",
+        "tags": [
+          "과거 시세",
+          "매매 19억",
+          "한남뉴타운",
+          "최근 신규 매물 없음"
+        ],
+        "phone": "010-9062-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-9062-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.53261_126.99274_16"
+      },
+      {
+        "name": "노량진동 모아타운 3차",
+        "area": "동작구",
+        "group": "노량진",
+        "stage": "모아타운 후보지",
+        "budgets": [
+          "10to15"
+        ],
+        "speed": [
+          "early",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 13.0,
+        "pool": "archive",
+        "basis": "past",
+        "fresh": "2025-11-12",
+        "point": "<strong>초투 13억</strong> <span class=\"zp-f\">· 매매 14억</span> <span class=\"zp-f\">· 과거 기록</span>",
+        "tags": [
+          "과거 시세",
+          "초투 13억",
+          "모아타운 3차",
+          "최근 신규 매물 없음"
+        ],
+        "phone": "010-7258-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-7258-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.50943_126.94559_17"
+      },
+      {
+        "name": "청파2구역",
+        "area": "용산구",
+        "group": "청파",
+        "stage": "조합설립인가",
+        "budgets": [
+          "5to10"
+        ],
+        "speed": [
+          "mid",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 8.9,
+        "pool": "archive",
+        "basis": "past",
+        "fresh": "2026-09-19",
+        "point": "<strong>초투 8.9억</strong> <span class=\"zp-f\">· 매매 10.5억</span> <span class=\"zp-f\">· 과거 기록</span>",
+        "tags": [
+          "과거 시세",
+          "초투 8.9억",
+          "신통기획",
+          "최근 신규 매물 없음"
+        ],
+        "phone": "010-9062-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-9062-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.54914_126.96667_16"
+      },
+      {
+        "name": "공덕8구역",
+        "area": "마포구",
+        "group": "공덕",
+        "stage": "추진위 승인",
+        "budgets": [
+          "5to10"
+        ],
+        "speed": [
+          "mid",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 8.8,
+        "pool": "archive",
+        "basis": "past",
+        "fresh": "2026-09-19",
+        "point": "<strong>초투 8.8억</strong> <span class=\"zp-f\">· 매매 10억</span> <span class=\"zp-f\">· 과거 기록</span>",
+        "tags": [
+          "과거 시세",
+          "초투 8.8억",
+          "신통기획 1차",
+          "최근 신규 매물 없음"
+        ],
+        "phone": "010-9062-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-9062-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.54928_126.96105_16"
+      },
+      {
+        "name": "봉천14구역",
+        "area": "관악구",
+        "group": "봉천",
+        "stage": "사업시행인가",
+        "budgets": [
+          "5to10"
+        ],
+        "speed": [
+          "mid",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 6.65,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-12-24",
+        "point": "<strong>초투 6.65억부터</strong> <span class=\"zp-f\">· GS건설 1,571세대</span>",
+        "tags": [
+          "초투 6.65억",
+          "관악 재개발",
+          "사업시행인가"
+        ],
+        "phone": "010-9252-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-9252-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.49005_126.95858_16"
+      },
+      {
+        "name": "신림1구역",
+        "area": "관악구",
+        "group": "신림",
+        "stage": "관리처분인가 준비",
+        "budgets": [
+          "2to5"
+        ],
+        "speed": [
+          "mid",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 3.8,
+        "pool": "archive",
+        "basis": "past",
+        "fresh": "2026-12-23",
+        "point": "<strong>초투 3.8억</strong> <span class=\"zp-f\">· 과거 기록</span>",
+        "tags": [
+          "과거 시세",
+          "초투 3.8억",
+          "4,185세대",
+          "최근 신규 매물 없음"
+        ],
+        "phone": "02-2294-7777",
+        "phoneLabel": "투미 대표전화 · 02-2294-7777",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.47069_126.93061_15"
+      },
+      {
+        "name": "장위12구역",
+        "area": "성북구",
+        "group": "장위",
+        "stage": "도심복합 · 시공사 선정",
+        "budgets": [
+          "2to5"
+        ],
+        "speed": [
+          "mid",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 2.9,
+        "pool": "archive",
+        "basis": "past",
+        "fresh": "2026-08-27",
+        "point": "<strong>초투 2.9억</strong> <span class=\"zp-f\">· 매매 3.7억</span> <span class=\"zp-f\">· 과거 기록</span>",
+        "tags": [
+          "과거 시세",
+          "초투 2.9억",
+          "비거주 매매 가능",
+          "최근 신규 매물 없음"
+        ],
+        "phone": "010-9894-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-9894-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.61338_127.0388_16"
+      },
+      {
+        "name": "신정역세권 재개발",
+        "area": "양천구",
+        "group": "신정",
+        "stage": "정비구역 지정·공람",
+        "budgets": [
+          "2to5"
+        ],
+        "speed": [
+          "early",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 3.0,
+        "pool": "archive",
+        "basis": "past",
+        "fresh": "2026-08-24",
+        "point": "<strong>초투 3억</strong> <span class=\"zp-f\">· 과거 기록</span>",
+        "tags": [
+          "과거 시세",
+          "초투 3억",
+          "동의율 75%",
+          "최근 신규 매물 없음"
+        ],
+        "phone": "010-7258-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-7258-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.52623_126.85303_16"
+      },
+      {
+        "name": "전농8구역",
+        "area": "동대문구",
+        "group": "전농",
+        "stage": "사업시행인가 공람",
+        "budgets": [
+          "10to15"
+        ],
+        "speed": [
+          "mid",
+          "any"
+        ],
+        "liveNoOk": false,
+        "multiOk": false,
+        "minB": 10.6,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-12-05",
+        "point": "<strong>초투 10.6억부터</strong> <span class=\"zp-f\">· 1,728세대</span> <span class=\"zp-f\">· 사업시행인가 공람</span>",
+        "tags": [
+          "초투 10.6억",
+          "1,728세대",
+          "롯데건설"
+        ],
+        "phone": "010-7257-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-7257-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.57914_127.05488_16"
+      },
+      {
+        "name": "금호16구역",
+        "area": "성동구",
+        "group": "금호",
+        "stage": "착공",
+        "budgets": [
+          "10to15"
+        ],
+        "speed": [
+          "fast",
+          "any"
+        ],
+        "liveNoOk": false,
+        "multiOk": false,
+        "minB": 13.0,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-12-07",
+        "point": "<strong>초투 13억부터</strong> <span class=\"zp-f\">· 595세대</span> <span class=\"zp-f\">· 본공사 착공</span>",
+        "tags": [
+          "초투 13억",
+          "595세대",
+          "본공사 착공"
+        ],
+        "phone": "010-4661-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-4661-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.55169_127.01799_17"
+      },
+      {
+        "name": "상도16구역",
+        "area": "동작구",
+        "group": "상도",
+        "stage": "신통기획 확정",
+        "budgets": [
+          "2to5"
+        ],
+        "speed": [
+          "early",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 4.0,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-12-07",
+        "point": "<strong>초투 4억부터</strong> <span class=\"zp-f\">· 1,840세대</span> <span class=\"zp-f\">· 신통기획</span>",
+        "tags": [
+          "초투 4억",
+          "1,840세대",
+          "신통기획"
+        ],
+        "phone": "010-9252-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-9252-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.49592_126.94517_16"
+      },
+      {
+        "name": "응봉동 모아타운",
+        "area": "성동구",
+        "group": "응봉",
+        "stage": "모아타운 · 관리계획 수립",
+        "budgets": [
+          "2to5"
+        ],
+        "speed": [
+          "early",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 2.4,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-12-09",
+        "point": "<strong>초투 2.4억부터</strong> <span class=\"zp-f\">· 매매 4.4억</span> <span class=\"zp-f\">· 모아타운 선정</span>",
+        "tags": [
+          "초투 2.4억",
+          "매매 4.4억",
+          "모아타운 선정"
+        ],
+        "phone": "010-2021-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-2021-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.55265_127.03041_17"
+      },
+      {
+        "name": "불광동442구역",
+        "area": "은평구",
+        "group": "불광",
+        "stage": "신속통합기획 후보지 · 구역 지정 전",
+        "budgets": [
+          "under2"
+        ],
+        "speed": [
+          "early",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 0.91,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-12-22",
+        "point": "<strong>초투 9,100만 원부터</strong> <span class=\"zp-f\">· 매매 2.2억</span> <span class=\"zp-f\">· 전세 1.29억</span> <span class=\"zp-f\">· 연신내 GTX-A 트리플 역세권</span> <span class=\"zp-f\">· 북한산 숲세권</span>",
+        "tags": [
+          "초투 9,100만 원",
+          "매매 2.2억",
+          "전세 1.29억",
+          "GTX-A 연신내",
+          "북한산 숲세권",
+          "초중고 학군",
+          "신통기획 후보지",
+          "권리산정기준일 2026-01-26"
+        ],
+        "phone": "010-6540-4474",
+        "phoneLabel": "담당자 직통 전화 · 010-6540-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.62477_126.92611_16"
+      },
+      {
+        "name": "불광동445구역",
+        "area": "은평구",
+        "group": "불광",
+        "stage": "신속통합기획 후보지 · 구역 지정 전",
+        "budgets": [
+          "under2"
+        ],
+        "speed": [
+          "early",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 1.1,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-12-22",
+        "point": "<strong>초투 1.1억부터</strong> <span class=\"zp-f\">· 매매 1.9억</span> <span class=\"zp-f\">· 전세 8천</span> <span class=\"zp-f\">· 연신내 GTX-A 트리플 역세권</span> <span class=\"zp-f\">· 북한산 숲세권</span> <span class=\"zp-f zp-wrap\">· 토지거래허가(주임사로 허가 가능)</span>",
+        "tags": [
+          "초투 1.1억",
+          "매매 1.9억",
+          "전세 8천",
+          "GTX-A 연신내",
+          "북한산 숲세권",
+          "초중고 학군",
+          "신통기획 후보지",
+          "권리산정기준일 2026-01-27",
+          "토지거래허가 — 허가 요건"
+        ],
+        "phone": "010-6540-4474",
+        "phoneLabel": "불광동445구역 담당자 · 010-6540-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.62641_126.92302_16"
+      },
+      {
+        "name": "수진1구역",
+        "area": "성남 수정구",
+        "group": "수진",
+        "stage": "관리처분인가 · 이주 진행",
+        "budgets": [
+          "5to10"
+        ],
+        "speed": [
+          "fast",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 6.98,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-12-21",
+        "point": "<strong>초투 6.98억부터</strong> <span class=\"zp-f\">· 매매 8억</span> <span class=\"zp-f\">· 5,060세대</span> <span class=\"zp-f\">· 84타입 배정</span>",
+        "tags": [
+          "초투 6.98억",
+          "매매 8억",
+          "5,060세대",
+          "84타입 배정",
+          "관리처분인가",
+          "수진·모란·태평 트리플역세권"
+        ],
+        "phone": "010-4661-4474",
+        "phoneLabel": "수진1구역 담당자 · 010-4661-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.43821_127.13591_16"
+      },
+      {
+        "name": "신흥3구역",
+        "area": "성남 수정구",
+        "group": "신흥",
+        "stage": "통합심의 조건부 의결 · 사업시행인가 준비",
+        "budgets": [
+          "5to10"
+        ],
+        "speed": [
+          "mid",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 6.31,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-12-23",
+        "point": "<strong>초투 6.31억부터</strong> <span class=\"zp-f\">· 매매 8.1억</span> <span class=\"zp-f\">· 3,395세대</span> <span class=\"zp-f\">· 8호선 신흥역 초역세권</span> <span class=\"zp-f\">· 대우건설 시공</span>",
+        "tags": [
+          "초투 6.31억",
+          "매매 8.1억",
+          "3,395세대",
+          "신흥역 초역세권",
+          "대우건설 시공",
+          "통합심의 조건부 의결",
+          "비토지거래허가구역"
+        ],
+        "phone": "010-4661-4474",
+        "phoneLabel": "신흥3구역 담당자 · 010-4661-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.44327_127.14636_16"
+      },
+      {
+        "name": "홍제3동 신통기획",
+        "area": "서대문구",
+        "group": "홍제",
+        "stage": "신속통합기획 확정 · 정비구역 지정 진행",
+        "budgets": [
+          "under2"
+        ],
+        "speed": [
+          "early",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 1.8,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-12-23",
+        "point": "<strong>초투 1.8억부터</strong> <span class=\"zp-f\">· 매매 2억</span> <span class=\"zp-f\">· 전세보증금 2,000만</span> <span class=\"zp-f\">· 무허가(뚜껑)</span> <span class=\"zp-f\">· 취득세율 4.6%</span> <span class=\"zp-f\">· 2,521세대</span>",
+        "tags": [
+          "초투 1.8억",
+          "매매 2억",
+          "전세보증금 2,000만",
+          "무허가(뚜껑)",
+          "취득세율 4.6%",
+          "2,521세대",
+          "3호선 홍제역 10분",
+          "신속통합기획 확정"
+        ],
+        "phone": "010-9252-4474",
+        "phoneLabel": "홍제3동 신통기획 담당자 · 010-9252-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.59249_126.95126_15"
+      },
+      {
+        "name": "장위11구역",
+        "area": "성북구",
+        "group": "장위",
+        "stage": "사업시행자 지정 (대신자산신탁)",
+        "budgets": [
+          "5to10"
+        ],
+        "speed": [
+          "mid",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 8.2,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-12-24",
+        "point": "<strong>초투 8.2억부터</strong> <span class=\"zp-f\">· 매매 11억</span> <span class=\"zp-f\">· 보증금 2.8억</span> <span class=\"zp-f\">· 갭투자 가능</span> <span class=\"zp-f\">· 2,617세대</span> <span class=\"zp-f\">· 돌곶이역·상월곡역</span>",
+        "tags": [
+          "초투 8.2억",
+          "매매 11억",
+          "보증금 2.8억",
+          "갭투자 가능",
+          "2,617세대",
+          "사업시행자 지정",
+          "대신자산신탁",
+          "돌곶이·상월곡 역세권"
+        ],
+        "phone": "010-9894-4474",
+        "phoneLabel": "장위11구역 담당자 · 010-9894-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.61015_127.05294_16"
+      },
+      {
+        "name": "역삼동 도심복합개발 추진지",
+        "area": "강남구",
+        "group": "역삼",
+        "stage": "도심복합개발 추진 · 구역 지정 전",
+        "budgets": [
+          "2to5"
+        ],
+        "speed": [
+          "early",
+          "any"
+        ],
+        "liveNoOk": true,
+        "multiOk": true,
+        "minB": 3.7,
+        "pool": "recent",
+        "basis": "initial",
+        "fresh": "2026-12-23",
+        "point": "<strong>초투 3.7억부터</strong> <span class=\"zp-f\">· 매매 7.9억</span> <span class=\"zp-f\">· 전세 4.2억</span> <span class=\"zp-f\">· 역삼역·한티역 더블역세권</span> <span class=\"zp-f\">· 도곡공원역(가칭) 예정지 인접</span>",
+        "tags": [
+          "초투 3.7억",
+          "매매 7.9억",
+          "전세 4.2억",
+          "역삼역·한티역 더블역세권",
+          "위례과천선 도곡공원역",
+          "도심복합개발 추진지",
+          "구역 지정 전"
+        ],
+        "phone": "010-6561-4474",
+        "phoneLabel": "역삼동 도심복합개발 추진지 담당자 · 010-6561-4474",
+        "jaegebalUrl": "https://jaeview.com/map?at=37.49521_127.04068_16"
+      }
+    ];
+
+    const state = { step: 1, budget: null, house: null, live: null, speed: null };
+
+    const mainEl = document.getElementById("mainContainer");
+    const progressWrap = document.getElementById("progressWrap");
+    const stepLabel = document.getElementById("stepLabel");
+    const stepPercent = document.getElementById("stepPercent");
+    const progressFill = document.getElementById("progressFill");
+
+    function updateProgress() {
+      if (state.step > 4) {
+        progressWrap.classList.add("hidden");
+        return;
+      }
+      progressWrap.classList.remove("hidden");
+      const pct = state.step * 25;
+      stepLabel.textContent = `STEP ${state.step} / 4`;
+      stepPercent.textContent = `${pct}%`;
+      progressFill.style.width = `${pct}%`;
+    }
+
+    function render() {
+      updateProgress();
+      if (state.step === 1) renderStep1();
+      else if (state.step === 2) renderStep2();
+      else if (state.step === 3) renderStep3();
+      else if (state.step === 4) renderStep4();
+      else renderResult();
+    }
+
+    function renderStep1() {
+      mainEl.innerHTML = `
+        <div class="eyebrow">Q1. 가용 자금</div>
+        <h1 class="step-title">현재 투입 가능한<br/>초기투자금은 얼마인가요?</h1>
+        <p class="step-desc">투미카페 실제 매물 금액대 기준으로 딱 맞는 구역을 추려드려요.</p>
+        <div class="grid-2">
+          ${BUDGET_OPTIONS.map(o => `
+            <button class="opt-btn ${state.budget === o.id ? 'selected' : ''}" onclick="selectOpt('budget', '${o.id}', '${o.label}')">
+              <span class="opt-title">${o.label}</span>
+            </button>
+          `).join("")}
+        </div>
+        ${sellLinkHtml()}
+      `;
+    }
+
+    function renderStep2() {
+      mainEl.innerHTML = `
+        <div class="eyebrow">Q2. 주택 수</div>
+        <h1 class="step-title">현재 보유 중인<br/>주택 수를 선택해 주세요</h1>
+        <p class="step-desc">조합원 지위 양도 제한과 세금·대출 가능 구역이 달라집니다.</p>
+        <div class="grid-1">
+          ${HOUSE_OPTIONS.map(o => `
+            <button class="opt-btn ${state.house === o.id ? 'selected' : ''}" onclick="selectOpt('house', '${o.id}', '${o.label}')">
+              <span class="opt-title">${o.label}</span>
+            </button>
+          `).join("")}
+        </div>
+        <div class="nav-row"><button class="btn-back" onclick="goBack()">← 이전</button></div>
+      `;
+    }
+
+    function renderStep3() {
+      mainEl.innerHTML = `
+        <div class="eyebrow">Q3. 실거주 여부</div>
+        <h1 class="step-title">매수 후 직접<br/>실거주가 가능하신가요?</h1>
+        <p class="step-desc">토지거래허가구역 아파트(재건축) 포함 여부를 결정합니다.</p>
+        <div class="grid-1">
+          ${LIVE_OPTIONS.map(o => `
+            <button class="opt-btn ${state.live === o.id ? 'selected' : ''}" onclick="selectOpt('live', '${o.id}', '${o.label}')">
+              <span class="opt-title">${o.label}</span>
+              <span class="opt-sub">${o.sub}</span>
+            </button>
+          `).join("")}
+        </div>
+        <div class="nav-row"><button class="btn-back" onclick="goBack()">← 이전</button></div>
+      `;
+    }
+
+    function renderStep4() {
+      mainEl.innerHTML = `
+        <div class="eyebrow">Q4. 선호 사업 속도</div>
+        <h1 class="step-title">어떤 속도의 구역을<br/>가장 선호하시나요?</h1>
+        <p class="step-desc">마지막 질문이에요! 바로 추천 구역 결과를 보여드릴게요.</p>
+        <div class="grid-1">
+          ${SPEED_OPTIONS.map(o => `
+            <button class="opt-btn ${state.speed === o.id ? 'selected' : ''}" onclick="selectOpt('speed', '${o.id}', '${o.label}')">
+              <span class="opt-title">${o.label}</span>
+              <span class="opt-sub">${o.sub}</span>
+            </button>
+          `).join("")}
+        </div>
+        <div class="nav-row"><button class="btn-back" onclick="goBack()">← 이전</button></div>
+      `;
+    }
+
+    window.selectOpt = function(key, val, label) {
+      state[key] = val;
+      trackEvent("select_" + key, { value: val, label: label });
+      state.step += 1;
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    window.goBack = function() {
+      if (state.step > 1) {
+        state.step -= 1;
+        render();
+      }
+    };
+
+    // === TUMI_RANK_START ===
+    // 화면(DOM)·저장소를 건드리지 않는 순수 정렬 로직. 로컬 검증 스크립트가 이 구간만 떼어 그대로 돌린다.
+    const MATCH_LIMIT = 5;   // 결과 카드 5장
+    const EXTRA_LIMIT = 5;   // '조건 더 보기'로 펼칠 6~10위
+    const FIXED_HEAD = 2;    // 1·2번 = 정렬(싼 순) 상위 2곳 고정
+    const FIXED_TAIL = 2;    // 6·7번(더 보기 첫 2곳) = 아직 안 뽑힌 것 중 정렬 상위 2곳
+    const ROTATE_SLOTS = 6;  // 3·4·5번 + 8·9·10번 = 가격 무관 시드 랜덤
+    const FRESH_BAND_DAYS = 20; // 회전 풀 우선순위: 최근 20일 이내 구역 먼저
+    const GROUP_CAP = 2;      // 같은 동·생활권(group)은 상위 5장 + '더 보기' 10장 안에 최대 2곳
+    const BASIS_RANK = { initial: 0, sale: 1, past: 2 };
+
+    // 최근 카페 매물 등록일(fresh) 기준 신선도: 20일 이내 3점 / 90일 이내 2점 / 그 이상 1점 / 없으면 0점
+    function freshScore(zone, nowMs) {
+      const f = zone && zone.fresh;
+      if (!f) return 0;
+      const s = String(f);
+      const t = Date.parse(s.length <= 10 ? s + "T00:00:00+09:00" : s);
+      if (!isFinite(t)) return 0;
+      const days = (nowMs - t) / 86400000;
+      if (days <= FRESH_BAND_DAYS) return 3;
+      if (days <= 90) return 2;
+      return 1;
+    }
+
+    // 같은 신선도 밴드·같은 가격에서도 순서가 같으면 매물일이 최신인 구역을 먼저 둔다(값이 없으면 맨 뒤).
+    function freshStamp(zone) {
+      const f = zone && zone.fresh;
+      if (!f) return -Infinity;
+      const s = String(f);
+      const t = Date.parse(s.length <= 10 ? s + "T00:00:00+09:00" : s);
+      return isFinite(t) ? t : -Infinity;
+    }
+
+    // 후보: 같은 풀 · 예산 일치 · (전세 끼고면) liveNoOk
+    function filterZones(zones, q) {
+      return zones.filter(z => z.pool === q.pool && z.budgets.includes(q.budget) && (q.live !== "no" || !!z.liveNoOk));
+    }
+
+    // 우선순위: 속도 → 다주택 → 신선도 밴드(3/2/1/0) → 매매가 기준(basis) → 초투 싼 순 → 같은 값이면 매물일 최신순.
+    // 같은 신선도 밴드 안에서는 가격(싼 순)을 먼저 보고, 가격까지 같을 때만 매물일이 최신인 쪽을 올린다.
+    // 동의율·착공 같은 사업 단계(stage) 점수는 넣지 않는다(대표님 지시로 제외).
+    function rankZones(zones, q, nowMs) {
+      const rows = filterZones(zones, q).map((z, i) => ({ z, i }));
+      const wantSpeed = q.speed && q.speed !== "any" ? q.speed : null;
+      const wantMulti = q.house === "2" || q.house === "1_add";
+      rows.sort((a, b) => {
+        if (wantSpeed) {
+          const sa = a.z.speed.includes(wantSpeed) ? 1 : 0;
+          const sb = b.z.speed.includes(wantSpeed) ? 1 : 0;
+          if (sa !== sb) return sb - sa;
+        }
+        if (wantMulti) {
+          const ma = a.z.multiOk ? 1 : 0;
+          const mb = b.z.multiOk ? 1 : 0;
+          if (ma !== mb) return mb - ma;
+        }
+        const fa = freshScore(a.z, nowMs), fb = freshScore(b.z, nowMs);
+        if (fa !== fb) return fb - fa;
+        const ba = BASIS_RANK[a.z.basis] || 0, bb = BASIS_RANK[b.z.basis] || 0;
+        if (ba !== bb) return ba - bb;
+        if (a.z.minB !== b.z.minB) return a.z.minB - b.z.minB;
+        const da = freshStamp(a.z), db = freshStamp(b.z);
+        if (da !== db) return db - da;
+        return a.i - b.i;
+      });
+      return rows.map(r => r.z);
+    }
+
+    // 같은 동·생활권(group)은 GROUP_CAP곳까지만 남기고, 3곳째부터는 후보에서 빼 다음 순위로 넘긴다.
+    // (자치구 기준이면 성북구라서 장위·미아가 함께 못 나오니, 동·뉴타운 단위로 막는다)
+    function groupKey(z) { return z.group || z.area; }
+
+    function limitByGroup(ranked, cap) {
+      const counts = {};
+      const out = [];
+      for (const z of ranked) {
+        const g = groupKey(z);
+        const n = counts[g] || 0;
+        if (n >= cap) continue;
+        counts[g] = n + 1;
+        out.push(z);
+      }
+      return out;
+    }
+
+    // 세션 시드 결정적 난수(mulberry32) — 같은 시드면 언제나 같은 순서
+    function seededRandom(seed) {
+      let a = (seed >>> 0) || 1;
+      return function() {
+        a = (a + 0x6D2B79F5) >>> 0;
+        let t = a;
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    // 회전 풀 우선순위 판정: fresh(최근 카페 매물 등록일)가 days일 이내인가
+    function isWithinFreshBand(zone, nowMs, days) {
+      const t = freshStamp(zone);
+      if (!isFinite(t)) return false;
+      return (nowMs - t) / 86400000 <= days;
+    }
+
+    // 시드 하나로 순서를 섞는다(Fisher-Yates). rng는 시드에서 만든 결정적 난수라 같은 시드면 어디서나 같은 결과.
+    function seededShuffle(arr, rng) {
+      const out = arr.slice();
+      for (let i = out.length - 1; i > 0; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        const tmp = out[i]; out[i] = out[j]; out[j] = tmp;
+      }
+      return out;
+    }
+
+    // 최종 선택: 최근 풀 우선 → 없을 때만 과거 시세.
+    // 1·2번 = 정렬 상위 2곳 고정 → 3·4·5번 = 회전 → 6·7번 = 아직 안 뽑힌 것 중 정렬 상위 2곳 → 8·9·10번 = 회전.
+    // 회전은 가격 순서를 쓰지 않고 20일 이내 후보를 먼저, 모자랄 때만 20일 초과 후보로 채운다.
+    // 같은 동·생활권(group)은 10장 전체에서 GROUP_CAP곳까지.
+    function buildSelection(zones, q, seed, nowMs) {
+      const base = { budget: q.budget, house: q.house, live: q.live, speed: q.speed };
+      let pool = "recent";
+      let ranked = rankZones(zones, Object.assign({}, base, { pool: "recent" }), nowMs);
+      if (!ranked.length) {
+        pool = "archive";
+        ranked = rankZones(zones, Object.assign({}, base, { pool: "archive" }), nowMs);
+      }
+      if (!ranked.length) return { pool: "none", top: [], more: [], ranked: [], rotate: { fresh: 0, stale: 0 } };
+
+      const rng = seededRandom(seed);
+      const picked = [];
+      const pickedNames = new Set();
+      const counts = {};
+      const take = (z) => {
+        picked.push(z);
+        pickedNames.add(z.name);
+        const g = groupKey(z);
+        counts[g] = (counts[g] || 0) + 1;
+      };
+      const remain = () => ranked.filter(z => !pickedNames.has(z.name));
+      // 고정 슬롯: 정렬(싼 순) 순서대로, 그룹 캡을 넘는 구역은 건너뛴다.
+      const takeFixed = (k) => {
+        for (const z of remain()) {
+          if (k <= 0) break;
+          const g = groupKey(z);
+          if ((counts[g] || 0) >= GROUP_CAP) continue;
+          take(z);
+          k -= 1;
+        }
+      };
+      takeFixed(FIXED_HEAD);   // 1·2번
+
+      // 회전 풀: 예산을 통과한 후보 전체(정렬 순서·그룹 캡과 무관).
+      // 사업단계(speed)를 고른 경우에는 회전 슬롯도 그 단계를 먼저 채운다 —
+      // ①단계 일치·20일 이내 → ②단계 일치·20일 초과 → ③단계 불일치·20일 이내 → ④단계 불일치·20일 초과.
+      const wantSpeed = q.speed && q.speed !== "any" ? q.speed : null;
+      const buckets = [[], [], [], []];
+      remain().forEach(z => {
+        const speedOk = wantSpeed ? z.speed.includes(wantSpeed) : true;
+        const freshBand = isWithinFreshBand(z, nowMs, FRESH_BAND_DAYS);
+        buckets[(speedOk ? 0 : 2) + (freshBand ? 0 : 1)].push(z);
+      });
+      const freshPool = buckets[0].concat(buckets[2]); // 안내·진단용: 20일 이내 후보 수
+      const stalePool = buckets[1].concat(buckets[3]); // 안내·진단용: 20일 초과 후보 수
+      const rotationOrder = buckets
+        .map(b => seededShuffle(b, rng))
+        .reduce((acc, b) => acc.concat(b), []);
+      const takeRotation = (k) => {
+        for (const z of rotationOrder) {
+          if (k <= 0) break;
+          if (pickedNames.has(z.name)) continue;
+          const g = groupKey(z);
+          if ((counts[g] || 0) >= GROUP_CAP) continue;
+          take(z);
+          k -= 1;
+        }
+      };
+
+      takeRotation(3);         // 3·4·5번
+      takeFixed(FIXED_TAIL);   // 6·7번
+      takeRotation(ROTATE_SLOTS - 3); // 8·9·10번
+
+      const top = picked.slice(0, MATCH_LIMIT);
+      const more = picked.slice(MATCH_LIMIT, MATCH_LIMIT + EXTRA_LIMIT);
+      return { pool, top, more, ranked, rotate: { fresh: buckets[0].length + buckets[2].length, stale: buckets[1].length + buckets[3].length } };
+    }
+    // === TUMI_RANK_END ===
+
+    // 회전 시드: 공유 링크의 r= 값이 있으면 그것, 없으면 이번 방문에서 한 번 뽑아 sessionStorage에 둔다.
+    // (한 번의 방문 안에서는 새로고침해도 같은 카드, 새 방문이면 새로 뽑힌다)
+    const ROTATE_SEED_KEY = "tumiRotationSeed_v1";
+    let rotationSeedMemory = 0;
+
+    function parseSeed(v) {
+      const n = parseInt(String(v || ""), 10);
+      return isFinite(n) && n > 0 ? n : 0;
+    }
+
+    function getRotationSeed() {
+      try {
+        const fromUrl = parseSeed(new URLSearchParams(window.location.search).get("r"));
+        if (fromUrl) {
+          sessionStorage.setItem(ROTATE_SEED_KEY, String(fromUrl));
+          return fromUrl;
+        }
+        let v = sessionStorage.getItem(ROTATE_SEED_KEY);
+        if (!v) {
+          v = String(Math.floor(Math.random() * 900000) + 100000);
+          sessionStorage.setItem(ROTATE_SEED_KEY, v);
+        }
+        const n = parseSeed(v);
+        if (n) return n;
+      } catch (e) {}
+      if (!rotationSeedMemory) rotationSeedMemory = Math.floor(Math.random() * 900000) + 100000;
+      return rotationSeedMemory;
+    }
+
+    // 1순위는 최근 2개월 카페 매물(pool: "recent").
+    // 최근 풀에서 한 건도 안 걸릴 때만 2개월이 지난 과거 시세(pool: "archive")로 후순위 추천한다.
+    function getMatchedZones() {
+      const sel = buildSelection(ZONES, state, getRotationSeed(), Date.now());
+      return { pool: sel.pool, zones: sel.top, more: sel.more };
+    }
+
+    function getJaegebalUrl(z) {
+      return z.jaegebalUrl || "https://jaegebal.com/";
+    }
+
+    // ==========================================
+    // [결과 공유] URL 파라미터 · 공유 버튼
+    // ==========================================
+    function shortZoneName(name) {
+      return name
+        .split(" (")[0]
+        .replace(/구역/g, "")
+        .replace(/\s*·\s*/g, "·")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function getShareZoneNames() {
+      return getMatchedZones().zones.map(z => shortZoneName(z.name));
+    }
+
+    function buildShareText() {
+      const budgetLabel = BUDGET_OPTIONS.find(o => o.id === state.budget).label;
+      const houseLabel = HOUSE_OPTIONS.find(o => o.id === state.house).label.split(" (")[0];
+      const zones = getShareZoneNames().join(", ");
+      return `내 조건(${budgetLabel}·${houseLabel}) 서울 재개발 추천 결과: ${zones}`;
+    }
+
+    function buildShareUrl() {
+      const url = new URL(window.location.href);
+      const q = new URLSearchParams();
+      ["utm_source", "utm_medium", "utm_campaign", "src"].forEach(k => {
+        const v = url.searchParams.get(k);
+        if (v) q.set(k, v);
+      });
+      q.set("b", state.budget);
+      q.set("h", state.house);
+      q.set("l", state.live);
+      q.set("s", state.speed);
+      q.set("r", String(getRotationSeed()));
+      return url.origin + url.pathname + "?" + q.toString();
+    }
+
+    // 공유 링크로 진입하면 질문을 건너뛰고 바로 결과 화면을 연다
+    function applyShareParamsFromUrl() {
+      const p = new URLSearchParams(window.location.search);
+      if (!hasShareParams(p)) return false;
+      const b = p.get("b"), hh = p.get("h"), l = p.get("l"), s = p.get("s");
+      if (!BUDGET_OPTIONS.some(o => o.id === b)) return false;
+      if (!HOUSE_OPTIONS.some(o => o.id === hh)) return false;
+      if (!LIVE_OPTIONS.some(o => o.id === l)) return false;
+      if (!SPEED_OPTIONS.some(o => o.id === s)) return false;
+      state.budget = b;
+      state.house = hh;
+      state.live = l;
+      state.speed = s;
+      state.step = 5;
+      trackEvent("share_open", { budget: b, house: hh, live: l, speed: s });
+      return true;
+    }
+
+    let toastTimer = null;
+
+    function showToast(msg) {
+      let el = document.getElementById("shareToast");
+      if (!el) {
+        el = document.createElement("div");
+        el.id = "shareToast";
+        el.className = "toast";
+        document.body.appendChild(el);
+      }
+      el.textContent = msg;
+      el.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 4000);
+    }
+
+    async function copyToClipboard(text) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+      } catch (e) {}
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-1000px";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, ta.value.length);
+        const ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        return ok;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    window.shareResult = async function() {
+      const text = buildShareText();
+      const url = buildShareUrl();
+      const zones = getShareZoneNames().join(", ");
+      const title = "투미 재개발 구역 진단 결과";
+
+      // 모바일 브라우저의 OS 공유 시트만 사용한다.
+      // (PC는 navigator.share가 있어도 시트가 뜨지 않거나 바로 중단되는 경우가 많아 복사 방식이 더 확실하다)
+      const useNativeShare = DEVICE === "Mobile" && typeof navigator.share === "function";
+
+      if (useNativeShare) {
+        try {
+          await navigator.share({ title, text, url });
+          trackEvent("share_result", { method: "native", budget: state.budget, zones });
+          return;
+        } catch (err) {
+          // 사용자가 직접 취소한 경우(AbortError)는 아무것도 하지 않는다
+          if (err && err.name === "AbortError") return;
+          // 미지원·차단·권한 에러 → 복사 폴백으로 넘어간다
+        }
+      }
+
+      const ok = await copyToClipboard(text + "\n" + url);
+      trackEvent("share_result", { method: "copy", copied: ok, budget: state.budget, zones });
+      showToast(ok
+        ? "링크가 복사됐어요! 카톡에 붙여넣기 하세요"
+        : "복사가 안 됐어요. 주소창의 링크를 복사해 주세요");
+    };
+
+    // 구역 카드 1장 — 상위 5곳과 '더 보기' 6~10위가 같은 마크업을 쓴다
+    // 괄호 부가설명은 중간에서 줄바꿈되지 않게 한 덩어리로 묶는다(예: "상수·당인 신통기획 (당인동15-22)")
+    function zoneNameHtml(name) {
+      return String(name).replace(/\(([^)]*)\)/g, '<span class="zone-sub">($1)</span>');
+    }
+
+    function zoneCardHtml(z, budgetLabel) {
+      return `
+          <div class="zone-card">
+            <div class="zone-top">
+              <div>
+                <div class="zone-area">${z.area}</div>
+                <h2 class="zone-name">${zoneNameHtml(z.name)}</h2>
+              </div>
+              <span class="zone-stage">${z.stage}</span>
+            </div>
+            <p class="zone-point">${z.point}</p>
+            <div class="zone-actions">
+              <a href="tel:${z.phone}" class="zone-call-btn" onclick="trackEvent('cta_call', { budget: '${budgetLabel}', zones: '${z.name}', phone: '${z.phone}' })">
+                📞 ${z.phoneLabel}
+              </a>
+              <a href="${getJaegebalUrl(z)}" target="_blank" rel="noopener" class="zone-map-btn" onclick="trackEvent('map_click', { zones: '${z.name}' })">
+                📍 입지 보기
+              </a>
+            </div>
+          </div>
+        `;
+    }
+
+    window.toggleMoreZones = function(budgetLabel) {
+      const list = document.getElementById("moreZoneList");
+      const btn = document.getElementById("moreZoneToggle");
+      if (!list || !btn) return;
+      const open = list.classList.toggle("hidden") === false;
+      const total = list.querySelectorAll(".zone-card").length;
+      btn.innerHTML = open ? `조건 맞는 다른 구역 접기 ⌃` : `조건 맞는 다른 구역 ${total}곳 더 보기 ⌄`;
+      trackEvent(open ? "more_zones_open" : "more_zones_close", { budget: budgetLabel, count: total });
+      if (!open) window.scrollTo({ top: Math.max(0, btn.getBoundingClientRect().top + window.scrollY - 80), behavior: "smooth" });
+    };
+
+    function renderResult() {
+      const budgetLabel = BUDGET_OPTIONS.find(o => o.id === state.budget).label;
+      const houseLabel = HOUSE_OPTIONS.find(o => o.id === state.house).label;
+      const liveLabel = LIVE_OPTIONS.find(o => o.id === state.live).label;
+      const speedLabel = SPEED_OPTIONS.find(o => o.id === state.speed).label.split(" (")[0];
+
+      const result = getMatchedZones();
+      const matched = result.zones;
+      const matchedNames = matched.map(m => m.name);
+      // 사업단계를 골랐는데 상위 5장에 다른 단계 구역이 섞였을 때만 안내 1줄을 띄운다
+      const offSpeedNotice = state.speed !== "any" && matched.some(z => !z.speed.includes(state.speed));
+      const isArchive = result.pool === "archive";
+
+      trackEvent("result_view", {
+        budget: budgetLabel,
+        house: houseLabel,
+        live: liveLabel,
+        speed: speedLabel,
+        pool: result.pool,
+        zones: matchedNames
+      });
+
+      mainEl.innerHTML = `
+        <div class="result-top">
+          <div class="eyebrow">진단 완료</div>
+          <button class="btn-restart-mini" onclick="resetQuiz()">↺ 다시 진단하기</button>
+        </div>
+        <h1 class="step-title">고객님 조건에 맞는<br/>서울 핵심 추천 구역이에요</h1>
+
+        <div class="summary-chips">
+          <span class="chip accent">${budgetLabel}</span>
+          <span class="chip">${houseLabel}</span>
+          <span class="chip">${liveLabel}</span>
+          <span class="chip">${speedLabel}</span>
+        </div>
+
+        ${isArchive ? `
+        <div class="more-zones-box">
+          <strong>🗂 최근 2개월 새 매물이 없는 금액대예요</strong>
+          카페에 최근 두 달간 새로 올라온 매물이 없어, 그동안 쌓아둔 과거 시세 기록에서 골랐습니다. 표시된 금액은 마지막 매물 기준이니 지금 시세는 전화로 확인해 주세요.
+        </div>
+        ` : ""}
+
+        ${matched.length === 0 ? `
+        <div class="more-zones-box empty-note">
+          <strong>조건에 맞는 구역을 바로 찾지 못했어요</strong>
+          선택하신 조건 그대로는 지금 추천할 구역이 없습니다. 예산이나 실거주 조건을 한 단계만 바꾸시면 바로 후보가 나옵니다. 아래 상담으로는 비공개 급매 리스트를 받아보실 수 있어요.
+        </div>
+        ` : ""}
+
+        ${offSpeedNotice ? `
+        <div class="more-zones-box speed-note">
+          선택하신 사업단계 구역이 적어 차순위 단계의 유망 구역도 함께 추렸습니다.
+        </div>
+        ` : ""}
+
+        ${matched.map(z => zoneCardHtml(z, budgetLabel)).join("")}
+
+        ${result.more.length ? `
+        <div class="more-toggle-wrap">
+          <button class="btn-more-zones" id="moreZoneToggle" onclick="toggleMoreZones('${budgetLabel}')">조건 맞는 다른 구역 ${result.more.length}곳 더 보기 ⌄</button>
+        </div>
+        <div id="moreZoneList" class="more-list-wrap hidden">
+          ${result.more.map(z => zoneCardHtml(z, budgetLabel)).join("")}
+        </div>
+        ` : ""}
+
+        <div class="cta-stack">
+          <a href="tel:02-2294-7777" class="btn-primary" onclick="trackEvent('cta_call', { budget: '${budgetLabel}', zones: '${matchedNames.join(', ')}' })">
+            📞 02-2294-7777 투미 대표전화 상담
+          </a>
+        </div>
+
+        <div id="leadBox" class="lead-box">
+          <h3>통화가 부담스러우신가요? ✍️</h3>
+          <p>연락처만 남기시면 내 조건에 맞는 <b>실제 급매 리스트</b>를 문자로 보내드려요.</p>
+          <input type="text" id="leadName" class="input" placeholder="성함 (예: 홍길동)" />
+          <input type="tel" id="leadPhone" class="input" placeholder="연락처 (예: 010-1234-5678)" />
+          <button class="btn-dark" onclick="submitLead('${budgetLabel}', '${houseLabel}', '${liveLabel}', '${speedLabel}', '${matchedNames.join(', ')}')">
+            내 조건 맞춤 급매 리스트 받기
+          </button>
+        </div>
+
+        <a class="btn-kakao" href="https://pf.kakao.com/_XWxjbs" target="_blank" rel="noopener" onclick="trackEvent('cta_kakao', { place: 'result_bottom', page: 'buyer', budget: '${budgetLabel}' })">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3.2c-5.1 0-9.2 3.2-9.2 7.1 0 2.5 1.7 4.6 4.2 6l-1 3.2c-.1.4.3.7.6.5l3.8-2.4c.5.1 1 .1 1.6.1 5.1 0 9.2-3.2 9.2-7.1S17.1 3.2 12 3.2z"/></svg>
+          <span>투미 카톡 채널 추가 (급매소식받기)</span>
+        </a>
+
+        <div class="share-wrap">
+          <button class="btn-share" onclick="shareResult()">📤 내 진단 결과 공유하기</button>
+          <div class="share-hint">카톡으로 보내면 친구도 같은 조건의 추천 결과를 바로 볼 수 있어요.</div>
+        </div>
+
+        <div class="cta-exit">
+          <button class="btn-ghost" onclick="goBack()">
+            ← 이전 질문으로
+          </button>
+          <button class="btn-ghost" onclick="resetQuiz()">
+            ↺ 처음부터 다시 진단
+          </button>
+        </div>
+
+        <div id="leadDone" class="lead-done hidden"></div>
+
+        ${sellLinkHtml()}
+
+        <div class="tumi-intro">
+          <p class="ti-title">서울 전지역 재개발·재건축 전문 투자 컨설팅 No.1</p>
+          <p>김제경 소장(건국대 도시재생학 박사)의 철저한 입주권 분석</p>
+          <p>구역별 전속 담당자의 1:1 맞춤 컨설팅</p>
+          <p class="ti-tel ti-tel-main"><a href="tel:0222947777">📞 매물·투자상담 문의 → 02-2294-7777</a></p>
+          <p class="ti-tel"><a href="tel:01065234474">📞 김제경 소장 유료상담 문의 → 010-6523-4474</a></p>
+        </div>
+
+        <div class="footer-note">
+          투미재개발부동산중개법인(주)<br/>
+          본 진단 결과는 참고용이며, 개별 매물의 권리관계는 반드시 전문가 확인이 필요합니다.
+        </div>
+      `;
+    }
+
+    window.toggleLeadForm = function() {
+      const box = document.getElementById("leadBox");
+      box.classList.toggle("hidden");
+      if (!box.classList.contains("hidden")) {
+        box.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    };
+
+    window.submitLead = function(b, h, l, s, zones) {
+      const name = document.getElementById("leadName").value.trim();
+      const phone = document.getElementById("leadPhone").value.trim();
+      if (!name || !phone) {
+        alert("성함과 연락처를 입력해 주세요.");
+        return;
+      }
+      trackEvent("cta_lead", { name, phone, budget: b, house: h, live: l + " · 속도: " + s, speed: s, zones });
+      document.getElementById("leadBox").classList.add("hidden");
+      const done = document.getElementById("leadDone");
+      done.classList.remove("hidden");
+      done.innerHTML = `
+        <strong>✅ 신청이 접수되었습니다!</strong><br/><br/>
+        • 신청자: ${name} (${phone})<br/>
+        • 조건: ${b} / ${h} / ${l} / ${s}<br/>
+        • 추천 구역: ${zones}<br/><br/>
+        담당자가 확인 후 빠르게 연락드리겠습니다.
+      `;
+    };
+
+    window.resetQuiz = function() {
+      state.step = 1;
+      state.budget = null;
+      state.house = null;
+      state.live = null;
+      state.speed = null;
+      // 공유 파라미터가 남아 새로고침 시 결과로 되돌아가지 않도록 주소를 정리
+      try {
+        const u = new URL(window.location.href);
+        DIAG_PARAM_KEYS.forEach(k => u.searchParams.delete(k));
+        const qs = u.searchParams.toString();
+        history.replaceState(null, "", u.pathname + (qs ? "?" + qs : "") + u.hash);
+      } catch (e) {}
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    // 공유 링크로 들어온 경우 질문 없이 바로 결과 화면
+    applyShareParamsFromUrl();
+    render();
+  </script>
+</body>
+</html>
