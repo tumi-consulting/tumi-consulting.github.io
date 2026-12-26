@@ -474,6 +474,7 @@
   }
   .hero .lede strong { color: #E7ECF3; font-weight: 600; }
   .hero .lede .nb { white-space: nowrap; }
+  .hero .lede .hero-sub-gap { display: block; height: 10px; }
   .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
   .hero-actions .btn { padding: 15px 24px; font-size: 15.5px; }
   .hero-tels {
@@ -1480,7 +1481,7 @@
     .hero h1 { grid-area: tt; font-size: clamp(20px, 5.4vw, 31px); line-height: 1.3; margin: 0 0 12px; letter-spacing: -0.05em; text-wrap: balance; }
     .hero h1 .h1-a,
     .hero h1 .h1-b { display: inline; }
-    .hero .lede { grid-area: ld; font-size: clamp(12px, 2.9vw, 14.5px); line-height: 1.62; margin: 0 0 18px; max-width: none; }
+    .hero .lede { grid-area: ld; font-size: clamp(12px, 2.25vw, 14.5px); line-height: 1.62; margin: 0 0 18px; max-width: none; }
     .hero .lede .pc-br { display: none; }
     .hero-actions { grid-area: cta; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .hero-actions .btn { width: 100%; padding: 13px 8px; font-size: 14.5px; }
@@ -1557,6 +1558,7 @@
     .hero .eyebrow { font-size: 10.5px; margin-bottom: 10px; }
     .hero h1 { font-size: clamp(19px, 5.35vw, 24px); line-height: 1.3; margin-bottom: 10px; }
     .hero .lede { font-size: 12px; line-height: 1.6; margin-bottom: 16px; }
+    .hero .lede .hero-br { display: none; }
     .hero-actions { gap: 8px; }
     .hero-actions .btn { width: 100%; padding: 12px 6px; font-size: 14px; }
     .hero-tels { margin-top: 14px; padding-top: 12px; gap: 6px; }
@@ -1566,6 +1568,9 @@
     .hero-tel .ht-num { font-size: 14.5px; }
     @media (max-width: 380px) {
       .hero .eyebrow { font-size: 9.5px; white-space: nowrap; gap: 5px; letter-spacing: -0.01em; }
+    }
+    @media (max-width: 345px) {
+      .hero .lede .nm-tail { white-space: normal; }
     }
     .portrait-cap { font-size: 9.5px; margin-top: 5px; }
     .band-cell { padding: 20px 16px; }
@@ -1811,9 +1816,12 @@
           <div class="eyebrow"><span class="dot"></span><span>서울 전지역 재개발 · 입주권 · 중개</span></div>
           <h1><span class="h1-a">내 예산으로 서울 재개발,</span> <span class="h1-b"><span class="mark-line">어디까지</span> 갈 수 있을까요?</span></h1>
           <p class="lede">
-            가용 현금과 조건만 넣으면, 투미가 분석한 <strong>서울 전지역 재개발 구역</strong> 중<br class="pc-br" />
-            지금 매수 가능한 곳을 3분 안에 추려 드립니다.<br class="pc-br" />
-            <span class="nb">성수·한남·압구정부터</span> <span class="nb">신통기획·모아타운까지</span> 실매물 기준으로 확인하세요.
+            가용 현금과 조건만 넣으면<br class="hero-br" />
+            투미가 분석한 <strong>서울 전지역 재개발 구역</strong> 중<br class="hero-br" />
+            매수 가능한 곳을 3분 안에 추려 드립니다.
+            <span class="hero-sub-gap"></span>
+            <span class="nb">성수·한남·압구정부터</span> <span class="nb">신통기획·모아타운까지</span><br class="hero-br" />
+            <span class="nb nm-tail">실매물 기준으로 확인하세요.</span>
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="https://tumi7777.com/diagnosis/">
