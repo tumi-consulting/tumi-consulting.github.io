@@ -25,4 +25,4 @@ Disallow: /admin.html
 Disallow: /home/write/
 
 # 관리자 페이지(상담 로그·신청자 정보)와 직원용 글쓰기 화면(/home/write/)은 검색엔진에 노출하지 않습니다.
-Sitemap: https://tumi-consulting.github.io/sitemap.xml
+Sitemap: https://tumi7777.com/sitemap.xml
