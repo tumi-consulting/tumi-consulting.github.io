@@ -241,26 +241,14 @@
   .callout p + p { margin-top: 9px; }
   .callout strong { color: #1A1D23; }
 
-  /* tel block */
-  .tel-block { margin: 40px 0 0; padding: 20px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-l); box-shadow: var(--shadow-soft); }
-  .tel-block .lead-in { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 800; color: var(--orange); letter-spacing: 0.05em; margin-bottom: 12px; }
+  /* tel banner */
   .tel-banner { display: block; position: relative; border-radius: 14px; overflow: hidden; border: 1px solid #16202F; }
   .tel-banner img { width: 100%; height: auto; }
   .tel-banner .ripple { position: absolute; right: 12px; top: 12px; display: inline-flex; align-items: center; gap: 6px; background: rgba(255, 107, 0, 0.94); color: #fff; font-size: 11.5px; font-weight: 800; padding: 6px 11px; border-radius: 999px; letter-spacing: -0.01em; }
-  .tel-fallback { display: block; border-radius: 14px; padding: 18px; background: linear-gradient(145deg, #162235 0%, #24344D 100%); border: 1px solid #16202F; color: #fff; }
-  .tel-fallback .tf-k { display: block; font-size: 11.5px; font-weight: 800; color: #FF9A52; letter-spacing: 0.06em; }
-  .tel-fallback .tf-num { display: block; font-size: clamp(24px, 6vw, 32px); font-weight: 800; color: #FF8A3D; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; margin: 6px 0 4px; }
-  .tel-fallback .tf-sub { display: block; font-size: 11.5px; color: #9FB0C6; }
   .prose hr { border: 0; border-top: 1px solid var(--line); margin: 26px 0; }
-  .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid transparent; border-radius: 12px; padding: 15px 20px; font-size: 15.5px; font-weight: 800; letter-spacing: -0.02em; cursor: pointer; text-align: center; }
   .btn-tel { flex: 1 1 200px; background: var(--orange); color: #fff; box-shadow: 0 10px 24px rgba(255, 107, 0, 0.24); font-size: 16.5px; font-variant-numeric: tabular-nums; }
-  .btn-tel .k { font-size: 12px; font-weight: 700; opacity: 0.86; }
   .btn-kakao { flex: 0 0 auto; background: #FEE500; color: #191919; }
-  .btn-outline { flex: 1 1 100%; background: #fff; border: 1px solid var(--line-strong); color: var(--navy); font-size: 14px; }
-  .btn-outline .arrow { color: var(--orange); }
-  .cta-note { margin: 11px 0 0; font-size: 12.5px; color: var(--muted-2); text-align: center; }
-  .cta-note strong { color: var(--muted); font-weight: 700; }
 
   /* related / legal / tags */
   .related { margin: 36px 0 0; }
@@ -337,8 +325,7 @@
     .gnb { display: none; }
     .m-back { display: inline-flex; }
     .layout { grid-template-columns: 1fr; gap: 30px; padding-bottom: 40px; }
-    aside { position: static; grid-template-columns: 1fr 1fr; }
-    aside .toc-card, aside .recent-card { display: none; }
+    aside { display: none; }
   }
   @media (max-width: 860px) {
     .wrap { padding: 0 18px; }
@@ -353,12 +340,10 @@
     .summary { font-size: 14.5px; padding: 14px 15px; }
     .post-meta { font-size: 12px; }
     .table-head { padding: 9px 12px; }
-    .cta-row .btn-kakao { flex: 1 1 100%; }
     th, td { padding: 9px 11px; font-size: 13px; }
     table.kv td { padding: 8px 11px; font-size: 12.5px; }
     .table-card { border-radius: 12px; }
     .legal dl { grid-template-columns: 1fr; }
-    aside { grid-template-columns: 1fr; }
     .cta-fixed .inner { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 6px; padding: 9px 12px calc(9px + env(safe-area-inset-bottom)); }
     .cta-fixed .who { display: none; }
     .cta-fixed .spacer { display: none; }
@@ -448,7 +433,6 @@
 <p>성수전략4구역 공람 결과와 내 자금에 맞는 진입 조건이 궁금하시다면, 아래 배너를 눌러 <strong>성수전략4구역 담당자</strong>와 1:1로 확인해 보시면 좋습니다.</p>
 <figure class="tel-fig"><a class="tel-banner" href="tel:010-6561-4474" aria-label="성수전략4구역 담당자 010-6561-4474에게 전화 걸기"><img src="/home/images/seongsu4-1226/6.png" alt="성수전략4구역 담당자 전화 배너 — 010-6561-4474, 탭하면 바로 전화 연결" width="1080" height="608" loading="lazy" decoding="async" /><span class="ripple">📞 탭하면 바로 전화 연결</span></a><figcaption>탭하면 성수전략4구역 담당자(010-6561-4474)에게 바로 전화가 연결됩니다.</figcaption></figure>
 <div class="legal"><b>[중개대상물 표시]</b><dl><div><dt>상호</dt><dd>투미재개발부동산중개법인주식회사</dd></div><div><dt>대표자</dt><dd>이동훈</dd></div><div><dt>연락처</dt><dd class="nowrap">02-2294-7777</dd></div><div><dt>등록번호</dt><dd class="nowrap">제11200-2025-00060호</dd></div><div><dt>사업자등록번호</dt><dd>149-87-02435</dd></div><div><dt>소재지</dt><dd>서울특별시 성동구 왕십리로 410, L동 B120호 (하왕십리동, 센트라스)</dd></div></dl></div>
-<div class="tel-block"><div class="lead-in">성수전략4구역 담당자에게 바로 연결</div><a class="tel-fallback" href="tel:010-6561-4474"><span class="tf-k">TUMI · 성수전략4구역 담당</span><span class="tf-num">010-6561-4474</span><span class="tf-sub">탭하면 바로 전화 연결 · 평일 09:00~19:00</span></a><div class="cta-row"><a class="btn btn-tel" href="tel:010-6561-4474"><span class="k">전화</span> 010-6561-4474</a><a class="btn btn-kakao" href="https://pf.kakao.com/_XWxjbs/chat">카톡 상담</a><a class="btn btn-outline" href="https://tumi7777.com/diagnosis/">내 예산으로 가능한 구역 무료 진단 <span class="arrow" aria-hidden="true">→</span></a></div><p class="cta-note">평일 <strong>09:00~19:00</strong> · 매물 · 권리가액 · 승계 조건 상담</p></div>
 <div class="tags"><span>#성수전략4구역</span><span>#성수전략정비구역</span><span>#성수동재개발</span><span>#성수르엘S70</span><span>#성동구재개발</span></div>
 <div class="post-end-links"><a class="back-link" href="https://tumi7777.com/#report"><span class="arrow" aria-hidden="true">←</span> 목록으로 돌아가기</a><a class="back-link primary" href="https://tumi7777.com/diagnosis/">무료 구역 진단기 <span class="arrow" aria-hidden="true">→</span></a></div>
 </div>
