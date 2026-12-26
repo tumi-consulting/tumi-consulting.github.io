@@ -765,6 +765,43 @@
     color: var(--muted-2);
   }
 
+  /* ---------- archive empty state ---------- */
+  .report-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    background: var(--surface);
+    border: 1px dashed var(--line-strong);
+    border-radius: var(--radius);
+    padding: 42px 26px;
+    text-align: center;
+  }
+  .report-empty .re-kicker {
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--orange);
+  }
+  .report-empty h3 {
+    margin: 0;
+    font-size: clamp(17px, 2vw, 20px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--navy);
+    line-height: 1.42;
+    word-break: keep-all;
+  }
+  .report-empty p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.65;
+    letter-spacing: -0.01em;
+    word-break: keep-all;
+  }
+  .report-empty .btn { margin-top: 8px; }
+
   /* ---------- Q&A accordion ---------- */
   .qa-list { display: grid; gap: 12px; }
 
@@ -1394,6 +1431,8 @@
 
   @media (max-width: 520px) {
     .nav { height: 58px; gap: 12px; }
+    .report-empty { padding: 30px 18px; }
+    .report-empty .btn { width: 100%; padding: 13px 14px; font-size: 14px; }
     .brand { font-size: 17px; }
     .brand .sub { display: none; }
     .hero { padding-top: 20px; }
@@ -1463,8 +1502,7 @@
   "description": "서울 전지역 재개발·재건축 전문 투자 컨설팅 No.1. 김제경 소장(건국대 도시재생학 박사)의 철저한 입주권 분석과 구역별 전속 담당자의 1:1 맞춤 컨설팅을 제공합니다. 매물·투자상담 문의 02-2294-7777, 김제경 소장 유료상담 문의 010-6523-4474.",
   "sameAs": [
     "https://pf.kakao.com/_XWxjbs",
-    "https://cafe.naver.com/real9990",
-    "https://blog.naver.com/dhlee0201"
+    "https://cafe.naver.com/real9990"
   ],
   "employee": [
     {
@@ -1643,50 +1681,15 @@
         <div>
           <div class="sec-eyebrow"><span class="idx">01</span> Analysis</div>
           <h2 class="sec-title">투미의 재개발구역 분석</h2>
-          <p class="sec-sub">서울 전지역 구역의 사업 단계·실거래·초투 기준을 정리했습니다.</p>
+          <p class="sec-sub">서울 전지역 구역의 사업 단계·실거래·초투 기준을 정리해 차례로 올리고 있습니다.</p>
         </div>
       </div>
 
-      <div class="post-grid">
-        <a class="post post-thumb-card" href="/home/posts/sinheung1.html">
-          <div class="post-thumb">
-            <img src="thumbs/sinheung1.jpg" alt="성남 신흥1구역 재개발 분석 표지" loading="lazy">
-          </div>
-          <div class="post-body">
-            <div class="tag-row">
-              <span class="tag tag-district">성남 신흥1구역</span>
-              <span class="tag tag-type">구역 분석</span>
-            </div>
-            <h3>성남 신흥1구역, 15억 생활권 초투 5억 후반</h3>
-            <p>3,754세대 사업시행인가·평형배정 완료, 11월 실거래와 토허제 진입 조건을 정리했습니다.</p>
-            <div class="post-foot">
-              <span class="foot-label">구역 분석</span>
-              <span class="sep"></span>
-              <time datetime="2026-12-15">2026.12.15</time>
-              <span class="go">전문 보기 →</span>
-            </div>
-          </div>
-        </a>
-
-        <a class="post post-thumb-card" href="/home/posts/sangdo15.html">
-          <div class="post-thumb">
-            <img src="thumbs/sangdo15.jpg" alt="동작구 상도15구역 재개발 분석 표지" loading="lazy">
-          </div>
-          <div class="post-body">
-            <div class="tag-row">
-              <span class="tag tag-district">동작 상도15구역</span>
-              <span class="tag tag-type">구역 분석</span>
-            </div>
-            <h3>동작구 상도15구역, 19억 생활권 초투 4억대</h3>
-            <p>사업시행인가 공람 단계 3,204세대와 토허제 진입 조건, 대출 활용 기준을 정리했습니다.</p>
-            <div class="post-foot">
-              <span class="foot-label">구역 분석</span>
-              <span class="sep"></span>
-              <time datetime="2026-12-15">2026.12.15</time>
-              <span class="go">전문 보기 →</span>
-            </div>
-          </div>
-        </a>
+      <div class="report-empty">
+        <span class="re-kicker">COMING SOON</span>
+        <h3>서울 전지역 구역 분석 글이 순차적으로 올라옵니다</h3>
+        <p>내 예산으로 가능한 구역은 진단기에서 먼저 확인하실 수 있습니다.</p>
+        <a class="btn btn-primary" href="https://tumi-consulting.github.io/">내 예산으로 가능한 구역 무료 진단 <span class="arrow" aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
