@@ -4140,16 +4140,16 @@
     ];
     // 2026-12-28 기준 발행 구역 글 10편 (posts.json analysis 그대로)
     const ARTICLE_FALLBACK_POSTS = [
-      { id: "geumho21", url: "/home/posts/geumho21.html", tags: ["금호21구역", "금호21구역재개발", "성동구재개발", "금호동재개발", "신금호역재개발"] },
-      { id: "hongje981", url: "/home/posts/hongje981.html", tags: ["홍제동9-81", "홍제동9-81재개발", "서대문구재개발", "홍제동재개발", "신통기획재개발"] },
-      { id: "jangwi15", url: "/home/posts/jangwi15.html", tags: ["장위15구역", "장위15구역재개발", "장위뉴타운", "성북구재개발", "장위동재개발"] },
-      { id: "sanggye5", url: "/home/posts/sanggye5.html", tags: ["상계5구역", "상계5구역재개발", "상계뉴타운", "불암산역재개발", "노원구재개발"] },
-      { id: "bongcheon14", url: "/home/posts/bongcheon14.html", tags: ["봉천14구역", "봉천14구역재개발", "관악구재개발", "봉천동재개발", "숭실대입구역재개발"] },
-      { id: "gajaeul7", url: "/home/posts/gajaeul7.html", tags: ["가재울7구역", "가재울7구역재개발", "가재울뉴타운", "서대문구재개발", "증산역재개발"] },
-      { id: "bulgwang", url: "/home/posts/bulgwang.html", tags: ["불광동신통기획", "불광동재개발", "불광동442", "불광동445", "은평구재개발"] },
-      { id: "cheongnyangni6", url: "/home/posts/cheongnyangni6.html", tags: ["청량리6구역", "청량리6구역재개발", "동대문구재개발", "청량리재개발", "청량리6구역초투"] },
-      { id: "seongsu4", url: "/home/posts/seongsu4.html", tags: ["성수전략4구역", "성수전략정비구역", "성수동재개발", "성수르엘S70", "성동구재개발"] },
-      { id: "macheon2", url: "/home/posts/macheon2.html", tags: ["마천2구역", "마천2구역재개발", "거여마천뉴타운", "마천역재개발", "송파구재개발"] },
+      { id: "geumho21", url: "/home/posts/geumho21.html", date: "2026-12-27", tags: ["금호21구역", "금호21구역재개발", "성동구재개발", "금호동재개발", "신금호역재개발"] },
+      { id: "hongje981", url: "/home/posts/hongje981.html", date: "2026-12-27", tags: ["홍제동9-81", "홍제동9-81재개발", "서대문구재개발", "홍제동재개발", "신통기획재개발"] },
+      { id: "jangwi15", url: "/home/posts/jangwi15.html", date: "2026-12-27", tags: ["장위15구역", "장위15구역재개발", "장위뉴타운", "성북구재개발", "장위동재개발"] },
+      { id: "sanggye5", url: "/home/posts/sanggye5.html", date: "2026-12-27", tags: ["상계5구역", "상계5구역재개발", "상계뉴타운", "불암산역재개발", "노원구재개발"] },
+      { id: "bongcheon14", url: "/home/posts/bongcheon14.html", date: "2026-12-27", tags: ["봉천14구역", "봉천14구역재개발", "관악구재개발", "봉천동재개발", "숭실대입구역재개발"] },
+      { id: "gajaeul7", url: "/home/posts/gajaeul7.html", date: "2026-12-27", tags: ["가재울7구역", "가재울7구역재개발", "가재울뉴타운", "서대문구재개발", "증산역재개발"] },
+      { id: "bulgwang", url: "/home/posts/bulgwang.html", date: "2026-12-26", tags: ["불광동신통기획", "불광동재개발", "불광동442", "불광동445", "은평구재개발"] },
+      { id: "cheongnyangni6", url: "/home/posts/cheongnyangni6.html", date: "2026-12-26", tags: ["청량리6구역", "청량리6구역재개발", "동대문구재개발", "청량리재개발", "청량리6구역초투"] },
+      { id: "seongsu4", url: "/home/posts/seongsu4.html", date: "2026-12-26", tags: ["성수전략4구역", "성수전략정비구역", "성수동재개발", "성수르엘S70", "성동구재개발"] },
+      { id: "macheon2", url: "/home/posts/macheon2.html", date: "2026-12-26", tags: ["마천2구역", "마천2구역재개발", "거여마천뉴타운", "마천역재개발", "송파구재개발"] },
     ];
     // 제목·태그가 구역명과 달라 태그만으로는 연결되지 않는 글 → 구역명 직접 지정
     const ARTICLE_ZONE_ALIASES = {
@@ -4172,17 +4172,38 @@
       return base.slice(-2) === "구역" ? [base, base.slice(0, -2)] : [base, base + "구역"];
     }
 
+    // 같은 구역(z.name)에 글이 여러 편 매칭되면 하나만 고른다.
+    // 1순위: date(YYYY-MM-DD)가 더 최신인 글 (date가 없거나 빈 문자열이면 date 있는 글보다 후순위)
+    // 2순위: date가 같으면 배열 앞선 글(작은 index i, 최신 등록) 우선
     function buildArticleMap(posts) {
       const map = {};
+      const picked = {};
       if (!Array.isArray(posts)) return map;
-      posts.forEach(post => {
+      posts.forEach((post, i) => {
         if (!post || !post.url) return;
         const postKeys = {};
         (post.tags || []).forEach(tag => zoneKeyVariants(tag).forEach(k => { postKeys[k] = true; }));
         const aliases = ARTICLE_ZONE_ALIASES[post.id] || [];
+        const postDate = typeof post.date === "string" ? post.date.trim() : "";
+        const hasDate = postDate !== "";
         ZONES.forEach(z => {
           const hit = aliases.indexOf(z.name) >= 0 || zoneKeyVariants(z.name).some(k => postKeys[k]);
-          if (hit) map[z.name] = { id: post.id || "", url: post.url };
+          if (!hit) return;
+          const prev = picked[z.name];
+          let better = false;
+          if (!prev) {
+            better = true;
+          } else if (hasDate !== (prev.date !== "")) {
+            better = hasDate;
+          } else if (hasDate) {
+            better = postDate > prev.date || (postDate === prev.date && i < prev.i);
+          } else {
+            better = i < prev.i;
+          }
+          if (better) {
+            picked[z.name] = { date: postDate, i: i };
+            map[z.name] = { id: post.id || "", url: post.url };
+          }
         });
       });
       return map;
