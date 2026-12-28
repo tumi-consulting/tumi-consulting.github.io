@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>페이지를 찾을 수 없습니다 · TUMI</title>
+<meta name="robots" content="noindex, nofollow" />
+<link rel="icon" type="image/png" href="/favicon.png" />
+<script>
+  (function () {
+    // 2026-12-28 저장소 분리: /home/* 와 /sell/* 는 공식 홈페이지(tumi7777.com)의 같은 경로로 보냅니다.
+    var HOME = "https://tumi7777.com";
+    var p = window.location.pathname || "/";
+    var moved = (p === "/home" || p.indexOf("/home/") === 0 || p === "/sell" || p.indexOf("/sell/") === 0);
+    if (moved) {
+      var to = HOME + p + window.location.search + window.location.hash;
+      try { window.location.replace(to); } catch (e) { window.location.href = to; }
+    }
+  })();
+</script>
+</head>
+<body>
+  <div style="max-width:520px;margin:64px auto;padding:0 20px;font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Pretendard','Noto Sans KR',sans-serif;color:#18181B;line-height:1.6;">
+    <p style="font-size:13px;letter-spacing:.08em;color:#FF6B00;font-weight:700;margin:0 0 8px;">TUMI</p>
+    <h1 style="font-size:22px;margin:0 0 12px;">페이지를 찾을 수 없습니다</h1>
+    <p id="movedMsg" style="display:none;font-size:15px;color:#4B5563;margin:0 0 20px;">이동 중입니다. 자동으로 이동하지 않으면 <a id="movedLink" href="https://tumi7777.com/">여기를 눌러 주세요.</a></p>
+    <p style="font-size:15px;color:#4B5563;margin:0 0 20px;">주소가 바뀌었거나 삭제되었을 수 있습니다.</p>
+    <ul style="font-size:15px;padding-left:18px;margin:0 0 24px;">
+      <li style="margin-bottom:6px;"><a href="https://tumi-consulting.github.io/">무료 재개발 구역 진단기</a></li>
+      <li style="margin-bottom:6px;"><a href="https://tumi7777.com/">투미 공식 홈페이지 (구역 분석·투미 칼럼·실무 Q&amp;A)</a></li>
+      <li><a href="https://tumi7777.com/sell/">매도 매물 접수 · 담당자 바로찾기</a></li>
+    </ul>
+  </div>
+  <script>
+    (function () {
+      var HOME = "https://tumi7777.com";
+      var p = window.location.pathname || "/";
+      if (p === "/home" || p.indexOf("/home/") === 0 || p === "/sell" || p.indexOf("/sell/") === 0) {
+        var to = HOME + p + window.location.search + window.location.hash;
+        var m = document.getElementById("movedMsg"), a = document.getElementById("movedLink");
+        if (m && a) { a.href = to; a.textContent = to; m.style.display = "block"; }
+      }
+    })();
+  </script>
+</body>
+</html>
