@@ -850,7 +850,7 @@
       display: grid;
       grid-template-columns: 1.4fr 1fr 1fr 1fr;
       gap: 6px;
-      margin: 11px 0 13px;
+      margin: 11px 0 7px;
     }
     .d-chip {
       display: inline-block; text-align: center;
@@ -868,15 +868,50 @@
     .d-chip:disabled { opacity: 0.4; cursor: default; }
     .d-chip:focus { outline: none; }
     .d-chip:focus-visible { outline: 2px solid var(--charcoal); outline-offset: 2px; }
+
+    /* ---------- 2026-12-30 · 2화면 분리(1화면 금액대 선택 / 2화면 결과) ---------- */
+    .logo {
+      appearance: none; border: 0; background: none; padding: 0;
+      cursor: pointer; font-family: inherit; text-align: left;
+    }
+    .logo:focus { outline: none; }
+    .logo:focus-visible { outline: 2px solid var(--charcoal); outline-offset: 3px; border-radius: 6px; }
+    /* 1화면: 금액대 7개 — 마지막 '30억 이상'은 두 칸 전체 폭으로 마무리 */
+    .d-budget-grid .opt-btn:last-child { grid-column: 1 / -1; }
+    .d-budget-grid .opt-title { display: block; }
+    /* 2화면 상단: ← 예산 다시 고르기 */
+    .d-back {
+      appearance: none; align-self: flex-start;
+      display: inline-flex; align-items: center; gap: 4px;
+      border: 1px solid var(--border); background: var(--surface);
+      color: #44403C; font-family: inherit;
+      font-size: 13px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.2;
+      padding: 7px 12px; border-radius: 999px; cursor: pointer;
+      margin: 0 0 10px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .d-back:hover { border-color: #D6CFC4; }
+    .d-back:active { background: #F4F1EC; }
+    .d-back:focus { outline: none; }
+    .d-back:focus-visible { outline: 2px solid var(--charcoal); outline-offset: 2px; }
+    /* 단계 범위 안내 — 필터 칩 바로 아래, 작은 회색 3줄(선택 단계 강조) */
+    .d-stage-guide { margin: 0 2px 13px; display: flex; flex-direction: column; gap: 1px; }
+    .d-stage-guide .sg-row {
+      margin: 0; font-size: 11.5px; line-height: 1.55; letter-spacing: -0.02em;
+      color: #8A847B; word-break: keep-all;
+    }
+    .d-stage-guide .sg-row b { font-weight: 800; color: #6E685F; margin-right: 3px; }
+    .d-stage-guide .sg-row.is-active { color: var(--charcoal); font-weight: 800; }
+    .d-stage-guide .sg-row.is-active b { color: var(--orange); }
   </style>
 </head>
 <body>
   <div class="app">
     <header class="header">
-      <div class="logo">
+      <button type="button" class="logo" id="logoHome" aria-label="처음으로 — 예산 다시 고르기">
         <span class="logo-badge">TUMI</span>
         <span>투미 재개발 구역 진단기</span>
-      </div>
+      </button>
     </header>
 
     <main class="main" id="mainContainer"></main>
@@ -969,17 +1004,18 @@
     // 페이지 진입 기록
     trackEvent("page_view");
 
-    // 투미카페 '투자금액별 추천물건' 8개 공식 구간 반영
+    // 2026-12-30 · 금액대 7개 통합(30~40억 + 40억 이상 → 30억 이상) — 1화면 버튼·2화면 1줄 칩 공통 라벨
     const BUDGET_OPTIONS = [
       { id: "under2", label: "2억 미만", sub: "초소액 신통·모아타운" },
-      { id: "2to5",   label: "2억 ~ 5억 미만", sub: "소액 재개발·뚜껑·모아" },
-      { id: "5to10",  label: "5억 ~ 10억 미만", sub: "서울 핵심 중소형 진입" },
-      { id: "10to15", label: "10억 ~ 15억 미만", sub: "메이저 뉴타운·역세권" },
-      { id: "15to20", label: "15억 ~ 20억 미만", sub: "한강변·서부선·대장 84" },
-      { id: "20to30", label: "20억 ~ 30억 미만", sub: "성수·한남·목동 핵심" },
-      { id: "30to40", label: "30억 ~ 40억 미만", sub: "한남·성수 대형 급매" },
-      { id: "over40", label: "40억 이상", sub: "압구정·한남 하이엔드" }
+      { id: "2to5",   label: "2~5억", sub: "소액 재개발·뚜껑·모아" },
+      { id: "5to10",  label: "5~10억", sub: "서울 핵심 중소형 진입" },
+      { id: "10to15", label: "10~15억", sub: "메이저 뉴타운·역세권" },
+      { id: "15to20", label: "15~20억", sub: "한강변·서부선·대장 84" },
+      { id: "20to30", label: "20~30억", sub: "성수·한남·목동 핵심" },
+      { id: "over30", label: "30억 이상", sub: "한남·성수·압구정 하이엔드" }
     ];
+    // 구버전 공유 링크의 예산 코드(30to40·40plus·over40) → 현재 '30억 이상'(over30)
+    const LEGACY_BUDGET_MAP = { "30to40": "over30", "40plus": "over30", "over40": "over30" };
 
 
     // fresh: 그 구역 최근 카페 매물 등록일(YYYY-MM-DD). 값이 없으면(null/생략) 중립 0점으로 처리한다.
@@ -3218,7 +3254,7 @@
         "group": "압구정",
         "stage": "시공사 선정 · 통합심의",
         "budgets": [
-          "over40"
+          "over30"
         ],
         "speed": [
           "mid",
@@ -3247,7 +3283,7 @@
         "group": "여의도",
         "stage": "사업시행인가 · 시공사",
         "budgets": [
-          "over40"
+          "over30"
         ],
         "speed": [
           "mid",
@@ -3276,7 +3312,7 @@
         "group": "은마",
         "stage": "사업시행인가",
         "budgets": [
-          "30to40"
+          "over30"
         ],
         "speed": [
           "mid",
@@ -3305,7 +3341,7 @@
         "group": "목동",
         "stage": "조합설립 · 시공사 선정",
         "budgets": [
-          "30to40"
+          "over30"
         ],
         "speed": [
           "mid",
@@ -3334,7 +3370,7 @@
         "group": "방배",
         "stage": "5구역 준공 · 15 조합",
         "budgets": [
-          "30to40"
+          "over30"
         ],
         "speed": [
           "mid",
@@ -3363,7 +3399,7 @@
         "group": "한남",
         "stage": "이주 완료 · 철거 준비",
         "budgets": [
-          "30to40"
+          "over30"
         ],
         "speed": [
           "fast",
@@ -3392,7 +3428,7 @@
         "group": "흑석",
         "stage": "착공",
         "budgets": [
-          "30to40"
+          "over30"
         ],
         "speed": [
           "fast",
@@ -4501,11 +4537,17 @@
       "10to15": "10~15억",
       "15to20": "15~20억",
       "20to30": "20~30억",
-      "30to40": "30~40억",
-      over40: "40억 이상"
+      over30: "30억 이상"
     };
     const DEFAULT_BUDGET = "5to10";
     const STAGE_GROUPS = ["초기", "중기", "후기"];
+
+    // 2화면 필터 칩 바로 아래 단계 범위 안내 문구
+    const STAGE_GUIDE = [
+      { key: "초기", range: "구역지정 전 ~ 정비구역 지정" },
+      { key: "중기", range: "추진위·조합설립 ~ 사업시행인가·시공사 선정" },
+      { key: "후기", range: "관리처분인가 ~ 이주·철거·착공" }
+    ];
 
     // stage 문자열 → 초기/중기/후기 (under5 STAGE_GROUP과 동일 + 진단기 신규 stage 4개 포함)
     const STAGE_GROUP = {
@@ -4624,7 +4666,8 @@
       return { pool: "none", zones: [] };
     }
 
-    const state = { budget: DEFAULT_BUDGET, gu: "all", stage: "all" };
+    // screen: 1 = 예산 금액대 선택(진입 첫 화면), 2 = 결과(서울 지도·구역 카드)
+    const state = { screen: 1, budget: null, gu: "all", stage: "all" };
     let poolName = "recent";
     let poolZones = [];
     let guInfo = { by: {}, cross: {}, total: 0 };
@@ -5004,7 +5047,30 @@
       }
     }
 
+    // 1화면 — 3d3f698 첫 화면(예산 금액대 버튼 선택) HTML/CSS 그대로 복원 (STEP 표시만 '1초 진단'으로 정리)
+    function renderScreen1() {
+      mainEl.innerHTML = `
+        <div class="eyebrow">1초 진단</div>
+        <h1 class="step-title">현재 투입 가능한<br/>초기투자금은 얼마인가요?</h1>
+        <p class="step-desc">투미카페 실제 매물 금액대 기준으로 딱 맞는 구역을 추려드려요.</p>
+        <div class="grid-2 d-budget-grid" id="dBudgetGrid" role="group" aria-label="예산 선택(7개 금액대)">
+          ${BUDGET_OPTIONS.map(function (o) {
+            const on = state.budget === o.id;
+            return `<button type="button" class="opt-btn d-opt${on ? " selected" : ""}" data-budget="${o.id}" aria-pressed="${on ? "true" : "false"}">
+              <span class="opt-title">${escAttr(o.label)}</span>
+            </button>`;
+          }).join("")}
+        </div>
+        ${sellLinkHtml()}
+      `;
+    }
+
     function render() {
+      if (state.screen === 1) { renderScreen1(); return; }
+      renderResult();
+    }
+
+    function renderResult() {
       const budgetOpt = BUDGET_OPTIONS.find(function (o) { return o.id === state.budget; }) || BUDGET_OPTIONS[2];
       const budgetLabel = budgetOpt.label;
       const pool = getPoolZones(state.budget);
@@ -5037,10 +5103,11 @@
 
       const budgetHtml = BUDGET_OPTIONS.map(function (o) {
         const on = state.budget === o.id;
-        return `<button type="button" class="d-budget${on ? " is-active" : ""}" data-budget="${o.id}" aria-pressed="${on ? "true" : "false"}">${escAttr(BUDGET_SHORT[o.id] || o.label)}</button>`;
+        return `<button type="button" class="d-budget${on ? " is-active" : ""}" data-budget="${o.id}" aria-pressed="${on ? "true" : "false"}">${escAttr(o.label)}</button>`;
       }).join("");
 
       mainEl.innerHTML = `
+        <button type="button" class="d-back" id="dBackToBudget" aria-label="예산 다시 고르기 — 1화면으로 돌아가기">← 예산 다시 고르기</button>
         <div class="d-eyebrow">1초 진단</div>
         <h1 class="d-title">내 예산에 맞는 서울 재개발 구역</h1>
 
@@ -5057,6 +5124,13 @@ ${MAP_SVG}
 
         <div class="d-chips" id="dChips" role="group" aria-label="사업단계 필터">
           ${chipsHtml}
+        </div>
+
+        <div class="d-stage-guide" id="dStageGuide" aria-label="단계별 범위 안내">
+          ${STAGE_GUIDE.map(function (g) {
+            const on = state.stage === g.key;
+            return `<p class="sg-row${on ? " is-active" : ""}" data-sg="${g.key}"><b>${g.key}</b> ${g.range}</p>`;
+          }).join("")}
         </div>
 
         ${isArchive ? `
@@ -5130,15 +5204,60 @@ ${MAP_SVG}
       if (fromMap) maybeScrollToList();
     }
 
+    // 주소창의 b 파라미터를 현재 예산·화면에 맞춘다(utm 등 다른 파라미터는 유지).
+    function syncUrlBudget() {
+      try {
+        const u = new URL(window.location.href);
+        DIAG_PARAM_KEYS.forEach(function (k) { u.searchParams.delete(k); });
+        if (state.screen === 2 && state.budget) u.searchParams.set("b", state.budget);
+        const qs = u.searchParams.toString();
+        history.replaceState(null, "", u.pathname + (qs ? "?" + qs : "") + u.hash);
+      } catch (e) {}
+    }
+
+    // 2화면 → 1화면 복귀 (← 예산 다시 고르기 · 로고 클릭)
+    function goBudgetScreen() {
+      const from = state.screen;
+      state.screen = 1;
+      state.gu = "all";
+      state.stage = "all";
+      syncUrlBudget();
+      if (from === 2) trackEvent("budget_reselect", { budget: state.budget || "" });
+      render();
+      window.scrollTo(0, 0);
+    }
+
     function onMainClick(e) {
       const target = e.target;
       if (!target || !target.closest) return;
-      const bBtn = target.closest(".d-budget");
+      if (target.closest(".d-back")) {
+        goBudgetScreen();
+        return;
+      }
+      const bBtn = target.closest(".d-budget, .d-opt");
       if (bBtn) {
         const id = bBtn.getAttribute("data-budget");
-        if (!id || id === state.budget) return;
+        if (!id) {
+          return;
+        }
+        if (state.screen === 1) {
+          // 1화면: 금액대 클릭 → 즉시 2화면(결과) 전환
+          state.budget = id;
+          state.gu = "all";
+          state.stage = "all";
+          state.screen = 2;
+          syncUrlBudget();
+          const opt = BUDGET_OPTIONS.find(function (o) { return o.id === id; });
+          trackEvent("select_budget", { value: id, label: opt ? opt.label : id, screen: "screen1" });
+          render();
+          trackResultView();
+          window.scrollTo(0, 0);
+          return;
+        }
+        if (id === state.budget) return;
         state.budget = id;
         state.stage = "all";
+        syncUrlBudget();
         const opt = BUDGET_OPTIONS.find(function (o) { return o.id === id; });
         trackEvent("select_budget", { value: id, label: opt ? opt.label : id });
         render();
@@ -5324,28 +5443,29 @@ ${MAP_SVG}
     };
 
     window.resetFilters = function() {
-      state.budget = DEFAULT_BUDGET;
+      state.screen = 1;
+      state.budget = null;
       state.gu = "all";
       state.stage = "all";
-      // 공유 파라미터(b·h·l·s·r)가 남아 새로고침 시 예산이 되돌아가지 않도록 주소를 정리
-      try {
-        const u = new URL(window.location.href);
-        DIAG_PARAM_KEYS.forEach(function (k) { u.searchParams.delete(k); });
-        const qs = u.searchParams.toString();
-        history.replaceState(null, "", u.pathname + (qs ? "?" + qs : "") + u.hash);
-      } catch (e) {}
+      // 공유 파라미터(b·h·l·s·r)가 남아 새로고침 시 2화면으로 돌아가지 않도록 주소를 정리
+      syncUrlBudget();
       render();
       window.scrollTo({ top: 0, behavior: "smooth" });
     };
     window.resetQuiz = window.resetFilters;
 
-    // 구버전 공유 링크(?b=..&h=..&l=..&s=.. / ?b=..)는 b(예산)만 반영하고 h·l·s는 무시한다.
+    // 공유 링크(?b=..)는 b(예산)만 반영하고 구버전 h·l·s는 무시하며,
+    // b가 있으면 1화면을 건너뛰고 해당 금액대의 2화면(결과)으로 직행한다.
+    // 구버전 예산 코드(30to40 · 40plus · over40)는 모두 '30억 이상'(over30)으로 매핑한다.
     function applyBudgetFromUrl() {
       try {
         const p = new URLSearchParams(window.location.search);
-        const b = p.get("b");
-        if (b && BUDGET_OPTIONS.some(function (o) { return o.id === b; })) {
+        let b = (p.get("b") || "").trim();
+        if (!b) return null;
+        if (Object.prototype.hasOwnProperty.call(LEGACY_BUDGET_MAP, b)) b = LEGACY_BUDGET_MAP[b];
+        if (BUDGET_OPTIONS.some(function (o) { return o.id === b; })) {
           state.budget = b;
+          state.screen = 2;
           return b;
         }
       } catch (e) {}
@@ -5353,11 +5473,17 @@ ${MAP_SVG}
     }
 
     const urlBudget = applyBudgetFromUrl();
+    if (urlBudget) syncUrlBudget();
     render();
     if (urlBudget) trackEvent("share_open", { budget: urlBudget });
-    trackResultView();
+    if (state.screen === 2) trackResultView();
     mainEl.addEventListener("click", onMainClick);
     mainEl.addEventListener("keydown", onMainKeydown);
+    const logoBtn = document.getElementById("logoHome");
+    if (logoBtn) logoBtn.addEventListener("click", function () {
+      if (state.screen !== 1) goBudgetScreen();
+      else window.scrollTo(0, 0);
+    });
 
   </script>
 </body>
