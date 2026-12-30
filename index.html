@@ -8,32 +8,32 @@
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <title>TUMI | 1초 예산 진단 — 내 예산에 맞는 서울 재개발 구역</title>
-  <meta name="description" content="예산만 고르면 1초 만에 내 예산에 맞는 서울 재개발 구역을 지도와 목록으로 보여드려요. 서울 25개 구 지도에서 구를 누르고 초기·중기·후기 단계별로 골라 담당자에게 바로 전화하세요." />
+  <meta name="description" content="예산만 고르면 1초! 내 예산에 맞는 서울 재개발 추천 구역을 바로 찾아드려요." />
   <meta name="keywords" content="재개발, 재건축, 서울 재개발, 재개발 구역 추천, 재개발 진단기, 초기투자금, 입주권, 모아타운, 신통기획, 재개발 매물, 투미재개발" />
   <meta name="robots" content="index, follow" />
   <meta name="author" content="투미재개발부동산중개법인(주)" />
   <link rel="canonical" href="https://tumi-consulting.github.io/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="TUMI | 1초 예산 진단 — 내 예산에 맞는 서울 재개발 구역" />
-  <meta property="og:description" content="예산만 고르면 1초! 서울 25개 구 지도에서 내 예산에 맞는 재개발 구역을 바로 찾아드려요." />
+  <meta property="og:description" content="예산만 고르면 1초! 내 예산에 맞는 서울 재개발 추천 구역을 바로 찾아드려요." />
   <meta property="og:url" content="https://tumi-consulting.github.io/" />
   <meta property="og:site_name" content="TUMI 재개발 구역 추천기" />
   <meta property="og:locale" content="ko_KR" />
-  <meta property="og:image" content="https://tumi-consulting.github.io/og-tumi.jpg?v=4" />
+  <meta property="og:image" content="https://tumi-consulting.github.io/og-tumi-v5.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="내 예산으로 갈 수 있는 재개발 구역 진단 — TUMI 무료 구역 진단기" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="TUMI | 1초 예산 진단 — 내 예산에 맞는 서울 재개발 구역" />
-  <meta name="twitter:image" content="https://tumi-consulting.github.io/og-tumi.jpg?v=4" />
-  <meta name="twitter:description" content="예산만 고르면 1초! 서울 25개 구 지도에서 내 예산에 맞는 재개발 구역을 바로 찾아드려요." />
+  <meta name="twitter:image" content="https://tumi-consulting.github.io/og-tumi-v5.jpg" />
+  <meta name="twitter:description" content="예산만 고르면 1초! 내 예산에 맞는 서울 재개발 추천 구역을 바로 찾아드려요." />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "name": "TUMI 1초 예산 진단 — 내 예산에 맞는 서울 재개발 구역",
     "url": "https://tumi-consulting.github.io/",
-    "description": "예산만 고르면 1초 만에 내 예산에 맞는 서울 재개발 구역을 지도와 목록으로 보여드려요. 서울 25개 구 지도에서 구를 누르고 초기·중기·후기 단계별로 골라 담당자에게 바로 전화하세요.",
+    "description": "예산만 고르면 1초! 내 예산에 맞는 서울 재개발 추천 구역을 바로 찾아드려요.",
     "inLanguage": "ko-KR",
     "publisher": { "@type": "Organization", "name": "투미재개발부동산중개법인(주)" }
   }
@@ -746,130 +746,8 @@
 
     .hidden { display: none; }
 
-    /* ---------- 2026-12-30 · 1단계 예산 진단 + 서울 25개 구 지도 ---------- */
+    /* ---------- 2026-12-30 · 1화면 예산 선택(7개 금액대) / 3d3f698 결과 페이지 복원 ---------- */
     .header .logo-badge { background: var(--orange); }
-    .d-eyebrow {
-      display: inline-block;
-      align-self: flex-start;
-      background: var(--orange);
-      color: #fff;
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 0.02em;
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin: 2px 0 8px;
-      line-height: 1.3;
-    }
-    h1.d-title {
-      margin: 0 0 12px;
-      font-size: 24px;
-      font-weight: 800;
-      line-height: 1.3;
-      letter-spacing: -0.02em;
-      word-break: keep-all;
-    }
-    .d-budget-row {
-      display: flex;
-      flex-wrap: nowrap;
-      gap: 7px;
-      overflow-x: auto;
-      overflow-y: hidden;
-      padding: 2px 1px 4px;
-      margin: 0 -1px;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-    }
-    .d-budget-row::-webkit-scrollbar { display: none; }
-    @media (min-width: 421px) {
-      .d-budget-row { flex-wrap: wrap; overflow-x: visible; }
-    }
-    .d-budget {
-      flex: 0 0 auto;
-      white-space: nowrap;
-      appearance: none;
-      font-family: inherit;
-      font-size: 14.5px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      color: #2A2A2E;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 9px 14px;
-      cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-    }
-    .d-budget:active { transform: scale(0.97); }
-    .d-budget.is-active {
-      background: var(--orange);
-      border-color: var(--orange);
-      color: #fff;
-      font-weight: 800;
-    }
-    .d-budget:focus { outline: none; }
-    .d-budget:focus-visible { outline: 2px solid var(--charcoal); outline-offset: 2px; }
-
-    .d-mapbox { margin: 8px 0 0; }
-    .d-map { width: 100%; max-width: 420px; margin: 0 auto; }
-    .d-map svg { display: block; width: 100%; height: auto; overflow: visible; }
-    .d-gu {
-      fill: #ECEFF4; stroke: #C3CBD8; stroke-width: 0.9; stroke-linejoin: round;
-      transition: fill 0.15s ease, stroke 0.15s ease; cursor: pointer;
-    }
-    .d-gu.is-on:hover { fill: #DFE6F0; stroke: #93A3B8; }
-    .d-gu.is-cross { fill: #E9ECF1; }
-    .d-gu.is-cross:hover { fill: #DFE5EE; stroke: #93A3B8; }
-    .d-gu.is-off { fill: #F1F2F5; stroke: #DADEE5; cursor: default; pointer-events: none; }
-    .d-gu.is-selected { fill: #FFD8BB; stroke: var(--orange); stroke-width: 1.8; filter: drop-shadow(0 1px 2.5px rgba(255, 107, 0, 0.4)); }
-    .d-gu:focus { outline: none; }
-    .d-gu:focus-visible { stroke: var(--charcoal); stroke-width: 2; }
-    .d-river { fill: none; stroke: #BED9F3; stroke-width: 8.5; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
-    .d-mk { display: none; cursor: pointer; }
-    .d-mk.is-on, .d-mk.is-soft { display: inline; }
-    .d-mk-name {
-      font-family: inherit; font-size: 12.5px; font-weight: 800; fill: var(--charcoal);
-      text-anchor: middle; letter-spacing: -0.03em;
-      paint-order: stroke; stroke: rgba(255, 255, 255, 0.92); stroke-width: 2.2px; stroke-linejoin: round;
-    }
-    .d-mk-bg { fill: #FFFFFF; stroke: #D9DFE8; stroke-width: 0.8; }
-    .d-mk-n { font-family: inherit; font-size: 10.8px; font-weight: 800; fill: var(--orange); text-anchor: middle; font-variant-numeric: tabular-nums; }
-    .d-mk.is-on:hover .d-mk-bg { stroke: var(--orange); }
-    .d-mk.is-selected .d-mk-name { fill: #B44700; }
-    .d-mk.is-selected .d-mk-bg { fill: var(--orange); stroke: var(--orange); }
-    .d-mk.is-selected .d-mk-n { fill: #FFFFFF; }
-    .d-mk.is-soft .d-mk-name { fill: #7C8797; font-size: 10.5px; font-weight: 700; stroke: none; text-decoration: underline dotted; text-underline-offset: 2px; }
-    .d-mk.is-soft .d-mk-bg, .d-mk.is-soft .d-mk-n { display: none; }
-    .d-mk.is-soft.is-selected .d-mk-name { fill: #B44700; }
-    .d-mk-extra .d-mk-name { font-size: 11px; font-weight: 700; }
-    .d-map-note {
-      margin: 6px 0 0; text-align: center; font-size: 12.5px; line-height: 1.5;
-      color: #6B7280; letter-spacing: -0.01em; word-break: keep-all;
-    }
-    .d-chips {
-      display: grid;
-      grid-template-columns: 1.4fr 1fr 1fr 1fr;
-      gap: 6px;
-      margin: 11px 0 7px;
-    }
-    .d-chip {
-      display: inline-block; text-align: center;
-      min-width: 0; white-space: nowrap; cursor: pointer;
-      appearance: none; font-family: inherit;
-      font-size: 13.5px; font-weight: 700; letter-spacing: -0.02em;
-      color: var(--charcoal); background: var(--surface);
-      border: 1px solid var(--border); border-radius: 999px;
-      padding: 9px 4px; line-height: 1.2;
-      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-    }
-    .d-chip .d-chip-n { font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; opacity: 0.7; }
-    .d-chip.is-active { background: var(--charcoal); border-color: var(--charcoal); color: #fff; font-weight: 800; }
-    .d-chip.is-active .d-chip-n { opacity: 0.95; }
-    .d-chip:disabled { opacity: 0.4; cursor: default; }
-    .d-chip:focus { outline: none; }
-    .d-chip:focus-visible { outline: 2px solid var(--charcoal); outline-offset: 2px; }
-
-    /* ---------- 2026-12-30 · 2화면 분리(1화면 금액대 선택 / 2화면 결과) ---------- */
     .logo {
       appearance: none; border: 0; background: none; padding: 0;
       cursor: pointer; font-family: inherit; text-align: left;
@@ -879,7 +757,7 @@
     /* 1화면: 금액대 7개 — 마지막 '30억 이상'은 두 칸 전체 폭으로 마무리 */
     .d-budget-grid .opt-btn:last-child { grid-column: 1 / -1; }
     .d-budget-grid .opt-title { display: block; }
-    /* 2화면 상단: ← 예산 다시 고르기 */
+    /* 결과 상단: ← 예산 다시 고르기 */
     .d-back {
       appearance: none; align-self: flex-start;
       display: inline-flex; align-items: center; gap: 4px;
@@ -894,15 +772,6 @@
     .d-back:active { background: #F4F1EC; }
     .d-back:focus { outline: none; }
     .d-back:focus-visible { outline: 2px solid var(--charcoal); outline-offset: 2px; }
-    /* 단계 범위 안내 — 필터 칩 바로 아래, 작은 회색 3줄(선택 단계 강조) */
-    .d-stage-guide { margin: 0 2px 13px; display: flex; flex-direction: column; gap: 1px; }
-    .d-stage-guide .sg-row {
-      margin: 0; font-size: 11.5px; line-height: 1.55; letter-spacing: -0.02em;
-      color: #8A847B; word-break: keep-all;
-    }
-    .d-stage-guide .sg-row b { font-weight: 800; color: #6E685F; margin-right: 3px; }
-    .d-stage-guide .sg-row.is-active { color: var(--charcoal); font-weight: 800; }
-    .d-stage-guide .sg-row.is-active b { color: var(--orange); }
   </style>
 </head>
 <body>
@@ -4523,217 +4392,15 @@
     loadArticleFeed();
 
     // ==========================================
-    // [2026-12-30 · 1단계 예산 진단 + 서울 25개 구 지도 + 초기/중기/후기]
-    // - 질문은 '예산' 1개만. 진입 즉시 서울 지도와 구역 목록을 보여준다.
-    // - 지도 배지·단계 칩 건수는 모두 ZONES(pool: recent 86곳, 없을 때만 archive)에서 자동 집계(하드코딩 0).
-    // - 구 필터 × 단계 칩은 교집합. 구를 다시 누르면 해제.
-    // - 복합 구(동작·영등포구 여의대방신길역세권)는 배지 집계상 동작에 포함, 영등포 점선 라벨로도 노출.
-    // - 구버전 공유 링크(?b=..&h=..&l=..&s=..)는 b만 반영하고 h·l·s는 무시한다.
+    // [2026-12-30 · 1화면 예산 선택 → 3d3f698 결과 페이지 복원]
+    // - 입력: 1화면 예산 7개 금액대(speed:"any", house 없음)
+    // - 결과: 커밋 3d3f698의 결과 페이지 UI · 랭킹 블록(TUMI_RANK) 그대로 복원
+    //   (서울 25개 구 지도 · 전체/초기/중기/후기 4칩 · 단계 범위 안내 없음)
+    // - 구버전 공유 링크(?b=30to40 · 40plus · over40 포함, h·l·s)는 b만 반영하고 h·l·s는 무시한다.
     // ==========================================
-    const BUDGET_SHORT = {
-      under2: "2억 미만",
-      "2to5": "2~5억",
-      "5to10": "5~10억",
-      "10to15": "10~15억",
-      "15to20": "15~20억",
-      "20to30": "20~30억",
-      over30: "30억 이상"
-    };
-    const DEFAULT_BUDGET = "5to10";
-    const STAGE_GROUPS = ["초기", "중기", "후기"];
-
-    // 2화면 필터 칩 바로 아래 단계 범위 안내 문구
-    const STAGE_GUIDE = [
-      { key: "초기", range: "구역지정 전 ~ 정비구역 지정" },
-      { key: "중기", range: "추진위·조합설립 ~ 사업시행인가·시공사 선정" },
-      { key: "후기", range: "관리처분인가 ~ 이주·철거·착공" }
-    ];
-
-    // stage 문자열 → 초기/중기/후기 (under5 STAGE_GROUP과 동일 + 진단기 신규 stage 4개 포함)
-    const STAGE_GROUP = {
-      "신통 연번부여": "초기",
-      "신통 후보지 · 정비계획": "초기",
-      "정비계획 수립": "초기",
-      "도심복합 공모 준비": "초기",
-      "신속통합기획 후보지 · 구역 지정 전": "초기",
-      "정비구역 지정 · 추진위": "초기",
-      "추진위 승인": "초기",
-      "추진위 승인 · 창립총회": "초기",
-      "추진위 · 구역지정 준비": "초기",
-      "구역지정 · 신탁 지정": "초기",
-      "구역지정 준비": "초기",
-      "도심복합 공모 미선정": "초기",
-      "도심복합개발 추진 · 구역 지정 전": "초기",
-      "모아타운 · 관리계획 수립": "초기",
-      "모아타운 후보지": "초기",
-      "민간도심복합 추진": "초기",
-      "신속통합기획 확정 · 정비구역 지정 진행": "초기",
-      "신통 대상지 선정": "초기",
-      "신통 동의서 번호부여": "초기",
-      "신통 연번 신청": "초기",
-      "신통 후보지 신청": "초기",
-      "신통 후보지 취소": "초기",
-      "신통기획 확정": "초기",
-      "정비구역 지정·공람": "초기",
-      "조합설립인가": "중기",
-      "조합설립 추진": "중기",
-      "조합설립 · 시공사 선정": "중기",
-      "조합설립인가 · LH 공공재개발": "중기",
-      "안전진단 통과 · 조합설립 예정": "중기",
-      "사업시행인가": "중기",
-      "사업시행인가 공람": "중기",
-      "사업시행인가 · 감정평가": "중기",
-      "사업시행인가 · 재입찰": "중기",
-      "사업시행인가 · 지연": "중기",
-      "사업시행인가 · 평형배정": "중기",
-      "사업시행인가 · 시공사": "중기",
-      "사업시행인가 · 분양신청": "중기",
-      "사업시행자 지정": "중기",
-      "사업시행자 지정 (대신자산신탁)": "중기",
-      "사업시행자 지정 · 시공사 선정 준비": "중기",
-      "시공사 선정": "중기",
-      "시공사 선정 · 통합심의": "중기",
-      "도심복합 · 시공사 선정": "중기",
-      "모아타운 · 시공사 선정": "중기",
-      "통합심의 통과": "중기",
-      "통합심의 · 사업시행 준비": "중기",
-      "통합심의 · 시공사 재입찰": "중기",
-      "통합심의 조건부 의결 · 사업시행인가 준비": "중기",
-      "착공": "후기",
-      "관리처분인가": "후기",
-      "관리처분인가 준비": "후기",
-      "관리처분계획 수립": "후기",
-      "관리처분인가 신청": "후기",
-      "관리처분인가 · 착공 절차": "후기",
-      "관리처분인가 임박 · 조합원분양신청 중": "후기",
-      "이주 진행": "후기",
-      "철거 · 착공": "후기",
-      "관리처분인가 · 이주 진행": "후기",
-      "분양 · 착공": "후기",
-      "분양 진행": "후기",
-      "이주 완료 · 착공 준비": "후기",
-      "이주 완료 · 철거 준비": "후기",
-      "철거 · 착공 준비": "후기",
-      "준공 · 입주": "후기",
-      "현물보상 · 이주 준비": "후기",
-      "5구역 준공 · 15 조합": "후기"
-    };
-
-    function stageGroupOf(z) {
-      const s = String((z && z.stage) || "");
-      if (STAGE_GROUP[s]) return STAGE_GROUP[s];
-      // 새 stage 문자열이 추가돼도 합계가 깨지지 않도록 키워드로 보정한다.
-      if (/관리처분|이주|철거|착공|분양|준공|현물보상/.test(s)) return "후기";
-      if (/조합설립|사업시행|시공사|통합심의/.test(s)) return "중기";
-      return "초기";
-    }
-
-    const SEOUL_GUS = ["종로", "중", "용산", "성동", "광진", "동대문", "중랑", "성북", "강북", "도봉", "노원", "은평", "서대문", "마포", "양천", "강서", "구로", "금천", "영등포", "동작", "관악", "서초", "강남", "송파", "강동"];
-
-    // "동작·영등포구" → ["동작","영등포"], "성남 수정구" → ["성남"] (서울 25개 구 밖)
-    function guTokens(area) {
-      return String(area || "").split("·").map(function (s) {
-        return s.replace(/\s+/g, "").replace(/구$/, "");
-      }).map(function (t) {
-        if (SEOUL_GUS.indexOf(t) >= 0) return t;
-        if (t.indexOf("성남") === 0) return "성남";
-        return t;
-      }).filter(Boolean);
-    }
-
-    function zoneInGu(z, g) {
-      if (g === "all") return true;
-      return guTokens(z.area).indexOf(g) >= 0;
-    }
-
-    // 구별 자동 집계: 첫 번째 구를 대표 구로 1곳 귀속, 나머지 구는 cross(공통)로 잡아 점선 라벨로 노출
-    function computeGuInfo(zs) {
-      const by = {}, cross = {};
-      zs.forEach(function (z) {
-        const t = guTokens(z.area);
-        if (!t.length) return;
-        by[t[0]] = (by[t[0]] || 0) + 1;
-        t.slice(1).forEach(function (g) { cross[g] = (cross[g] || 0) + 1; });
-      });
-      return { by: by, cross: cross, total: zs.length };
-    }
-
-    function getPoolZones(budget) {
-      const recent = ZONES.filter(function (z) { return z.pool === "recent" && z.budgets.indexOf(budget) >= 0; });
-      if (recent.length) return { pool: "recent", zones: recent };
-      const archive = ZONES.filter(function (z) { return z.pool === "archive" && z.budgets.indexOf(budget) >= 0; });
-      if (archive.length) return { pool: "archive", zones: archive };
-      return { pool: "none", zones: [] };
-    }
-
-    // screen: 1 = 예산 금액대 선택(진입 첫 화면), 2 = 결과(서울 지도·구역 카드)
-    const state = { screen: 1, budget: null, gu: "all", stage: "all" };
-    let poolName = "recent";
-    let poolZones = [];
-    let guInfo = { by: {}, cross: {}, total: 0 };
-    let lastList = [];
+    const state = { screen: 1, budget: null, house: null, speed: "any" };
 
     const mainEl = document.getElementById("mainContainer");
-
-    // 서울 25개 구 경계 인라인 SVG (under5와 동일한 자치구 GeoJSON 단순화본 · 외부 요청 0)
-    const MAP_SVG = `<svg id="dMapSvg" viewBox="0 0 360 297.9" role="group" aria-label="서울시 25개 자치구 지도">
-      <g id="dMapAreas">
-        <path class="d-gu" data-gu="종로" d="M178.0 77.9L180.8 78.9L182.1 81.5L184.5 81.2L184.3 86.0L187.3 94.4L190.5 96.5L189.9 104.4L191.4 110.7L189.0 112.6L186.2 112.9L186.6 116.4L190.3 119.9L194.4 121.1L202.4 120.0L203.7 123.5L206.6 125.8L207.5 130.9L209.0 132.6L213.9 130.7L215.4 131.1L216.9 134.6L221.0 135.2L221.2 141.8L214.8 143.8L192.4 145.6L179.0 144.5L175.8 145.5L173.7 147.9L162.8 134.3L167.9 130.5L165.4 128.1L166.8 122.5L165.1 117.1L165.8 113.8L163.2 113.5L162.1 111.6L162.8 107.1L159.6 102.7L160.6 99.3L159.3 93.3L161.6 85.8L165.5 85.2L167.8 81.9L175.9 80.1L178.0 77.9Z"/>
-        <path class="d-gu" data-gu="중" d="M221.2 141.8L221.4 148.7L224.0 148.9L223.6 151.0L221.5 153.0L220.8 156.4L216.2 158.4L215.7 161.2L211.4 166.3L209.7 166.8L208.8 171.1L207.7 171.3L205.7 168.8L205.2 164.4L200.4 164.8L197.7 167.7L189.5 160.8L185.4 161.2L182.5 159.5L182.0 161.4L173.0 160.4L170.2 163.2L169.6 159.1L170.8 158.0L169.4 155.4L176.2 152.1L173.7 147.9L175.8 145.5L179.0 144.5L192.4 145.6L214.8 143.8L221.2 141.8Z"/>
-        <path class="d-gu" data-gu="용산" d="M208.8 171.1L209.6 175.7L214.0 176.5L219.2 180.5L208.4 191.3L204.8 196.7L192.8 204.1L191.1 203.1L187.0 203.3L185.0 204.7L172.0 204.0L166.0 201.4L160.2 196.4L157.1 189.0L154.4 186.5L155.7 180.6L160.9 179.2L165.8 173.4L166.9 169.5L171.5 165.1L170.2 163.2L173.0 160.4L182.0 161.4L182.5 159.5L185.4 161.2L189.5 160.8L197.7 167.7L200.4 164.8L205.2 164.4L205.7 168.8L207.7 171.3L208.8 171.1Z"/>
-        <path class="d-gu" data-gu="성동" d="M221.2 141.8L226.5 143.7L233.4 140.6L236.9 140.5L241.8 143.2L250.3 151.3L263.3 154.8L249.0 186.8L240.9 181.4L240.1 183.2L226.6 176.5L222.4 177.8L219.2 180.5L214.0 176.5L209.6 175.7L208.6 173.3L209.7 166.8L211.4 166.3L215.7 161.2L216.2 158.4L220.8 156.4L221.5 153.0L223.6 151.0L224.0 148.9L221.4 148.7L221.2 141.8Z"/>
-        <path class="d-gu" data-gu="광진" d="M267.4 141.7L277.9 144.1L286.1 139.9L288.8 142.7L286.3 154.2L296.2 153.8L296.9 161.2L295.4 167.3L284.3 188.3L272.2 191.7L262.6 192.5L249.0 186.8L263.3 154.8L262.0 154.1L267.4 141.7Z"/>
-        <path class="d-gu" data-gu="동대문" d="M221.0 135.2L234.3 121.2L235.6 117.1L241.5 115.9L243.7 110.8L245.2 112.0L249.6 110.4L251.1 110.9L253.6 106.6L259.1 104.7L259.0 102.1L260.6 102.1L262.5 109.0L259.7 116.0L261.2 123.9L266.1 131.7L267.4 141.7L262.0 154.1L250.3 151.3L241.8 143.2L236.9 140.5L233.4 140.6L226.5 143.7L221.2 141.8L221.0 135.2Z"/>
-        <path class="d-gu" data-gu="중랑" d="M261.4 95.5L273.5 90.6L282.1 93.9L290.1 90.0L294.8 90.2L299.6 93.2L299.2 102.6L300.6 103.9L300.4 107.2L296.9 112.0L300.7 117.2L300.2 118.3L296.5 119.0L293.1 128.2L286.5 129.1L287.5 134.9L286.1 139.9L277.9 144.1L267.4 141.7L266.1 131.7L261.2 123.9L259.7 116.0L262.5 109.0L261.4 95.5Z"/>
-        <path class="d-gu" data-gu="성북" d="M180.8 78.9L188.8 73.4L194.3 78.2L196.0 78.2L196.7 80.3L201.7 84.8L208.2 86.7L207.9 89.8L210.6 94.6L217.8 97.5L220.3 100.1L223.7 98.6L226.9 99.0L227.1 102.3L232.5 98.8L243.5 86.2L253.5 96.8L261.4 95.5L261.6 104.8L260.6 102.1L259.0 102.1L259.1 104.7L253.6 106.6L251.1 110.9L249.6 110.4L245.2 112.0L243.7 110.8L241.5 115.9L235.6 117.1L234.3 121.2L221.0 135.2L216.9 134.6L215.4 131.1L213.9 130.7L209.0 132.6L207.5 130.9L206.6 125.8L203.7 123.5L202.4 120.0L194.4 121.1L190.3 119.9L186.6 116.4L186.2 112.9L189.0 112.6L191.4 110.7L189.9 104.4L190.5 96.5L187.3 94.4L184.3 86.0L184.5 81.2L182.1 81.5L180.8 78.9Z"/>
-        <path class="d-gu" data-gu="강북" d="M208.6 22.6L208.9 27.8L211.6 28.3L217.1 38.2L214.7 41.6L212.7 58.7L222.1 61.9L229.0 68.0L230.5 72.0L243.5 86.2L232.5 98.8L227.1 102.3L226.9 99.0L223.7 98.6L220.3 100.1L217.8 97.5L210.6 94.6L207.9 89.8L208.2 86.7L201.7 84.8L196.7 80.3L196.0 78.2L194.3 78.2L188.8 73.4L190.1 69.6L187.7 66.0L189.1 63.4L184.6 54.1L184.9 52.3L189.1 49.4L191.8 44.7L195.7 43.4L196.7 35.8L194.7 28.1L199.9 23.6L204.6 22.2L208.6 22.6Z"/>
-        <path class="d-gu" data-gu="도봉" d="M244.1 20.1L245.1 22.5L242.5 39.1L246.9 53.2L248.4 63.5L247.6 69.0L243.6 64.7L236.4 79.0L232.6 73.2L230.5 72.0L229.0 68.0L222.1 61.9L212.7 58.7L214.7 41.6L217.1 38.2L211.6 28.3L208.9 27.8L209.1 12.0L211.6 8.3L213.7 8.3L215.0 5.3L217.8 5.0L222.5 7.0L225.1 5.9L228.8 15.1L231.6 14.7L236.6 11.4L239.8 14.5L242.6 12.8L244.1 20.1Z"/>
-        <path class="d-gu" data-gu="노원" d="M290.1 90.0L282.1 93.9L273.5 90.6L261.4 95.5L253.5 96.8L236.4 79.0L243.6 64.7L247.6 69.0L248.4 63.5L246.9 53.2L242.5 39.1L245.1 22.5L244.1 20.1L247.4 17.8L253.1 18.3L256.1 17.2L259.7 12.4L270.1 10.3L273.8 16.7L281.1 17.9L282.2 21.5L278.5 28.4L281.6 35.1L280.4 42.0L282.2 46.7L281.7 49.2L273.9 53.4L279.3 54.1L280.3 56.3L278.9 59.3L280.9 63.9L292.0 64.9L295.3 69.5L294.5 79.7L289.7 83.6L288.2 87.8L290.1 90.0Z"/>
-        <path class="d-gu" data-gu="은평" d="M178.0 77.9L175.9 80.1L167.8 81.9L165.5 85.2L161.6 85.8L159.3 93.3L160.6 99.3L160.1 103.7L157.4 103.7L155.6 106.9L153.5 106.9L152.0 113.4L146.2 115.8L142.2 119.6L141.5 124.2L138.0 125.5L136.7 128.8L131.2 129.8L131.5 127.2L128.5 126.7L119.4 137.4L103.1 121.5L105.5 118.5L107.3 118.5L105.8 121.4L107.3 124.0L115.5 124.0L117.9 122.7L117.2 119.7L119.6 117.2L118.2 108.7L119.7 107.9L118.8 98.5L120.8 92.1L124.1 88.9L123.4 86.6L125.6 82.0L123.5 77.7L127.1 74.1L126.6 71.2L128.4 65.2L124.4 63.1L125.0 61.9L129.6 64.8L135.8 63.9L142.2 59.3L146.9 58.6L149.0 57.2L151.8 52.2L157.6 49.8L160.9 54.0L163.5 53.7L166.2 60.1L168.3 61.0L170.0 66.1L171.9 66.5L175.6 71.2L175.5 73.4L178.0 77.9Z"/>
-        <path class="d-gu" data-gu="서대문" d="M160.1 103.7L162.8 107.1L162.1 111.6L163.2 113.5L165.8 113.8L165.1 117.1L166.8 122.5L165.4 128.1L167.9 130.5L162.8 134.3L176.2 152.1L167.1 157.7L165.7 156.9L152.3 157.9L148.9 159.4L140.3 155.4L141.6 150.7L139.5 148.6L134.6 147.1L119.3 137.9L128.5 126.7L131.5 127.2L131.2 129.8L136.7 128.8L138.0 125.5L141.5 124.2L142.2 119.6L146.2 115.8L152.0 113.4L153.5 106.9L155.6 106.9L157.4 103.7L160.1 103.7Z"/>
-        <path class="d-gu" data-gu="마포" d="M120.6 136.4L119.3 137.9L122.0 140.1L134.6 147.1L139.5 148.6L141.6 150.7L140.3 155.4L148.9 159.4L152.3 157.9L165.7 156.9L167.1 157.7L169.4 155.4L170.8 158.0L169.6 159.1L170.2 163.2L171.5 165.1L166.9 169.5L165.8 173.4L160.9 179.2L155.7 180.6L154.4 186.5L147.0 179.3L123.2 173.2L118.6 170.9L82.4 142.5L82.7 137.7L87.5 136.6L89.2 137.8L91.2 135.8L97.8 133.5L98.5 128.7L103.1 121.5L119.4 137.4L120.6 136.4Z"/>
-        <path class="d-gu" data-gu="양천" d="M52.9 174.6L56.8 173.3L57.8 169.6L59.8 173.5L62.1 173.4L63.2 179.0L68.2 189.5L87.9 186.1L87.7 174.3L86.4 170.5L88.1 163.3L96.3 168.0L101.9 167.0L105.6 171.5L107.4 171.7L110.9 182.5L109.7 185.5L108.4 185.1L107.1 187.3L101.7 190.9L100.0 202.4L94.8 211.8L87.2 212.0L86.6 210.5L84.6 210.5L83.0 207.0L80.8 207.8L78.6 206.4L72.2 209.0L71.8 211.5L67.8 211.7L68.3 213.3L64.8 214.9L58.7 208.8L55.1 208.8L53.8 200.4L55.7 196.7L55.5 193.4L58.2 189.3L57.2 186.3L55.8 186.0L52.6 180.8L52.9 174.6Z"/>
-        <path class="d-gu" data-gu="강서" d="M82.7 138.7L83.2 144.0L89.8 148.0L109.4 164.6L105.7 168.6L106.4 171.5L105.6 171.5L101.9 167.0L96.3 168.0L88.1 163.3L86.4 170.5L87.7 174.3L87.9 186.1L68.2 189.5L63.2 179.0L62.1 173.4L59.8 173.5L57.8 169.6L56.8 173.3L52.9 174.6L46.6 174.6L43.0 173.6L42.2 172.0L37.1 172.3L34.2 174.8L33.4 177.6L30.0 179.7L29.1 175.9L30.0 173.8L27.5 173.4L27.5 171.2L24.9 170.6L23.2 168.6L17.5 168.7L13.8 165.9L10.2 166.1L5.0 158.8L8.1 158.7L14.9 152.1L13.1 146.4L18.0 145.6L19.8 143.4L20.0 139.7L25.7 135.7L28.8 135.9L29.1 129.9L30.9 129.8L33.4 124.4L35.0 123.6L31.9 113.6L35.9 107.1L38.9 108.1L51.4 121.7L77.0 137.7L82.7 138.7Z"/>
-        <path class="d-gu" data-gu="구로" d="M55.1 208.8L58.7 208.8L64.8 214.9L68.3 213.3L67.8 211.7L71.8 211.5L72.2 209.0L78.6 206.4L80.8 207.8L83.0 207.0L84.6 210.5L86.6 210.5L87.2 212.0L92.1 212.4L94.8 211.8L100.8 199.8L110.0 205.3L112.9 209.6L112.7 221.0L115.1 229.1L118.4 232.7L120.7 233.4L117.1 239.7L108.9 239.0L101.8 232.3L100.2 231.7L96.9 232.9L98.9 230.2L97.9 229.1L95.3 229.8L95.3 228.0L91.0 224.1L85.6 228.3L82.6 232.4L80.4 233.1L77.8 236.9L73.7 236.4L72.4 244.7L67.3 243.2L64.0 243.6L60.9 241.2L58.8 242.6L52.8 243.1L50.8 240.7L50.5 234.2L54.0 230.4L53.4 228.1L46.4 224.6L45.0 221.6L45.3 219.6L47.4 220.1L50.0 218.8L52.4 215.3L53.3 209.3L55.1 208.8Z"/>
-        <path class="d-gu" data-gu="금천" d="M117.6 238.3L118.6 239.3L126.1 237.6L125.9 240.5L128.0 241.8L127.0 245.3L124.9 246.4L127.7 252.8L129.5 254.2L128.8 255.5L130.3 262.1L136.8 263.2L137.4 265.6L142.0 270.1L137.6 273.9L134.6 279.5L133.0 280.9L130.0 280.8L125.3 287.4L120.3 287.0L120.3 285.1L116.9 281.6L116.5 275.9L114.3 274.8L114.7 272.1L113.0 267.5L109.2 267.4L108.8 264.8L106.5 263.5L106.4 260.3L108.5 257.1L101.2 246.2L95.8 233.7L100.2 231.7L108.9 239.0L113.7 240.2L117.1 239.7L117.6 238.3Z"/>
-        <path class="d-gu" data-gu="영등포" d="M109.4 164.6L123.2 173.2L147.0 179.3L157.1 189.0L160.2 196.4L145.1 201.0L139.8 200.5L140.7 203.8L139.2 204.2L134.5 219.9L128.5 221.3L120.7 233.4L118.4 232.7L115.1 229.1L112.7 221.0L112.9 209.6L110.0 205.3L100.8 199.8L101.7 190.9L107.1 187.3L108.4 185.1L109.7 185.5L110.9 182.5L110.7 179.7L105.7 168.6L109.4 164.6Z"/>
-        <path class="d-gu" data-gu="동작" d="M185.0 204.7L185.2 213.3L189.2 217.5L187.3 221.3L186.2 242.1L177.0 243.5L169.3 234.9L170.1 231.0L169.2 224.5L163.1 227.0L157.4 223.8L152.8 225.8L148.4 225.8L141.2 222.8L138.3 228.1L132.3 228.7L129.1 231.0L120.7 233.4L128.5 221.3L134.5 219.9L139.2 204.2L140.7 203.8L139.8 200.5L145.1 201.0L160.2 196.4L166.0 201.4L172.0 204.0L185.0 204.7Z"/>
-        <path class="d-gu" data-gu="관악" d="M186.2 242.1L187.0 246.3L191.7 253.9L191.2 259.3L192.1 261.7L187.2 263.2L185.6 267.1L181.8 269.8L179.9 272.8L171.9 274.9L170.8 279.7L153.4 283.4L151.0 285.1L150.2 280.5L144.0 274.8L143.9 272.2L137.4 265.6L136.8 263.2L130.3 262.1L128.8 255.5L129.5 254.2L127.7 252.8L124.9 246.4L127.0 245.3L128.0 241.8L125.9 240.5L126.1 237.6L118.6 239.3L117.6 238.3L120.7 233.4L129.1 231.0L132.3 228.7L138.3 228.1L141.2 222.8L148.4 225.8L152.8 225.8L157.4 223.8L163.1 227.0L169.2 224.5L170.1 231.0L169.3 234.9L177.0 243.5L186.2 242.1Z"/>
-        <path class="d-gu" data-gu="서초" d="M211.6 188.1L215.9 193.4L218.8 204.0L230.2 233.8L236.2 232.7L239.3 241.5L246.7 250.5L253.2 250.3L254.0 246.2L259.6 245.1L260.4 243.7L262.4 244.1L263.5 246.2L267.0 244.1L272.2 243.4L272.3 246.1L275.5 250.9L281.1 255.9L282.2 258.2L280.8 261.0L281.2 263.4L275.6 271.1L275.6 274.7L272.0 276.6L270.5 279.6L264.2 278.3L261.6 278.9L261.9 280.8L264.0 282.1L261.5 285.1L261.3 290.4L256.6 292.4L250.1 291.2L245.3 292.9L241.4 290.5L240.5 287.7L235.0 282.4L231.7 281.7L231.3 279.6L233.6 275.8L231.9 268.6L232.4 263.3L229.8 258.2L230.7 255.7L227.8 253.6L223.5 261.3L215.2 264.6L210.9 264.6L206.1 257.0L204.5 252.1L198.5 252.6L199.0 257.4L196.0 258.2L192.1 261.7L191.2 259.3L191.7 253.9L187.0 246.3L186.2 242.1L187.3 221.3L189.2 217.5L185.2 213.3L185.0 204.7L187.0 203.3L192.8 204.1L200.0 199.9L206.7 194.7L211.6 188.1Z"/>
-        <path class="d-gu" data-gu="강남" d="M249.0 186.8L257.7 191.0L257.3 195.4L260.0 212.2L263.9 216.0L282.6 221.9L287.2 224.3L292.9 229.6L295.6 234.9L295.1 236.0L304.0 252.1L304.0 254.2L299.9 257.4L299.3 261.2L295.4 258.1L290.6 257.0L288.2 260.1L283.8 261.0L281.1 255.9L275.5 250.9L272.3 246.1L272.2 243.4L267.0 244.1L263.5 246.2L262.4 244.1L260.4 243.7L259.6 245.1L254.0 246.2L253.2 250.3L246.7 250.5L239.3 241.5L236.2 232.7L230.2 233.8L218.8 204.0L215.9 193.4L211.6 188.1L222.4 177.8L226.6 176.5L240.1 183.2L240.9 181.4L249.0 186.8Z"/>
-        <path class="d-gu" data-gu="송파" d="M257.7 191.0L266.5 192.6L284.3 188.3L293.3 171.6L304.7 176.9L301.3 187.9L322.6 199.6L318.7 208.4L319.7 211.8L323.1 213.8L327.2 212.8L336.6 217.3L334.1 227.4L332.8 229.2L328.7 230.6L326.6 240.3L324.2 242.2L320.5 242.3L317.9 245.6L311.0 243.5L311.2 247.4L314.9 249.9L312.6 251.4L309.3 251.4L306.4 249.7L306.4 252.3L304.0 254.2L302.5 248.8L295.1 236.0L295.6 234.9L290.1 226.6L282.6 221.9L263.9 216.0L260.0 212.2L257.3 195.4L257.7 191.0Z"/>
-        <path class="d-gu" data-gu="강동" d="M296.2 153.8L299.3 154.2L303.9 149.7L329.6 139.7L339.4 133.6L347.2 133.5L349.7 132.3L348.3 136.0L353.9 153.2L353.4 161.7L354.9 163.0L355.0 169.6L351.4 168.3L348.5 169.8L340.7 170.8L338.2 170.0L330.1 181.6L329.9 186.6L325.2 194.2L323.6 194.3L322.6 199.6L301.3 187.9L304.7 176.9L293.3 171.6L296.9 161.2L296.2 153.8Z"/>
-      </g>
-      <path class="d-river" d="M14.9 152.1L15.0 149.8L13.1 146.5L18.0 145.5L19.8 143.3L20.1 139.7L25.7 135.7L28.8 135.9L29.2 129.9L33.4 124.4L35.0 123.6L33.7 121.3L32.3 116.4L33.0 110.8L34.9 107.7L35.9 107.0L39.0 108.1L47.8 117.9L51.4 121.7L56.8 124.2L76.9 137.7L82.6 138.8L82.4 142.5L83.2 144.1L89.8 148.0L99.5 156.4L109.5 164.5L118.6 171.0L123.2 173.2L142.4 178.6L147.0 179.2L154.5 186.5L157.1 188.9L158.1 192.6L160.2 196.4L162.7 199.0L166.0 201.4L172.0 204.0L185.0 204.7L187.0 203.3L191.1 203.1L192.8 204.1L200.0 199.9L204.7 196.7L206.8 194.7L208.4 191.3L211.6 188.2L219.1 180.5L222.5 177.8L226.7 176.5L240.1 183.2L240.9 181.4L242.7 183.2L249.0 186.8L257.7 191.0L262.6 192.5L266.6 192.6L272.2 191.8L278.9 189.2L284.3 188.4L287.6 181.6L293.3 171.6L295.4 167.3L296.9 161.3L296.9 155.7L296.3 153.9L299.3 154.2L301.5 151.3L303.9 149.8L313.6 145.3L324.8 141.9L329.6 139.7L339.4 133.6" aria-hidden="true"/>
-      <g id="dMapLabels">
-        <g class="d-mk" data-gu="종로" transform="translate(184 112)"><text class="d-mk-name" y="-3">종로</text><rect class="d-mk-bg" x="-9.5" y="0.5" width="19" height="15.5" rx="7.75"/><text class="d-mk-n" y="12.2"></text></g>
-        <g class="d-mk" data-gu="중" transform="translate(198 154)"><text class="d-mk-name" y="-3">중</text><rect class="d-mk-bg" x="-9.5" y="0.5" width="19" height="15.5" rx="7.75"/><text class="d-mk-n" y="12.2"></text></g>
-        <g class="d-mk" data-gu="용산" transform="translate(186 186)"><text class="d-mk-name" y="-3">용산</text><rect class="d-mk-bg" x="-9.5" y="0.5" width="19" height="15.5" rx="7.75"/><text class="d-mk-n" y="12.2"></text></g>
-        <g class="d-mk" data-gu="성동" transform="translate(230 172)"><text class="d-mk-name" y="-3">성동</text><rect class="d-mk-bg" x="-9.5" y="0.5" width="19" height="15.5" rx="7.75"/><text class="d-mk-n" y="12.2"></text></g>
-        <g class="d-mk" data-gu="광진" transform="translate(273 172)"><text class="d-mk-name" y="-3">광진</text><rect class="d-mk-bg" x="-9.5" y="0.5" width="19" height="15.5" rx="7.75"/><text class="d-mk-n" y="12.2"></text></g>
-        <g class="d-mk" data-gu="동대문" transform="translate(252 136)"><text class="d-mk-name" y="-3">동대문</text><rect class="d-mk-bg" x="-9.5" y="0.5" width="19" height="15.5" rx="7.75"/><text class="d-mk-n" y="12.2"></text></g>
-        <g class="d-mk" data-gu="중랑" transform="translate(279 114)"><text class="d-mk-name" y="-3">중랑</text><rect class="d-mk-bg" x="-9.5" y="0.5" width="19" height="15.5" rx="7.75"/><text class="d-mk-n" y="12.2"></text></g>
-        <g class="d-mk" data-gu="성북" transform="translate(218 96)"><text class="d-mk-name" y="-3">성북</text><rect class="d-mk-bg" x="-9.5" y="0.5" width="19" height="15.5" rx="7.75"/><text class="d-mk-n" y="12.2"></text></g>
-        <g class="d-mk" data-gu="강북" transform="translate(205 55)"><text class="d-mk-name" y="-3">강북</text><rect class="d-mk-bg" x="-9.5" y="0.5" width="19" height="15.5" rx="7.75"/><text class="d-mk-n" y="12.2"></text></g>
-        <g class="d-mk" data-gu="도봉" transform="translate(228 39)"><text class="d-mk-name" y="-3">도봉</text><rect class="d-mk-bg" x="-9.5" y="0.5" width="19" height="15.5" rx="7.75"/><text class="d-mk-n" y="12.2"></text></g>
-        <g class="d-mk" data-gu="노원" transform="translate(270 55)"><text class="d-mk-name" y="-3">노원</text><rect class="d-mk-bg" x="-9.5" y="0.5" width="19" height="15.5" rx="7.75"/><text class="d-mk-n" y="12.2"></text></g>
-        <g class="d-mk" data-gu="은평" transform="translate(140 86)"><text class="d-mk-name" y="-3">은평</text><rect class="d-mk-bg" x="-9.5" y="0.5" width="19" height="15.5" rx="7.75"/><text class="d-mk-n" y="12.2"></text></g>
-        <g class="d-mk" data-gu="서대문" transform="translate(148 131)"><text class="d-mk-name" y="-3">서대문</text><rect class="d-mk-bg" x="-9.5" y="0.5" width="19" height="15.5" rx="7.75"/><text class="d-mk-n" y="12.2"></text></g>
-        <g class="d-mk" data-gu="마포" transform="translate(112 160)"><text class="d-mk-name" y="-3">마포</text><rect class="d-mk-bg" x="-9.5" y="0.5" width="19" height="15.5" rx="7.75"/><text class="d-mk-n" y="12.2"></text></g>
-        <g class="d-mk" data-gu="양천" transform="translate(80 190)"><text class="d-mk-name" y="-3">양천</text><rect class="d-mk-bg" x="-9.5" y="0.5" width="19" height="15.5" rx="7.75"/><text class="d-mk-n" y="12.2"></text></g>
-        <g class="d-mk" data-gu="강서" transform="translate(55 146)"><text class="d-mk-name" y="-3">강서</text><rect class="d-mk-bg" x="-9.5" y="0.5" width="19" height="15.5" rx="7.75"/><text class="d-mk-n" y="12.2"></text></g>
-        <g class="d-mk" data-gu="구로" transform="translate(82 222)"><text class="d-mk-name" y="-3">구로</text><rect class="d-mk-bg" x="-9.5" y="0.5" width="19" height="15.5" rx="7.75"/><text class="d-mk-n" y="12.2"></text></g>
-        <g class="d-mk" data-gu="금천" transform="translate(119 259)"><text class="d-mk-name" y="-3">금천</text><rect class="d-mk-bg" x="-9.5" y="0.5" width="19" height="15.5" rx="7.75"/><text class="d-mk-n" y="12.2"></text></g>
-        <g class="d-mk" data-gu="영등포" transform="translate(124 200)"><text class="d-mk-name" y="-3">영등포</text><rect class="d-mk-bg" x="-9.5" y="0.5" width="19" height="15.5" rx="7.75"/><text class="d-mk-n" y="12.2"></text></g>
-        <g class="d-mk" data-gu="동작" transform="translate(160 220)"><text class="d-mk-name" y="-3">동작</text><rect class="d-mk-bg" x="-9.5" y="0.5" width="19" height="15.5" rx="7.75"/><text class="d-mk-n" y="12.2"></text></g>
-        <g class="d-mk" data-gu="관악" transform="translate(156 255)"><text class="d-mk-name" y="-3">관악</text><rect class="d-mk-bg" x="-9.5" y="0.5" width="19" height="15.5" rx="7.75"/><text class="d-mk-n" y="12.2"></text></g>
-        <g class="d-mk" data-gu="서초" transform="translate(228 245)"><text class="d-mk-name" y="-3">서초</text><rect class="d-mk-bg" x="-9.5" y="0.5" width="19" height="15.5" rx="7.75"/><text class="d-mk-n" y="12.2"></text></g>
-        <g class="d-mk" data-gu="강남" transform="translate(252 222)"><text class="d-mk-name" y="-3">강남</text><rect class="d-mk-bg" x="-9.5" y="0.5" width="19" height="15.5" rx="7.75"/><text class="d-mk-n" y="12.2"></text></g>
-        <g class="d-mk" data-gu="송파" transform="translate(299 208)"><text class="d-mk-name" y="-3">송파</text><rect class="d-mk-bg" x="-9.5" y="0.5" width="19" height="15.5" rx="7.75"/><text class="d-mk-n" y="12.2"></text></g>
-        <g class="d-mk" data-gu="강동" transform="translate(326 162)"><text class="d-mk-name" y="-3">강동</text><rect class="d-mk-bg" x="-9.5" y="0.5" width="19" height="15.5" rx="7.75"/><text class="d-mk-n" y="12.2"></text></g>
-        <g class="d-mk d-mk-extra" data-gu="성남" transform="translate(320 276)"><text class="d-mk-name" y="-3">성남</text><rect class="d-mk-bg" x="-9.5" y="0.5" width="19" height="15.5" rx="7.75"/><text class="d-mk-n" y="12.2"></text></g>
-      </g>
-    </svg>`;
 
     // === TUMI_RANK_START ===
     // 화면(DOM)·저장소를 건드리지 않는 순수 정렬 로직. 로컬 검증 스크립트가 이 구간만 떼어 그대로 돌린다.
@@ -4922,396 +4589,45 @@
     }
     // === TUMI_RANK_END ===
 
+    // 회전 시드: 공유 링크의 r= 값이 있으면 그것, 없으면 이번 방문에서 한 번 뽑아 sessionStorage에 둔다.
+    // (한 번의 방문 안에서는 새로고침해도 같은 카드, 새 방문이면 새로 뽑힌다)
+    const ROTATE_SEED_KEY = "tumiRotationSeed_v1";
+    let rotationSeedMemory = 0;
+
+    function parseSeed(v) {
+      const n = parseInt(String(v || ""), 10);
+      return isFinite(n) && n > 0 ? n : 0;
+    }
+
+    function getRotationSeed() {
+      try {
+        const fromUrl = parseSeed(new URLSearchParams(window.location.search).get("r"));
+        if (fromUrl) {
+          sessionStorage.setItem(ROTATE_SEED_KEY, String(fromUrl));
+          return fromUrl;
+        }
+        let v = sessionStorage.getItem(ROTATE_SEED_KEY);
+        if (!v) {
+          v = String(Math.floor(Math.random() * 900000) + 100000);
+          sessionStorage.setItem(ROTATE_SEED_KEY, v);
+        }
+        const n = parseSeed(v);
+        if (n) return n;
+      } catch (e) {}
+      if (!rotationSeedMemory) rotationSeedMemory = Math.floor(Math.random() * 900000) + 100000;
+      return rotationSeedMemory;
+    }
+
+    // 1순위는 최근 2개월 카페 매물(pool: "recent").
+    // 최근 풀에서 한 건도 안 걸릴 때만 2개월이 지난 과거 시세(pool: "archive")로 후순위 추천한다.
+    function getMatchedZones() {
+      const sel = buildSelection(ZONES, state, getRotationSeed(), Date.now());
+      return { pool: sel.pool, zones: sel.top, more: sel.more };
+    }
+
     function getJaegebalUrl(z) {
       return z.jaegebalUrl || "https://jaegebal.com/";
     }
-
-    function escJsAttr(s) {
-      return escAttr(String(s == null ? "" : s).replace(/\\/g, "\\\\").replace(/'/g, "\\'"));
-    }
-
-    function zoneNameHtml(name) {
-      return String(name).replace(/\(([^)]*)\)/g, '<span class="zone-sub">($1)</span>');
-    }
-
-    function zoneCardHtml(z, budgetLabel) {
-      return `
-          <div class="zone-card" data-zone="${escAttr(z.name)}" data-budget="${escAttr(budgetLabel)}" data-gu="${escAttr(z.area)}" data-stage-group="${escAttr(stageGroupOf(z))}">
-            <div class="zone-top">
-              <div>
-                <div class="zone-area">${z.area}</div>
-                <h2 class="zone-name">${zoneNameHtml(z.name)}</h2>
-              </div>
-              <span class="zone-stage">${z.stage}</span>
-            </div>
-            <p class="zone-point">${z.point}</p>
-            <div class="zone-actions">
-              <a href="tel:${z.phone}" class="zone-call-btn" onclick="trackEvent('cta_call', { budget: '${escJsAttr(budgetLabel)}', zones: '${escJsAttr(z.name)}', phone: '${escJsAttr(z.phone)}' })">
-                📞 ${z.phoneLabel}
-              </a>
-              <a href="${getJaegebalUrl(z)}" target="_blank" rel="noopener" class="zone-map-btn" onclick="trackEvent('map_click', { zones: '${escJsAttr(z.name)}' })">
-                📍 입지 보기
-              </a>
-              ${articleBtnHtml(z.name, budgetLabel)}
-            </div>
-          </div>
-        `;
-    }
-
-    function buildListHtml(list, budgetLabel) {
-      if (!list.length) {
-        return `<div class="more-zones-box empty-note">
-          <strong>조건에 맞는 구역이 없어요</strong>
-          선택한 구·단계에 맞는 구역이 없습니다. 다른 구나 단계를 눌러 보세요.
-        </div>`;
-      }
-      const head = list.slice(0, MATCH_LIMIT);
-      const rest = list.slice(MATCH_LIMIT);
-      let html = head.map(function (z) { return zoneCardHtml(z, budgetLabel); }).join("");
-      if (rest.length) {
-        html += `
-        <div class="more-toggle-wrap">
-          <button class="btn-more-zones" id="moreZoneToggle" onclick="toggleMoreZones('${escJsAttr(budgetLabel)}')">조건 맞는 다른 구역 ${rest.length}곳 더 보기 ⌄</button>
-        </div>
-        <div id="moreZoneList" class="more-list-wrap hidden">
-          ${rest.map(function (z) { return zoneCardHtml(z, budgetLabel); }).join("")}
-        </div>`;
-      }
-      return html;
-    }
-
-    function syncMapUI() {
-      const mapEl = document.getElementById("dMap");
-      if (!mapEl) return;
-      const mapAreas = document.getElementById("dMapAreas");
-      Array.prototype.forEach.call(mapEl.querySelectorAll(".d-gu"), function (p) {
-        const g = p.getAttribute("data-gu");
-        const n = guInfo.by[g] || 0;
-        const cr = guInfo.cross[g] || 0;
-        const clickable = n > 0 || cr > 0;
-        p.classList.toggle("is-on", n > 0);
-        p.classList.toggle("is-cross", n === 0 && cr > 0);
-        p.classList.toggle("is-off", !clickable);
-        p.classList.toggle("is-selected", state.gu === g);
-        if (clickable) {
-          p.setAttribute("role", "button");
-          p.setAttribute("tabindex", "0");
-          p.setAttribute("aria-pressed", state.gu === g ? "true" : "false");
-          p.removeAttribute("aria-disabled");
-          if (n > 0) p.setAttribute("aria-label", g + "구 " + n + "곳" + (state.gu === g ? " 선택됨" : " 보기"));
-          else p.setAttribute("aria-label", g + "구 · " + g + " 공통 구역 " + cr + "곳 보기");
-        } else {
-          p.removeAttribute("role");
-          p.removeAttribute("tabindex");
-          p.removeAttribute("aria-pressed");
-          p.setAttribute("aria-disabled", "true");
-          p.setAttribute("aria-label", g + "구 0곳");
-        }
-        if (state.gu === g && mapAreas && p.parentNode === mapAreas) mapAreas.appendChild(p); /* 선택 구를 맨 위에 그려 강조 */
-      });
-      Array.prototype.forEach.call(mapEl.querySelectorAll(".d-mk"), function (m) {
-        const g = m.getAttribute("data-gu");
-        const n = guInfo.by[g] || 0;
-        const cr = guInfo.cross[g] || 0;
-        const clickable = n > 0 || cr > 0;
-        m.classList.toggle("is-on", n > 0);
-        m.classList.toggle("is-soft", n === 0 && cr > 0);
-        m.classList.toggle("is-selected", state.gu === g);
-        const numEl = m.querySelector(".d-mk-n");
-        if (numEl) numEl.textContent = n > 0 ? String(n) : "";
-        if (clickable) {
-          m.setAttribute("role", "button");
-          m.setAttribute("tabindex", "0");
-          m.setAttribute("aria-pressed", state.gu === g ? "true" : "false");
-          if (g === "성남") m.setAttribute("aria-label", "성남 수정구 " + n + "곳" + (state.gu === g ? " 선택됨" : " 보기"));
-          else if (n > 0) m.setAttribute("aria-label", g + "구 " + n + "곳" + (state.gu === g ? " 선택됨" : " 보기"));
-          else m.setAttribute("aria-label", g + "구 · " + g + " 공통 구역 " + cr + "곳 보기");
-        } else {
-          m.removeAttribute("role");
-          m.removeAttribute("tabindex");
-          m.removeAttribute("aria-pressed");
-          m.setAttribute("aria-label", g + " 0곳");
-        }
-      });
-    }
-
-    function maybeScrollToList() {
-      const listEl = document.getElementById("dList");
-      if (!listEl) return;
-      const r = listEl.getBoundingClientRect();
-      const vh = window.innerHeight || document.documentElement.clientHeight || 844;
-      if (r.top > vh - 200 || r.top < 0) {
-        let y = window.pageYOffset + r.top - (vh - 200);
-        if (y < 0) y = 0;
-        try { window.scrollTo({ top: y, behavior: "smooth" }); } catch (err) { window.scrollTo(0, y); }
-      }
-    }
-
-    // 1화면 — 3d3f698 첫 화면(예산 금액대 버튼 선택) HTML/CSS 그대로 복원 (STEP 표시만 '1초 진단'으로 정리)
-    function renderScreen1() {
-      mainEl.innerHTML = `
-        <div class="eyebrow">1초 진단</div>
-        <h1 class="step-title">현재 투입 가능한<br/>초기투자금은 얼마인가요?</h1>
-        <p class="step-desc">투미카페 실제 매물 금액대 기준으로 딱 맞는 구역을 추려드려요.</p>
-        <div class="grid-2 d-budget-grid" id="dBudgetGrid" role="group" aria-label="예산 선택(7개 금액대)">
-          ${BUDGET_OPTIONS.map(function (o) {
-            const on = state.budget === o.id;
-            return `<button type="button" class="opt-btn d-opt${on ? " selected" : ""}" data-budget="${o.id}" aria-pressed="${on ? "true" : "false"}">
-              <span class="opt-title">${escAttr(o.label)}</span>
-            </button>`;
-          }).join("")}
-        </div>
-        ${sellLinkHtml()}
-      `;
-    }
-
-    function render() {
-      if (state.screen === 1) { renderScreen1(); return; }
-      renderResult();
-    }
-
-    function renderResult() {
-      const budgetOpt = BUDGET_OPTIONS.find(function (o) { return o.id === state.budget; }) || BUDGET_OPTIONS[2];
-      const budgetLabel = budgetOpt.label;
-      const pool = getPoolZones(state.budget);
-      poolName = pool.pool;
-      poolZones = pool.zones;
-      guInfo = computeGuInfo(poolZones);
-      if (state.gu !== "all" && !(guInfo.by[state.gu] > 0 || guInfo.cross[state.gu] > 0)) state.gu = "all";
-
-      const scope = poolZones.filter(function (z) { return zoneInGu(z, state.gu); });
-      const stageCounts = { all: scope.length, "초기": 0, "중기": 0, "후기": 0 };
-      scope.forEach(function (z) { const g = stageGroupOf(z); stageCounts[g] = (stageCounts[g] || 0) + 1; });
-      if (state.stage !== "all" && !stageCounts[state.stage]) state.stage = "all";
-
-      const ranked = poolName === "none" ? [] : rankZones(ZONES, { pool: poolName, budget: state.budget, house: null, speed: null }, Date.now());
-      const list = ranked.filter(function (z) { return zoneInGu(z, state.gu) && (state.stage === "all" || stageGroupOf(z) === state.stage); });
-      lastList = list;
-      const ctaList = list.length ? list : scope;
-      const ctaZones = ctaList.slice(0, 5).map(function (z) { return z.name; }).join(", ");
-      const guLabel = state.gu === "all" ? "전체 지역" : (state.gu === "성남" ? "성남 수정구" : state.gu + "구");
-      const stageLabel = state.stage === "all" ? "전체 단계" : state.stage;
-      const isArchive = poolName === "archive";
-
-      const chipsHtml = ["all"].concat(STAGE_GROUPS).map(function (k) {
-        const label = k === "all" ? "전체" : k;
-        const n = stageCounts[k] || 0;
-        const on = state.stage === k;
-        const dis = k !== "all" && n === 0;
-        return `<button type="button" class="d-chip${on ? " is-active" : ""}" data-stage="${k}" aria-pressed="${on ? "true" : "false"}"${dis ? " disabled" : ""}>${label} <span class="d-chip-n" data-stage-count="${k}">${n}</span>${k === "all" ? "곳" : ""}</button>`;
-      }).join("");
-
-      const budgetHtml = BUDGET_OPTIONS.map(function (o) {
-        const on = state.budget === o.id;
-        return `<button type="button" class="d-budget${on ? " is-active" : ""}" data-budget="${o.id}" aria-pressed="${on ? "true" : "false"}">${escAttr(o.label)}</button>`;
-      }).join("");
-
-      mainEl.innerHTML = `
-        <button type="button" class="d-back" id="dBackToBudget" aria-label="예산 다시 고르기 — 1화면으로 돌아가기">← 예산 다시 고르기</button>
-        <div class="d-eyebrow">1초 진단</div>
-        <h1 class="d-title">내 예산에 맞는 서울 재개발 구역</h1>
-
-        <div class="d-budget-row" id="dBudgetRow" role="group" aria-label="예산 선택">
-          ${budgetHtml}
-        </div>
-
-        <div class="d-mapbox">
-          <div class="d-map" id="dMap">
-${MAP_SVG}
-          </div>
-        </div>
-        <p class="d-map-note">숫자는 구역 수예요 · 지도의 구를 누르면 아래 목록이 걸러집니다</p>
-
-        <div class="d-chips" id="dChips" role="group" aria-label="사업단계 필터">
-          ${chipsHtml}
-        </div>
-
-        <div class="d-stage-guide" id="dStageGuide" aria-label="단계별 범위 안내">
-          ${STAGE_GUIDE.map(function (g) {
-            const on = state.stage === g.key;
-            return `<p class="sg-row${on ? " is-active" : ""}" data-sg="${g.key}"><b>${g.key}</b> ${g.range}</p>`;
-          }).join("")}
-        </div>
-
-        ${isArchive ? `
-        <div class="more-zones-box">
-          <strong>🗂 최근 2개월 새 매물이 없는 금액대예요</strong>
-          카페에 최근 두 달간 새로 올라온 매물이 없어, 그동안 쌓아둔 과거 시세 기록에서 골랐습니다. 표시된 금액은 마지막 매물 기준이니 지금 시세는 전화로 확인해 주세요.
-        </div>
-        ` : ""}
-
-        <div id="dList">
-          ${buildListHtml(list, budgetLabel)}
-        </div>
-
-        <div class="cta-stack">
-          <a href="tel:02-2294-7777" class="btn-primary" onclick="trackEvent('cta_call', { budget: '${escJsAttr(budgetLabel)}', zones: '${escJsAttr(ctaZones)}' })">
-            📞 02-2294-7777 투미 대표전화 상담
-          </a>
-        </div>
-
-        <div id="leadBox" class="lead-box">
-          <h3>통화가 부담스러우신가요? ✍️</h3>
-          <p>연락처만 남기시면 내 조건에 맞는 <b>실제 급매 리스트</b>를 문자로 보내드려요.</p>
-          <input type="text" id="leadName" class="input" placeholder="성함 (예: 홍길동)" />
-          <input type="tel" id="leadPhone" class="input" placeholder="연락처 (예: 010-1234-5678)" />
-          <button class="btn-dark" onclick="submitLead('${escJsAttr(budgetLabel)}', '${escJsAttr(guLabel)}', '${escJsAttr(stageLabel)}', '${escJsAttr(ctaZones)}')">
-            내 조건 맞춤 급매 리스트 받기
-          </button>
-        </div>
-
-        <a class="btn-kakao" href="https://pf.kakao.com/_XWxjbs" target="_blank" rel="noopener" onclick="trackEvent('cta_kakao', { place: 'result_bottom', page: 'buyer', budget: '${escJsAttr(budgetLabel)}' })">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3.2c-5.1 0-9.2 3.2-9.2 7.1 0 2.5 1.7 4.6 4.2 6l-1 3.2c-.1.4.3.7.6.5l3.8-2.4c.5.1 1 .1 1.6.1 5.1 0 9.2-3.2 9.2-7.1S17.1 3.2 12 3.2z"/></svg>
-          <span>투미 카톡 채널 추가 (급매소식받기)</span>
-        </a>
-
-        <div class="share-wrap">
-          <button class="btn-share" onclick="shareResult()">📤 내 진단 결과 공유하기</button>
-          <div class="share-hint">카톡으로 보내면 친구도 같은 예산의 추천 결과를 바로 볼 수 있어요.</div>
-        </div>
-
-        <div class="cta-exit">
-          <button class="btn-ghost" onclick="resetFilters()">↺ 조건 처음으로</button>
-        </div>
-
-        <div id="leadDone" class="lead-done hidden"></div>
-
-        ${sellLinkHtml()}
-
-        <div class="tumi-intro">
-          <p class="ti-title">서울 전지역 재개발·재건축 전문 투자 컨설팅 No.1</p>
-          <p>김제경 소장(건국대 도시·지역계획학 박사)의 철저한 입주권 분석</p>
-          <p>구역별 전속 담당자의 맞춤 컨설팅</p>
-          <p class="ti-tel ti-tel-main"><a href="tel:0222947777">📞 매물·투자상담 문의 → 02-2294-7777</a></p>
-          <p class="ti-tel"><a href="tel:01065234474">📞 김제경 소장 유료상담 문의 → 010-6523-4474</a></p>
-        </div>
-
-        <div class="footer-note">
-          투미재개발부동산중개법인(주)<br/>
-          본 진단 결과는 참고용이며, 개별 매물의 권리관계는 반드시 전문가 확인이 필요합니다.
-        </div>
-      `;
-      syncMapUI();
-    }
-
-    function pickGu(g, fromMap) {
-      if (!g) return;
-      const n = guInfo.by[g] || 0, cr = guInfo.cross[g] || 0;
-      if (g !== "all" && !(n > 0 || cr > 0)) return;
-      state.gu = (state.gu === g) ? "all" : g;
-      trackEvent("select_gu", { value: state.gu === "all" ? "전체" : state.gu, source: fromMap ? "map" : "chip", budget: state.budget });
-      render();
-      if (fromMap) maybeScrollToList();
-    }
-
-    // 주소창의 b 파라미터를 현재 예산·화면에 맞춘다(utm 등 다른 파라미터는 유지).
-    function syncUrlBudget() {
-      try {
-        const u = new URL(window.location.href);
-        DIAG_PARAM_KEYS.forEach(function (k) { u.searchParams.delete(k); });
-        if (state.screen === 2 && state.budget) u.searchParams.set("b", state.budget);
-        const qs = u.searchParams.toString();
-        history.replaceState(null, "", u.pathname + (qs ? "?" + qs : "") + u.hash);
-      } catch (e) {}
-    }
-
-    // 2화면 → 1화면 복귀 (← 예산 다시 고르기 · 로고 클릭)
-    function goBudgetScreen() {
-      const from = state.screen;
-      state.screen = 1;
-      state.gu = "all";
-      state.stage = "all";
-      syncUrlBudget();
-      if (from === 2) trackEvent("budget_reselect", { budget: state.budget || "" });
-      render();
-      window.scrollTo(0, 0);
-    }
-
-    function onMainClick(e) {
-      const target = e.target;
-      if (!target || !target.closest) return;
-      if (target.closest(".d-back")) {
-        goBudgetScreen();
-        return;
-      }
-      const bBtn = target.closest(".d-budget, .d-opt");
-      if (bBtn) {
-        const id = bBtn.getAttribute("data-budget");
-        if (!id) {
-          return;
-        }
-        if (state.screen === 1) {
-          // 1화면: 금액대 클릭 → 즉시 2화면(결과) 전환
-          state.budget = id;
-          state.gu = "all";
-          state.stage = "all";
-          state.screen = 2;
-          syncUrlBudget();
-          const opt = BUDGET_OPTIONS.find(function (o) { return o.id === id; });
-          trackEvent("select_budget", { value: id, label: opt ? opt.label : id, screen: "screen1" });
-          render();
-          trackResultView();
-          window.scrollTo(0, 0);
-          return;
-        }
-        if (id === state.budget) return;
-        state.budget = id;
-        state.stage = "all";
-        syncUrlBudget();
-        const opt = BUDGET_OPTIONS.find(function (o) { return o.id === id; });
-        trackEvent("select_budget", { value: id, label: opt ? opt.label : id });
-        render();
-        trackResultView();
-        return;
-      }
-      const chip = target.closest(".d-chip");
-      if (chip) {
-        if (chip.disabled) return;
-        const s = chip.getAttribute("data-stage") || "all";
-        state.stage = (s === state.stage) ? "all" : s;
-        trackEvent("select_stage", { value: state.stage, budget: state.budget, gu: state.gu });
-        render();
-        return;
-      }
-      const gEl = target.closest(".d-gu, .d-mk");
-      if (gEl) {
-        pickGu(gEl.getAttribute("data-gu"), true);
-      }
-    }
-
-    function onMainKeydown(e) {
-      if (e.key !== "Enter" && e.key !== " " && e.key !== "Spacebar") return;
-      const target = e.target;
-      if (!target || !target.closest) return;
-      const gEl = target.closest(".d-gu, .d-mk");
-      if (!gEl) return;
-      e.preventDefault();
-      pickGu(gEl.getAttribute("data-gu"), true);
-    }
-
-    function trackResultView() {
-      const opt = BUDGET_OPTIONS.find(function (o) { return o.id === state.budget; });
-      const guLabel = state.gu === "all" ? "전체 지역" : (state.gu === "성남" ? "성남 수정구" : state.gu + "구");
-      const stageLabel = state.stage === "all" ? "전체 단계" : state.stage;
-      trackEvent("result_view", {
-        budget: opt ? opt.label : state.budget,
-        house: guLabel,
-        speed: stageLabel,
-        pool: poolName,
-        zones: lastList.slice(0, 5).map(function (z) { return z.name; })
-      });
-    }
-
-    window.toggleMoreZones = function(budgetLabel) {
-      const list = document.getElementById("moreZoneList");
-      const btn = document.getElementById("moreZoneToggle");
-      if (!list || !btn) return;
-      const open = list.classList.toggle("hidden") === false;
-      const total = list.querySelectorAll(".zone-card").length;
-      btn.innerHTML = open ? `조건 맞는 다른 구역 접기 ⌃` : `조건 맞는 다른 구역 ${total}곳 더 보기 ⌄`;
-      trackEvent(open ? "more_zones_open" : "more_zones_close", { budget: budgetLabel, count: total });
-      if (!open) window.scrollTo({ top: Math.max(0, btn.getBoundingClientRect().top + window.scrollY - 80), behavior: "smooth" });
-    };
 
     // ==========================================
     // [결과 공유] URL 파라미터 · 공유 버튼 (예산 1개만 — 예전 b·h·s 링크도 b만 읽는다)
@@ -5326,11 +4642,11 @@ ${MAP_SVG}
     }
 
     function getShareZoneNames() {
-      return lastList.slice(0, 5).map(function (z) { return shortZoneName(z.name); });
+      return getMatchedZones().zones.map(z => shortZoneName(z.name));
     }
 
     function buildShareText() {
-      const budgetLabel = (BUDGET_OPTIONS.find(function (o) { return o.id === state.budget; }) || {}).label || "";
+      const budgetLabel = (BUDGET_OPTIONS.find(o => o.id === state.budget) || {}).label || "";
       const zones = getShareZoneNames().join(", ");
       return `내 예산(${budgetLabel}) 서울 재개발 추천 구역: ${zones}`;
     }
@@ -5338,11 +4654,12 @@ ${MAP_SVG}
     function buildShareUrl() {
       const url = new URL(window.location.href);
       const q = new URLSearchParams();
-      ["utm_source", "utm_medium", "utm_campaign", "src"].forEach(function (k) {
+      ["utm_source", "utm_medium", "utm_campaign", "src"].forEach(k => {
         const v = url.searchParams.get(k);
         if (v) q.set(k, v);
       });
       q.set("b", state.budget);
+      q.set("r", String(getRotationSeed()));
       return url.origin + url.pathname + "?" + q.toString();
     }
 
@@ -5413,6 +4730,230 @@ ${MAP_SVG}
         : "복사가 안 됐어요. 주소창의 링크를 복사해 주세요");
     };
 
+    // 구역 카드 1장 — 상위 5곳과 '더 보기' 6~10위가 같은 마크업을 쓴다
+    // 괄호 부가설명은 중간에서 줄바꿈되지 않게 한 덩어리로 묶는다(예: "상수·당인 신통기획 (당인동15-22)")
+    function zoneNameHtml(name) {
+      return String(name).replace(/\(([^)]*)\)/g, '<span class="zone-sub">($1)</span>');
+    }
+
+    function zoneCardHtml(z, budgetLabel) {
+      return `
+          <div class="zone-card" data-zone="${escAttr(z.name)}" data-budget="${escAttr(budgetLabel)}">
+            <div class="zone-top">
+              <div>
+                <div class="zone-area">${z.area}</div>
+                <h2 class="zone-name">${zoneNameHtml(z.name)}</h2>
+              </div>
+              <span class="zone-stage">${z.stage}</span>
+            </div>
+            <p class="zone-point">${z.point}</p>
+            <div class="zone-actions">
+              <a href="tel:${z.phone}" class="zone-call-btn" onclick="trackEvent('cta_call', { budget: '${budgetLabel}', zones: '${z.name}', phone: '${z.phone}' })">
+                📞 ${z.phoneLabel}
+              </a>
+              <a href="${getJaegebalUrl(z)}" target="_blank" rel="noopener" class="zone-map-btn" onclick="trackEvent('map_click', { zones: '${z.name}' })">
+                📍 입지 보기
+              </a>
+              ${articleBtnHtml(z.name, budgetLabel)}
+            </div>
+          </div>
+        `;
+    }
+
+    window.toggleMoreZones = function(budgetLabel) {
+      const list = document.getElementById("moreZoneList");
+      const btn = document.getElementById("moreZoneToggle");
+      if (!list || !btn) return;
+      const open = list.classList.toggle("hidden") === false;
+      const total = list.querySelectorAll(".zone-card").length;
+      btn.innerHTML = open ? `조건 맞는 다른 구역 접기 ⌃` : `조건 맞는 다른 구역 ${total}곳 더 보기 ⌄`;
+      trackEvent(open ? "more_zones_open" : "more_zones_close", { budget: budgetLabel, count: total });
+      if (!open) window.scrollTo({ top: Math.max(0, btn.getBoundingClientRect().top + window.scrollY - 80), behavior: "smooth" });
+    };
+
+    // 1화면 — 3d3f698 첫 화면(예산 금액대 버튼 선택) HTML/CSS 그대로 복원 (STEP 표시만 '1초 진단'으로 정리)
+    function renderScreen1() {
+      mainEl.innerHTML = `
+        <div class="eyebrow">1초 진단</div>
+        <h1 class="step-title">현재 투입 가능한<br/>초기투자금은 얼마인가요?</h1>
+        <p class="step-desc">투미카페 실제 매물 금액대 기준으로 딱 맞는 구역을 추려드려요.</p>
+        <div class="grid-2 d-budget-grid" id="dBudgetGrid" role="group" aria-label="예산 선택(7개 금액대)">
+          ${BUDGET_OPTIONS.map(function (o) {
+            const on = state.budget === o.id;
+            return `<button type="button" class="opt-btn d-opt${on ? " selected" : ""}" data-budget="${o.id}" aria-pressed="${on ? "true" : "false"}">
+              <span class="opt-title">${escAttr(o.label)}</span>
+            </button>`;
+          }).join("")}
+        </div>
+        ${sellLinkHtml()}
+      `;
+    }
+
+    function render() {
+      if (state.screen === 1) { renderScreen1(); return; }
+      renderResult();
+    }
+
+    // 결과 페이지 — 커밋 3d3f698 renderResult 그대로 복원
+    // (1화면에서 예산만 고르므로 요약 칩은 예산 1개, 주택수·속도 질문 없음 → speed:"any")
+    function renderResult() {
+      const budgetLabel = BUDGET_OPTIONS.find(o => o.id === state.budget).label;
+
+      const result = getMatchedZones();
+      const matched = result.zones;
+      const matchedNames = matched.map(m => m.name);
+      // 사업단계를 골랐는데 상위 5장에 다른 단계 구역이 섞였을 때만 안내 1줄을 띄운다
+      const offSpeedNotice = state.speed !== "any" && matched.some(z => !z.speed.includes(state.speed));
+      const isArchive = result.pool === "archive";
+
+      trackEvent("result_view", {
+        budget: budgetLabel,
+        house: "",
+        speed: "any",
+        pool: result.pool,
+        zones: matchedNames
+      });
+
+      mainEl.innerHTML = `
+        <button type="button" class="d-back" id="dBackToBudget" aria-label="예산 다시 고르기 — 1화면으로 돌아가기">← 예산 다시 고르기</button>
+        <div class="result-top">
+          <div class="eyebrow">진단 완료</div>
+          <button class="btn-restart-mini" onclick="resetQuiz()">↺ 다시 진단하기</button>
+        </div>
+        <h1 class="step-title">고객님 조건에 맞는<br/>서울 핵심 추천 구역이에요</h1>
+
+        <div class="summary-chips">
+          <span class="chip accent">${budgetLabel}</span>
+        </div>
+
+        ${isArchive ? `
+        <div class="more-zones-box">
+          <strong>🗂 최근 2개월 새 매물이 없는 금액대예요</strong>
+          카페에 최근 두 달간 새로 올라온 매물이 없어, 그동안 쌓아둔 과거 시세 기록에서 골랐습니다. 표시된 금액은 마지막 매물 기준이니 지금 시세는 전화로 확인해 주세요.
+        </div>
+        ` : ""}
+
+        ${matched.length === 0 ? `
+        <div class="more-zones-box empty-note">
+          <strong>조건에 맞는 구역을 바로 찾지 못했어요</strong>
+          선택하신 조건 그대로는 지금 추천할 구역이 없습니다. 예산이나 사업 속도 조건을 한 단계만 바꾸시면 바로 후보가 나옵니다. 아래 상담으로는 비공개 급매 리스트를 받아보실 수 있어요.
+        </div>
+        ` : ""}
+
+        ${offSpeedNotice ? `
+        <div class="more-zones-box speed-note">
+          선택하신 사업단계 구역이 적어 차순위 단계의 유망 구역도 함께 추렸습니다.
+        </div>
+        ` : ""}
+
+        ${matched.map(z => zoneCardHtml(z, budgetLabel)).join("")}
+
+        ${result.more.length ? `
+        <div class="more-toggle-wrap">
+          <button class="btn-more-zones" id="moreZoneToggle" onclick="toggleMoreZones('${budgetLabel}')">조건 맞는 다른 구역 ${result.more.length}곳 더 보기 ⌄</button>
+        </div>
+        <div id="moreZoneList" class="more-list-wrap hidden">
+          ${result.more.map(z => zoneCardHtml(z, budgetLabel)).join("")}
+        </div>
+        ` : ""}
+
+        <div class="cta-stack">
+          <a href="tel:02-2294-7777" class="btn-primary" onclick="trackEvent('cta_call', { budget: '${budgetLabel}', zones: '${matchedNames.join(', ')}' })">
+            📞 02-2294-7777 투미 대표전화 상담
+          </a>
+        </div>
+
+        <div id="leadBox" class="lead-box">
+          <h3>통화가 부담스러우신가요? ✍️</h3>
+          <p>연락처만 남기시면 내 조건에 맞는 <b>실제 급매 리스트</b>를 문자로 보내드려요.</p>
+          <input type="text" id="leadName" class="input" placeholder="성함 (예: 홍길동)" />
+          <input type="tel" id="leadPhone" class="input" placeholder="연락처 (예: 010-1234-5678)" />
+          <button class="btn-dark" onclick="submitLead('${budgetLabel}', '', '', '${matchedNames.join(', ')}')">
+            내 조건 맞춤 급매 리스트 받기
+          </button>
+        </div>
+
+        <a class="btn-kakao" href="https://pf.kakao.com/_XWxjbs" target="_blank" rel="noopener" onclick="trackEvent('cta_kakao', { place: 'result_bottom', page: 'buyer', budget: '${budgetLabel}' })">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3.2c-5.1 0-9.2 3.2-9.2 7.1 0 2.5 1.7 4.6 4.2 6l-1 3.2c-.1.4.3.7.6.5l3.8-2.4c.5.1 1 .1 1.6.1 5.1 0 9.2-3.2 9.2-7.1S17.1 3.2 12 3.2z"/></svg>
+          <span>투미 카톡 채널 추가 (급매소식받기)</span>
+        </a>
+
+        <div class="share-wrap">
+          <button class="btn-share" onclick="shareResult()">📤 내 진단 결과 공유하기</button>
+          <div class="share-hint">카톡으로 보내면 친구도 같은 조건의 추천 결과를 바로 볼 수 있어요.</div>
+        </div>
+
+        <div class="cta-exit">
+          <button class="btn-ghost" onclick="goBudgetScreen()">
+            ← 예산 다시 고르기
+          </button>
+          <button class="btn-ghost" onclick="resetQuiz()">
+            ↺ 처음부터 다시 진단
+          </button>
+        </div>
+
+        <div id="leadDone" class="lead-done hidden"></div>
+
+        ${sellLinkHtml()}
+
+        <div class="tumi-intro">
+          <p class="ti-title">서울 전지역 재개발·재건축 전문 투자 컨설팅 No.1</p>
+          <p>김제경 소장(건국대 도시·지역계획학 박사)의 철저한 입주권 분석</p>
+          <p>구역별 전속 담당자의 맞춤 컨설팅</p>
+          <p class="ti-tel ti-tel-main"><a href="tel:0222947777">📞 매물·투자상담 문의 → 02-2294-7777</a></p>
+          <p class="ti-tel"><a href="tel:01065234474">📞 김제경 소장 유료상담 문의 → 010-6523-4474</a></p>
+        </div>
+
+        <div class="footer-note">
+          투미재개발부동산중개법인(주)<br/>
+          본 진단 결과는 참고용이며, 개별 매물의 권리관계는 반드시 전문가 확인이 필요합니다.
+        </div>
+      `;
+    }
+
+    // 주소창의 b 파라미터를 현재 예산·화면에 맞춘다(utm 등 다른 파라미터는 유지).
+    function syncUrlBudget() {
+      try {
+        const u = new URL(window.location.href);
+        DIAG_PARAM_KEYS.forEach(function (k) { u.searchParams.delete(k); });
+        if (state.screen === 2 && state.budget) u.searchParams.set("b", state.budget);
+        const qs = u.searchParams.toString();
+        history.replaceState(null, "", u.pathname + (qs ? "?" + qs : "") + u.hash);
+      } catch (e) {}
+    }
+
+    // 결과 → 1화면 복귀 (← 예산 다시 고르기 · 헤더 로고 클릭)
+    function goBudgetScreen() {
+      const from = state.screen;
+      state.screen = 1;
+      syncUrlBudget();
+      if (from === 2) trackEvent("budget_reselect", { budget: state.budget || "" });
+      render();
+      window.scrollTo(0, 0);
+    }
+
+    function onMainClick(e) {
+      const target = e.target;
+      if (!target || !target.closest) return;
+      if (target.closest(".d-back")) {
+        goBudgetScreen();
+        return;
+      }
+      const bBtn = target.closest(".d-opt");
+      if (bBtn) {
+        const id = bBtn.getAttribute("data-budget");
+        if (!id) return;
+        // 1화면: 금액대 클릭 → 즉시 결과 화면 전환 (예산만 고르는 1단계 · house 없음 · speed:"any")
+        state.budget = id;
+        state.screen = 2;
+        syncUrlBudget();
+        const opt = BUDGET_OPTIONS.find(function (o) { return o.id === id; });
+        trackEvent("select_budget", { value: id, label: opt ? opt.label : id, screen: "screen1" });
+        render();
+        window.scrollTo(0, 0);
+      }
+    }
+
     window.toggleLeadForm = function() {
       const box = document.getElementById("leadBox");
       if (!box) return;
@@ -5433,10 +4974,11 @@ ${MAP_SVG}
       document.getElementById("leadBox").classList.add("hidden");
       const done = document.getElementById("leadDone");
       done.classList.remove("hidden");
+      const cond = [b, h, s].filter(Boolean).join(" / ");
       done.innerHTML = `
         <strong>✅ 신청이 접수되었습니다!</strong><br/><br/>
         • 신청자: ${name} (${phone})<br/>
-        • 조건: ${b} / ${h} / ${s}<br/>
+        • 조건: ${cond}<br/>
         • 추천 구역: ${zones}<br/><br/>
         담당자가 확인 후 빠르게 연락드리겠습니다.
       `;
@@ -5445,9 +4987,7 @@ ${MAP_SVG}
     window.resetFilters = function() {
       state.screen = 1;
       state.budget = null;
-      state.gu = "all";
-      state.stage = "all";
-      // 공유 파라미터(b·h·l·s·r)가 남아 새로고침 시 2화면으로 돌아가지 않도록 주소를 정리
+      // 공유 파라미터(b·h·l·s·r)가 남아 새로고침 시 결과 화면으로 돌아가지 않도록 주소를 정리
       syncUrlBudget();
       render();
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -5455,7 +4995,7 @@ ${MAP_SVG}
     window.resetQuiz = window.resetFilters;
 
     // 공유 링크(?b=..)는 b(예산)만 반영하고 구버전 h·l·s는 무시하며,
-    // b가 있으면 1화면을 건너뛰고 해당 금액대의 2화면(결과)으로 직행한다.
+    // b가 있으면 1화면을 건너뛰고 해당 금액대의 결과 화면으로 직행한다.
     // 구버전 예산 코드(30to40 · 40plus · over40)는 모두 '30억 이상'(over30)으로 매핑한다.
     function applyBudgetFromUrl() {
       try {
@@ -5473,12 +5013,13 @@ ${MAP_SVG}
     }
 
     const urlBudget = applyBudgetFromUrl();
-    if (urlBudget) syncUrlBudget();
+    if (urlBudget) {
+      getRotationSeed(); // 공유 링크의 r(회전 시드)을 주소 정리 전에 sessionStorage로 확보
+      syncUrlBudget();
+    }
     render();
     if (urlBudget) trackEvent("share_open", { budget: urlBudget });
-    if (state.screen === 2) trackResultView();
     mainEl.addEventListener("click", onMainClick);
-    mainEl.addEventListener("keydown", onMainKeydown);
     const logoBtn = document.getElementById("logoHome");
     if (logoBtn) logoBtn.addEventListener("click", function () {
       if (state.screen !== 1) goBudgetScreen();
