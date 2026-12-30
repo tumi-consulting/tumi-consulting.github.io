@@ -8,7 +8,7 @@
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <title>TUMI | 나에게 맞는 재개발 구역 추천기</title>
-  <meta name="description" content="가용 자금·주택 수·실거주·선호 속도만 고르면 1분 만에 내 조건에 맞는 서울 재개발 구역을 무료로 진단해 드립니다." />
+  <meta name="description" content="가용 자금·주택 수·선호 속도만 고르면 1분 만에 내 조건에 맞는 서울 재개발 구역을 무료로 진단해 드립니다." />
   <meta name="keywords" content="재개발, 재건축, 서울 재개발, 재개발 구역 추천, 재개발 진단기, 초기투자금, 입주권, 모아타운, 신통기획, 재개발 매물, 투미재개발" />
   <meta name="robots" content="index, follow" />
   <meta name="author" content="투미재개발부동산중개법인(주)" />
@@ -759,11 +759,11 @@
 
     <div class="progress-wrap" id="progressWrap">
       <div class="progress-meta">
-        <span id="stepLabel">STEP 1 / 4</span>
-        <span id="stepPercent">25%</span>
+        <span id="stepLabel">STEP 1 / 3</span>
+        <span id="stepPercent">33%</span>
       </div>
       <div class="progress-bar">
-        <div class="progress-fill" id="progressFill" style="width: 25%"></div>
+        <div class="progress-fill" id="progressFill" style="width: 33%"></div>
       </div>
     </div>
 
@@ -806,11 +806,13 @@
       return "direct";
     }
 
-    // 공유 링크 판별: b(자금)·h(주택수)·l(실거주)·s(속도) 4개가 모두 있을 때
+    // 공유 링크 판별: b(자금)·h(주택수)·s(속도) 3개가 모두 있을 때
+    // (구버전 4단계 시절 링크의 l(실거주 여부)은 있어도 무시한다 — 아래 DIAG_PARAM_KEYS는 주소 정리용으로 l을 포함)
+    const SHARE_REQUIRED_KEYS = ["b", "h", "s"];
     const DIAG_PARAM_KEYS = ["b", "h", "l", "s"];
 
     function hasShareParams(params) {
-      return DIAG_PARAM_KEYS.every(k => (params.get(k) || "").length > 0);
+      return SHARE_REQUIRED_KEYS.every(k => (params.get(k) || "").length > 0);
     }
 
     function getDeviceType() {
@@ -872,11 +874,6 @@
       { id: "1", label: "1주택 (갈아타기)", sub: "일시적 2주택·입주권 승계 체크 필요" },
       { id: "1_add", label: "1주택 (추가매수)", sub: "기존 주택 보유·2주택 세금/규제 전략" },
       { id: "2", label: "다주택", sub: "지위 양도 제한·취득세·세금 전략 필수" }
-    ];
-
-    const LIVE_OPTIONS = [
-      { id: "yes", label: "실거주 가능", sub: "토허제 아파트·이주 후 입주 등 모두 대응" },
-      { id: "no",  label: "전세 끼고 (실거주 불가)", sub: "빌라·다세대 등 갭투자 중심 추천" }
     ];
 
     const SPEED_OPTIONS = [
@@ -4390,7 +4387,7 @@
     articleMap = buildArticleMap(ARTICLE_FALLBACK_POSTS);
     loadArticleFeed();
 
-    const state = { step: 1, budget: null, house: null, live: null, speed: null };
+    const state = { step: 1, budget: null, house: null, speed: null };
 
     const mainEl = document.getElementById("mainContainer");
     const progressWrap = document.getElementById("progressWrap");
@@ -4399,13 +4396,13 @@
     const progressFill = document.getElementById("progressFill");
 
     function updateProgress() {
-      if (state.step > 4) {
+      if (state.step > 3) {
         progressWrap.classList.add("hidden");
         return;
       }
       progressWrap.classList.remove("hidden");
-      const pct = state.step * 25;
-      stepLabel.textContent = `STEP ${state.step} / 4`;
+      const pct = Math.round((state.step / 3) * 100);
+      stepLabel.textContent = `STEP ${state.step} / 3`;
       stepPercent.textContent = `${pct}%`;
       progressFill.style.width = `${pct}%`;
     }
@@ -4415,7 +4412,6 @@
       if (state.step === 1) renderStep1();
       else if (state.step === 2) renderStep2();
       else if (state.step === 3) renderStep3();
-      else if (state.step === 4) renderStep4();
       else renderResult();
     }
 
@@ -4453,24 +4449,7 @@
 
     function renderStep3() {
       mainEl.innerHTML = `
-        <div class="eyebrow">Q3. 실거주 여부</div>
-        <h1 class="step-title">매수 후 직접<br/>실거주가 가능하신가요?</h1>
-        <p class="step-desc">토허구역도 주임사 승계·임대차 유예 등 조건에 따라 가능해, 어느 쪽을 고르셔도 조건에 맞는 구역을 안내합니다.</p>
-        <div class="grid-1">
-          ${LIVE_OPTIONS.map(o => `
-            <button class="opt-btn ${state.live === o.id ? 'selected' : ''}" onclick="selectOpt('live', '${o.id}', '${o.label}')">
-              <span class="opt-title">${o.label}</span>
-              <span class="opt-sub">${o.sub}</span>
-            </button>
-          `).join("")}
-        </div>
-        <div class="nav-row"><button class="btn-back" onclick="goBack()">← 이전</button></div>
-      `;
-    }
-
-    function renderStep4() {
-      mainEl.innerHTML = `
-        <div class="eyebrow">Q4. 선호 사업 속도</div>
+        <div class="eyebrow">Q3. 선호 사업 속도</div>
         <h1 class="step-title">어떤 속도의 구역을<br/>가장 선호하시나요?</h1>
         <p class="step-desc">마지막 질문이에요! 바로 추천 구역 결과를 보여드릴게요.</p>
         <div class="grid-1">
@@ -4533,11 +4512,9 @@
       return isFinite(t) ? t : -Infinity;
     }
 
-    // 후보: 같은 풀 · 예산 일치 · (전세 끼고면) liveNoOk
-    // liveNoOk는 전부 true로 열어 둔다 — 토지거래허가구역이라도 주임사(주택임대사업자) 승계·기존 임대차 유예 등
-    // 조건으로 전세 낀 매수가 가능한 매물이 있어, '전세 끼고' 선택으로 구역을 닫지 않는다(조건은 카드의 토허 안내로 확인).
+    // 후보: 같은 풀 · 예산 일치 (실거주 질문 단계 제거로 3단계 전환 — liveNoOk는 ZONES 데이터에만 유지하고 판정에는 쓰지 않는다)
     function filterZones(zones, q) {
-      return zones.filter(z => z.pool === q.pool && z.budgets.includes(q.budget) && (q.live !== "no" || !!z.liveNoOk));
+      return zones.filter(z => z.pool === q.pool && z.budgets.includes(q.budget));
     }
 
     // 우선순위: 속도 → 다주택 → 신선도 밴드(3/2/1/0) → 매매가 기준(basis) → 초투 싼 순 → 같은 값이면 매물일 최신순.
@@ -4621,7 +4598,7 @@
     // 회전은 가격 순서를 쓰지 않고 20일 이내 후보를 먼저, 모자랄 때만 20일 초과 후보로 채운다.
     // 같은 동·생활권(group)은 10장 전체에서 GROUP_CAP곳까지.
     function buildSelection(zones, q, seed, nowMs) {
-      const base = { budget: q.budget, house: q.house, live: q.live, speed: q.speed };
+      const base = { budget: q.budget, house: q.house, speed: q.speed };
       let pool = "recent";
       let ranked = rankZones(zones, Object.assign({}, base, { pool: "recent" }), nowMs);
       if (!ranked.length) {
@@ -4761,27 +4738,25 @@
       });
       q.set("b", state.budget);
       q.set("h", state.house);
-      q.set("l", state.live);
       q.set("s", state.speed);
       q.set("r", String(getRotationSeed()));
       return url.origin + url.pathname + "?" + q.toString();
     }
 
     // 공유 링크로 진입하면 질문을 건너뛰고 바로 결과 화면을 연다
+    // 구버전 링크(?b=..&h=..&l=no&s=..)로 들어와도 l은 무시하고 b·h·s만으로 결과를 연다.
     function applyShareParamsFromUrl() {
       const p = new URLSearchParams(window.location.search);
       if (!hasShareParams(p)) return false;
-      const b = p.get("b"), hh = p.get("h"), l = p.get("l"), s = p.get("s");
+      const b = p.get("b"), hh = p.get("h"), s = p.get("s");
       if (!BUDGET_OPTIONS.some(o => o.id === b)) return false;
       if (!HOUSE_OPTIONS.some(o => o.id === hh)) return false;
-      if (!LIVE_OPTIONS.some(o => o.id === l)) return false;
       if (!SPEED_OPTIONS.some(o => o.id === s)) return false;
       state.budget = b;
       state.house = hh;
-      state.live = l;
       state.speed = s;
-      state.step = 5;
-      trackEvent("share_open", { budget: b, house: hh, live: l, speed: s });
+      state.step = 4;
+      trackEvent("share_open", { budget: b, house: hh, speed: s });
       return true;
     }
 
@@ -4899,7 +4874,6 @@
     function renderResult() {
       const budgetLabel = BUDGET_OPTIONS.find(o => o.id === state.budget).label;
       const houseLabel = HOUSE_OPTIONS.find(o => o.id === state.house).label;
-      const liveLabel = LIVE_OPTIONS.find(o => o.id === state.live).label;
       const speedLabel = SPEED_OPTIONS.find(o => o.id === state.speed).label.split(" (")[0];
 
       const result = getMatchedZones();
@@ -4912,7 +4886,6 @@
       trackEvent("result_view", {
         budget: budgetLabel,
         house: houseLabel,
-        live: liveLabel,
         speed: speedLabel,
         pool: result.pool,
         zones: matchedNames
@@ -4928,7 +4901,6 @@
         <div class="summary-chips">
           <span class="chip accent">${budgetLabel}</span>
           <span class="chip">${houseLabel}</span>
-          <span class="chip">${liveLabel}</span>
           <span class="chip">${speedLabel}</span>
         </div>
 
@@ -4974,7 +4946,7 @@
           <p>연락처만 남기시면 내 조건에 맞는 <b>실제 급매 리스트</b>를 문자로 보내드려요.</p>
           <input type="text" id="leadName" class="input" placeholder="성함 (예: 홍길동)" />
           <input type="tel" id="leadPhone" class="input" placeholder="연락처 (예: 010-1234-5678)" />
-          <button class="btn-dark" onclick="submitLead('${budgetLabel}', '${houseLabel}', '${liveLabel}', '${speedLabel}', '${matchedNames.join(', ')}')">
+          <button class="btn-dark" onclick="submitLead('${budgetLabel}', '${houseLabel}', '${speedLabel}', '${matchedNames.join(', ')}')">
             내 조건 맞춤 급매 리스트 받기
           </button>
         </div>
@@ -5025,21 +4997,21 @@
       }
     };
 
-    window.submitLead = function(b, h, l, s, zones) {
+    window.submitLead = function(b, h, s, zones) {
       const name = document.getElementById("leadName").value.trim();
       const phone = document.getElementById("leadPhone").value.trim();
       if (!name || !phone) {
         alert("성함과 연락처를 입력해 주세요.");
         return;
       }
-      trackEvent("cta_lead", { name, phone, budget: b, house: h, live: l + " · 속도: " + s, speed: s, zones });
+      trackEvent("cta_lead", { name, phone, budget: b, house: h, speed: s, zones });
       document.getElementById("leadBox").classList.add("hidden");
       const done = document.getElementById("leadDone");
       done.classList.remove("hidden");
       done.innerHTML = `
         <strong>✅ 신청이 접수되었습니다!</strong><br/><br/>
         • 신청자: ${name} (${phone})<br/>
-        • 조건: ${b} / ${h} / ${l} / ${s}<br/>
+        • 조건: ${b} / ${h} / ${s}<br/>
         • 추천 구역: ${zones}<br/><br/>
         담당자가 확인 후 빠르게 연락드리겠습니다.
       `;
@@ -5049,7 +5021,6 @@
       state.step = 1;
       state.budget = null;
       state.house = null;
-      state.live = null;
       state.speed = null;
       // 공유 파라미터가 남아 새로고침 시 결과로 되돌아가지 않도록 주소를 정리
       try {
