@@ -325,90 +325,65 @@
       margin-right: 1px;
     }
 
-    .zone-call-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 10px;
-      background: var(--orange-soft);
-      border: 1px solid #FFD6B8;
-      color: var(--orange);
-      font-size: 14px;
-      font-weight: 800;
-      text-decoration: none;
-      transition: transform 0.1s ease;
-    }
-    .zone-call-btn:active { transform: scale(0.98); }
-
+    /* 구역 카드 하단 버튼 — /home/under5/ 스타일 컴팩트 1줄 묶음 (카드 하단 우측 정렬) */
     .zone-actions {
-      margin-top: 12px;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 9px;
-    }
-
-    /* 폭이 넓은 화면에서는 전화·입지 버튼을 나란히 */
-    @media (min-width: 421px) {
-      .zone-actions { grid-template-columns: 1fr auto; }
-    }
-
-    .zone-call-btn {
+      margin-top: 10px;
       display: flex;
+      flex-wrap: nowrap;
+      justify-content: flex-end;
       align-items: center;
-      justify-content: center;
       gap: 6px;
-      padding: 11px 12px;
-      border-radius: 10px;
-      border: 1.5px solid #FFD8BF;
-      background: var(--orange-soft);
-      color: var(--orange);
-      font-size: 14px;
-      font-weight: 800;
-      text-decoration: none;
-      transition: background 0.15s;
-    }
-
-    .zone-call-btn:active {
-      background: #FFE5D1;
-    }
-
-    .zone-map-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      padding: 11px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--charcoal);
-      font-size: 13.5px;
-      font-weight: 700;
-      text-decoration: none;
       white-space: nowrap;
     }
 
-    /* 홈페이지 상세 분석 글이 발행된 구역에만 붙는 링크 버튼 (전화·입지 버튼 아래 전체 폭 한 줄) */
+    .zone-call-btn,
+    .zone-map-btn,
     .zone-article-btn {
-      grid-column: 1 / -1;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      width: 100%;
-      padding: 11px 12px;
-      border-radius: 10px;
+      flex-shrink: 0;
+      min-height: 38px;
+      padding: 0 12px;
+      border-radius: 9px;
+      font-weight: 800;
+      line-height: 1;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    .zone-call-btn {
+      gap: 5px;
+      padding: 0 14px;
+      border: 1.5px solid #EA6A1E;
+      background: #EA6A1E;
+      color: #fff;
+      font-size: 13px;
+      letter-spacing: -0.01em;
+    }
+    .zone-call-btn svg { width: 15px; height: 15px; flex-shrink: 0; }
+    .zone-call-btn:active { background: #C9580F; border-color: #C9580F; }
+
+    .zone-map-btn {
+      border: 1.5px solid #F2C29F;
+      background: #FBF3EA;
+      color: #C9580F;
+      font-size: 13px;
+      letter-spacing: -0.01em;
+    }
+    .zone-map-btn:active { background: #FFE5D1; border-color: #EA6A1E; }
+
+    /* 홈페이지 상세 분석 글이 발행된 구역에만 붙는 [글] 버튼 — 묶음 맨 앞 */
+    .zone-article-btn {
+      order: -1;
+      min-width: 40px;
+      padding: 0 10px;
       border: 1.5px solid var(--charcoal);
       background: var(--surface);
       color: var(--charcoal);
-      font-size: 14px;
-      font-weight: 800;
-      text-decoration: none;
-      text-align: center;
-      transition: background 0.15s;
+      font-size: 13px;
+      letter-spacing: -0.01em;
     }
     .zone-article-btn:active { background: #F1EEE8; }
 
@@ -4323,7 +4298,7 @@
       if (!a) return "";
       const zoneArg = String(zoneName).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
       const budgetArg = String(budgetLabel || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
-      return `<a href="${escAttr(articleHref(a.url))}" target="_blank" rel="noopener" class="zone-article-btn" data-article-id="${escAttr(a.id)}" onclick="trackEvent('article_click', { budget: '${budgetArg}', zones: '${zoneArg}', article: '${escAttr(a.id)}' })">상세 분석 글 보기 →</a>`;
+      return `<a href="${escAttr(articleHref(a.url))}" target="_blank" rel="noopener" class="zone-article-btn" data-article-id="${escAttr(a.id)}" aria-label="${escAttr(zoneName)} 상세 분석 글 보기" onclick="trackEvent('article_click', { budget: '${budgetArg}', zones: '${zoneArg}', article: '${escAttr(a.id)}' })">글</a>`;
     }
 
     // 이미 그려진 결과 카드에도 fetch로 받은 최신 발행 글을 반영한다.
@@ -4335,7 +4310,7 @@
         const existing = actions.querySelector(".zone-article-btn");
         if (articleMap[zoneName]) {
           if (!existing) {
-            actions.insertAdjacentHTML("beforeend", articleBtnHtml(zoneName, card.getAttribute("data-budget") || ""));
+            actions.insertAdjacentHTML("afterbegin", articleBtnHtml(zoneName, card.getAttribute("data-budget") || ""));
           } else {
             const newHref = articleHref(articleMap[zoneName].url);
             if (existing.getAttribute("href") !== newHref) existing.setAttribute("href", newHref);
@@ -4748,13 +4723,9 @@
             </div>
             <p class="zone-point">${z.point}</p>
             <div class="zone-actions">
-              <a href="tel:${z.phone}" class="zone-call-btn" onclick="trackEvent('cta_call', { budget: '${budgetLabel}', zones: '${z.name}', phone: '${z.phone}' })">
-                📞 ${z.phoneLabel}
-              </a>
-              <a href="${getJaegebalUrl(z)}" target="_blank" rel="noopener" class="zone-map-btn" onclick="trackEvent('map_click', { zones: '${z.name}' })">
-                📍 입지 보기
-              </a>
               ${articleBtnHtml(z.name, budgetLabel)}
+              <a href="${getJaegebalUrl(z)}" target="_blank" rel="noopener" class="zone-map-btn" aria-label="${escAttr(z.name)} 입지 보기" onclick="trackEvent('map_click', { zones: '${z.name}' })">입지</a>
+              <a href="tel:${z.phone}" class="zone-call-btn" aria-label="${escAttr(z.name)} 담당자 연결 · ${escAttr(z.phone)}" onclick="trackEvent('cta_call', { budget: '${budgetLabel}', zones: '${z.name}', phone: '${z.phone}' })"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>담당자 연결</a>
             </div>
           </div>
         `;
