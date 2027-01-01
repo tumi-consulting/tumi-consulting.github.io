@@ -1094,17 +1094,16 @@
       -webkit-appearance: none;
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
+      align-items: center;
       justify-content: center;
-      gap: 3px;
       width: 100%;
       min-width: 0;
       border: 1.5px solid #E6E3DC;
       background: #FFFFFF;
       border-radius: 14px;
-      padding: 14px 12px;
-      min-height: 58px;
-      text-align: left;
+      padding: 12px 10px;
+      min-height: 54px;
+      text-align: center;
       font-family: inherit;
       cursor: pointer;
       box-shadow: none;
@@ -1121,13 +1120,6 @@
       line-height: 1.3;
       color: #131C2B;
     }
-    .d-budget-grid .d-opt .opt-cnt {
-      display: block;
-      font-size: 12px;
-      font-weight: 600;
-      line-height: 1.35;
-      color: #667085;
-    }
     .d-budget-grid .d-opt.selected,
     .d-budget-grid .d-opt.active {
       border-color: #FF6B00;
@@ -1136,14 +1128,11 @@
     }
     .d-budget-grid .d-opt.selected .opt-title,
     .d-budget-grid .d-opt.active .opt-title { color: #C2410C; }
-    .d-budget-grid .d-opt.selected .opt-cnt,
-    .d-budget-grid .d-opt.active .opt-cnt { color: #9A4200; }
     .d-budget-grid .d-opt:last-child { grid-column: 1 / -1; }
     /* 펼친 폴드8: 4열 — 마지막 7번째 버튼은 두 칸을 채워 빈 칸 없이 마무리 */
     @media (min-width: 680px) {
       .d-budget-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-      .d-budget-grid .d-opt { padding: 14px 10px; }
-      .d-budget-grid .d-opt .opt-cnt { white-space: nowrap; }
+      .d-budget-grid .d-opt { padding: 12px 8px; }
       .d-budget-grid .d-opt:last-child { grid-column: span 2; }
     }
   </style>
@@ -5157,7 +5146,7 @@
       if (old && old.parentNode) old.parentNode.removeChild(old);
     }
 
-    // 첫 화면 버튼의 '가능 구역 N곳' — 1.8초 분석 연출(startAnalysis)과 같은 함수(buildSelection)의 ranked 길이로 계산한다
+    // 조건에 맞는 구역 수 — 1.8초 분석 연출(startAnalysis)의 data-matched 값으로, buildSelection의 ranked 길이로 계산한다
     function countMatchForBudget(budgetId) {
       const sel = buildSelection(ZONES, { budget: budgetId, house: null, speed: "any" }, getRotationSeed(), Date.now());
       return sel.ranked.length;
@@ -5167,7 +5156,7 @@
       cancelAnalysis();
       const token = analyzeToken;
       const budgetLabel = (BUDGET_OPTIONS.find(function (o) { return o.id === budgetId; }) || {}).label || "";
-      // 조건에 맞는 구역 수 — 첫 화면 버튼의 '가능 구역 N곳'과 같은 함수로 계산해 숫자가 어긋나지 않게 한다
+      // 조건에 맞는 구역 수 — 분석 팝업의 data-matched에 사용
       const matchedCount = countMatchForBudget(budgetId);
       const stepTexts = [
         "서울 재개발 " + ZONES.length + "개 구역 대조 중...",
@@ -5424,10 +5413,8 @@
         <div class="d-budget-grid" id="dBudgetGrid" role="group" aria-label="예산 선택(7개 금액대)">
           ${BUDGET_OPTIONS.map(function (o) {
             const on = state.budget === o.id;
-            const cnt = countMatchForBudget(o.id);
             return `<button type="button" class="opt-btn d-opt${on ? " selected" : ""}" data-budget="${o.id}" aria-pressed="${on ? "true" : "false"}">
               <span class="opt-title">${escAttr(o.label)}</span>
-              <span class="opt-cnt">가능 구역 ${cnt}곳</span>
             </button>`;
           }).join("")}
         </div>
