@@ -87,11 +87,13 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 1px solid var(--border);
-      background: var(--bg);
+      border-bottom: 1px solid #E6E3DC;
+      background: rgba(248, 247, 244, 0.94);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 40;
     }
 
     .logo {
@@ -753,7 +755,9 @@
       position: fixed;
       inset: 0;
       z-index: 120;
-      background: #131C2B;
+      background: rgba(19, 28, 43, 0.92);
+      -webkit-backdrop-filter: blur(2px);
+      backdrop-filter: blur(2px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -762,33 +766,49 @@
       transition: opacity 0.28s ease;
     }
     .analyze-overlay.hide { opacity: 0; pointer-events: none; }
-    .analyze-panel { width: 100%; max-width: 380px; color: #fff; }
-    .analyze-eyebrow {
-      font-size: 12.5px;
-      font-weight: 800;
-      color: #FF8A33;
-      letter-spacing: 0.08em;
-      margin-bottom: 8px;
+    .analyze-panel {
+      width: 100%;
+      max-width: 380px;
+      background: #1E2A40;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 22px;
+      padding: 28px 22px;
+      text-align: center;
+      color: #fff;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.32);
     }
+    .analyze-spinner {
+      width: 54px;
+      height: 54px;
+      margin: 0 auto 16px;
+      border: 4px solid rgba(255, 255, 255, 0.16);
+      border-top-color: #FF6B00;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
     .analyze-title {
       margin: 0 0 6px;
-      font-size: 22px;
+      font-size: 19px;
       font-weight: 800;
-      line-height: 1.36;
+      line-height: 1.35;
       letter-spacing: -0.02em;
-      color: #fff;
+      color: #FFFFFF;
+      text-align: center;
     }
     .analyze-sub {
       margin: 0 0 22px;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 600;
-      color: #9FB0C7;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.72);
+      text-align: center;
     }
     .analyze-bar-track {
       width: 100%;
       height: 8px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.13);
+      background: rgba(255, 255, 255, 0.12);
       overflow: hidden;
       margin-bottom: 22px;
     }
@@ -796,7 +816,7 @@
       width: 0%;
       height: 100%;
       border-radius: 999px;
-      background: linear-gradient(90deg, #FF6B00 0%, #FF9A45 100%);
+      background: #FF6B00;
       transition: width 1.75s ease-in-out;
     }
     .analyze-steps {
@@ -812,16 +832,17 @@
       align-items: center;
       gap: 11px;
       font-size: 15px;
-      font-weight: 700;
+      font-weight: 600;
       line-height: 1.4;
-      color: #6F8099;
+      color: rgba(255, 255, 255, 0.45);
+      text-align: left;
       transition: color 0.2s ease;
     }
     .analyze-step .step-icon {
       width: 24px;
       height: 24px;
       border-radius: 50%;
-      border: 2px solid #384960;
+      background: rgba(255, 255, 255, 0.12);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -829,28 +850,28 @@
       font-size: 12.5px;
       font-weight: 900;
       line-height: 1;
-      color: transparent;
-      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+      color: rgba(255, 255, 255, 0.55);
+      transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
     }
-    .analyze-step.active { color: #fff; }
+    .analyze-step.active { color: #FFFFFF; font-weight: 800; }
     .analyze-step.active .step-icon {
-      border-color: #FF6B00;
+      background: #FF6B00;
+      color: #FFFFFF;
       box-shadow: 0 0 0 4px rgba(255, 107, 0, 0.2);
     }
-    .analyze-step.active .step-icon::after {
-      content: "";
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #FF6B00;
-    }
-    .analyze-step.done { color: #C9D4E3; }
+    .analyze-step.done { color: #86EFAC; font-weight: 800; }
     .analyze-step.done .step-icon {
-      background: #FF6B00;
-      border-color: #FF6B00;
-      color: #fff;
+      background: #16A34A;
+      color: #FFFFFF;
+      font-size: 0;
     }
-    .analyze-step.done .step-icon::after { content: "✓"; }
+    .analyze-step.done .step-icon::after {
+      content: "✓";
+      font-size: 13px;
+      font-weight: 900;
+      line-height: 1;
+      color: #FFFFFF;
+    }
 
     /* 결과 상단 정렬 칩 바 — 390px에서 2×2 균등 배치(가로 넘침 없음) */
     .sort-bar {
@@ -1034,6 +1055,97 @@
       color: #fff;
     }
     .top-call-btn:active { background: #E05E00; border-color: #E05E00; }
+
+    /* ---------- 2027-01-01 · 첫 화면 딥 네이비 히어로 카드 + 가용 자금 카드 그리드 (승인 시안) ---------- */
+    .d-hero {
+      background: #131C2B;
+      border-radius: 20px;
+      padding: 22px 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 22px rgba(19, 28, 43, 0.14);
+    }
+    .d-hero-title {
+      margin: 0 0 8px;
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+    }
+    .d-hero-sub {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.78);
+    }
+    .d-hero-sub b {
+      color: #FF9240;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .d-budget-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .d-budget-grid .d-opt {
+      appearance: none;
+      -webkit-appearance: none;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 3px;
+      width: 100%;
+      min-width: 0;
+      border: 1.5px solid #E6E3DC;
+      background: #FFFFFF;
+      border-radius: 14px;
+      padding: 14px 12px;
+      min-height: 58px;
+      text-align: left;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: none;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+    }
+    .d-budget-grid .d-opt:active { transform: scale(0.985); }
+    .d-budget-grid .d-opt:focus { outline: none; }
+    .d-budget-grid .d-opt:focus-visible { outline: 2px solid #131C2B; outline-offset: 2px; }
+    .d-budget-grid .d-opt .opt-title {
+      display: block;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+      color: #131C2B;
+    }
+    .d-budget-grid .d-opt .opt-cnt {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      color: #667085;
+    }
+    .d-budget-grid .d-opt.selected,
+    .d-budget-grid .d-opt.active {
+      border-color: #FF6B00;
+      background: #FFF1E6;
+      box-shadow: none;
+    }
+    .d-budget-grid .d-opt.selected .opt-title,
+    .d-budget-grid .d-opt.active .opt-title { color: #C2410C; }
+    .d-budget-grid .d-opt.selected .opt-cnt,
+    .d-budget-grid .d-opt.active .opt-cnt { color: #9A4200; }
+    .d-budget-grid .d-opt:last-child { grid-column: 1 / -1; }
+    /* 펼친 폴드8: 4열 — 마지막 7번째 버튼은 두 칸을 채워 빈 칸 없이 마무리 */
+    @media (min-width: 680px) {
+      .d-budget-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .d-budget-grid .d-opt { padding: 14px 10px; }
+      .d-budget-grid .d-opt .opt-cnt { white-space: nowrap; }
+      .d-budget-grid .d-opt:last-child { grid-column: span 2; }
+    }
   </style>
 </head>
 <body>
@@ -5045,17 +5157,22 @@
       if (old && old.parentNode) old.parentNode.removeChild(old);
     }
 
+    // 첫 화면 버튼의 '가능 구역 N곳' — 1.8초 분석 연출(startAnalysis)과 같은 함수(buildSelection)의 ranked 길이로 계산한다
+    function countMatchForBudget(budgetId) {
+      const sel = buildSelection(ZONES, { budget: budgetId, house: null, speed: "any" }, getRotationSeed(), Date.now());
+      return sel.ranked.length;
+    }
+
     function startAnalysis(budgetId) {
       cancelAnalysis();
       const token = analyzeToken;
       const budgetLabel = (BUDGET_OPTIONS.find(function (o) { return o.id === budgetId; }) || {}).label || "";
-      // 3단계 문구의 N = 실제 조건에 맞는 구역 수(현재 풀 기준 ranked 길이)
-      const sel = buildSelection(ZONES, { budget: budgetId, house: null, speed: "any" }, getRotationSeed(), Date.now());
-      const matchedCount = sel.ranked.length;
+      // 조건에 맞는 구역 수 — 첫 화면 버튼의 '가능 구역 N곳'과 같은 함수로 계산해 숫자가 어긋나지 않게 한다
+      const matchedCount = countMatchForBudget(budgetId);
       const stepTexts = [
         "서울 재개발 " + ZONES.length + "개 구역 대조 중...",
-        "선택 자금 진입 가능 매물 추출",
-        "조건 맞는 구역 " + matchedCount + "곳 추출 완료!"
+        "초투 " + budgetLabel + " 진입 가능 매물 추출",
+        "핵심 추천 TOP 3 선별 중..."
       ];
       const ov = document.createElement("div");
       ov.id = "analyzeOverlay";
@@ -5063,15 +5180,16 @@
       ov.setAttribute("role", "dialog");
       ov.setAttribute("aria-modal", "true");
       ov.setAttribute("aria-label", "실시간 매칭 분석 중");
+      ov.setAttribute("data-matched", String(matchedCount));
       ov.innerHTML = `
         <div class="analyze-panel">
-          <div class="analyze-eyebrow">TUMI 실시간 매칭 분석</div>
-          <h2 class="analyze-title">내 조건에 맞는<br/>재개발 구역을 찾고 있어요</h2>
-          <p class="analyze-sub">${escAttr(budgetLabel)} · 서울 ${ZONES.length}개 구역 실시간 대조</p>
+          <div class="analyze-spinner" aria-hidden="true"></div>
+          <h2 class="analyze-title">${escAttr(budgetLabel)} 맞춤 분석 중</h2>
+          <p class="analyze-sub">${ZONES.length}개 서울 재개발 데이터를 대조하고 있어요</p>
           <div class="analyze-bar-track"><div class="analyze-bar-fill"></div></div>
           <ul class="analyze-steps">
             ${stepTexts.map(function (t, i) {
-              return `<li class="analyze-step${i === 0 ? " active" : ""}" data-step="${i}"><span class="step-icon"></span><span class="step-text">${escAttr(t)}</span></li>`;
+              return `<li class="analyze-step${i === 0 ? " active" : ""}" data-step="${i}"><span class="step-icon">${i + 1}</span><span class="step-text">${escAttr(t)}</span></li>`;
             }).join("")}
           </ul>
         </div>`;
@@ -5299,14 +5417,17 @@
     // 1화면 — 3d3f698 첫 화면(예산 금액대 버튼 선택) HTML/CSS 그대로 복원 (STEP 표시만 '1초 진단'으로 정리)
     function renderScreen1() {
       mainEl.innerHTML = `
-        <div class="eyebrow">1초 진단</div>
-        <h1 class="step-title">현재 투입 가능한<br/>초기투자금은 얼마인가요?</h1>
-        <p class="step-desc">투미카페 실제 매물 금액대 기준으로 딱 맞는 구역을 추려드려요.</p>
-        <div class="grid-2 d-budget-grid" id="dBudgetGrid" role="group" aria-label="예산 선택(7개 금액대)">
+        <section class="d-hero" aria-label="진단 안내">
+          <h1 class="d-hero-title">내 자금으로 들어갈 수 있는<br/>서울 재개발 구역 찾기</h1>
+          <p class="d-hero-sub">가용 자금 버튼 <b>딱 1번</b> 누르면, 현재 등록된 <b>${ZONES.length}개 구역</b>을 실시간으로 대조해 TOP 3부터 뽑아 드립니다.</p>
+        </section>
+        <div class="d-budget-grid" id="dBudgetGrid" role="group" aria-label="예산 선택(7개 금액대)">
           ${BUDGET_OPTIONS.map(function (o) {
             const on = state.budget === o.id;
+            const cnt = countMatchForBudget(o.id);
             return `<button type="button" class="opt-btn d-opt${on ? " selected" : ""}" data-budget="${o.id}" aria-pressed="${on ? "true" : "false"}">
               <span class="opt-title">${escAttr(o.label)}</span>
+              <span class="opt-cnt">가능 구역 ${cnt}곳</span>
             </button>`;
           }).join("")}
         </div>
