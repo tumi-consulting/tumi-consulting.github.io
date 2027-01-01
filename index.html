@@ -747,6 +747,293 @@
     .d-back:active { background: #F4F1EC; }
     .d-back:focus { outline: none; }
     .d-back:focus-visible { outline: 2px solid var(--charcoal); outline-offset: 2px; }
+
+    /* ---------- 2027-01-01 · 1+2+3 UX 업그레이드 (1.8초 분석 연출·정렬 칩 4종·컴팩트 TOP 3) ---------- */
+    .analyze-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: #131C2B;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 22px;
+      opacity: 1;
+      transition: opacity 0.28s ease;
+    }
+    .analyze-overlay.hide { opacity: 0; pointer-events: none; }
+    .analyze-panel { width: 100%; max-width: 380px; color: #fff; }
+    .analyze-eyebrow {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #FF8A33;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+    .analyze-title {
+      margin: 0 0 6px;
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.36;
+      letter-spacing: -0.02em;
+      color: #fff;
+    }
+    .analyze-sub {
+      margin: 0 0 22px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #9FB0C7;
+    }
+    .analyze-bar-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.13);
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+    .analyze-bar-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #FF6B00 0%, #FF9A45 100%);
+      transition: width 1.75s ease-in-out;
+    }
+    .analyze-steps {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .analyze-step {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: #6F8099;
+      transition: color 0.2s ease;
+    }
+    .analyze-step .step-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid #384960;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 12.5px;
+      font-weight: 900;
+      line-height: 1;
+      color: transparent;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .analyze-step.active { color: #fff; }
+    .analyze-step.active .step-icon {
+      border-color: #FF6B00;
+      box-shadow: 0 0 0 4px rgba(255, 107, 0, 0.2);
+    }
+    .analyze-step.active .step-icon::after {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #FF6B00;
+    }
+    .analyze-step.done { color: #C9D4E3; }
+    .analyze-step.done .step-icon {
+      background: #FF6B00;
+      border-color: #FF6B00;
+      color: #fff;
+    }
+    .analyze-step.done .step-icon::after { content: "✓"; }
+
+    /* 결과 상단 정렬 칩 바 — 390px에서 2×2 균등 배치(가로 넘침 없음) */
+    .sort-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin: 2px 0 10px;
+    }
+    .sort-chip {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      width: 100%;
+      min-width: 0;
+      height: 38px;
+      padding: 0 6px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: #44403C;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .sort-chip:active { background: #F4F1EC; }
+    .sort-chip:focus { outline: none; }
+    .sort-chip:focus-visible { outline: 2px solid var(--charcoal); outline-offset: 2px; }
+    .sort-chip.active {
+      background: #131C2B;
+      border-color: #131C2B;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(19, 28, 43, 0.22);
+    }
+    .sort-chip.active::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #FF6B00;
+      flex-shrink: 0;
+    }
+
+    /* 컴팩트 TOP 3 — 딥 네이비 2줄 카드 (1위 오렌지 테두리) */
+    .top3-list { margin-bottom: 10px; }
+    .top-card {
+      background: #131C2B;
+      border: 1.5px solid #131C2B;
+      border-radius: 14px;
+      padding: 11px 13px;
+      margin-bottom: 8px;
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(19, 28, 43, 0.14);
+    }
+    .top-card.top-first {
+      border-color: #FF6B00;
+      box-shadow: 0 5px 16px rgba(255, 107, 0, 0.22);
+    }
+    .top-row1 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 0;
+    }
+    .top-name-wrap {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      flex: 1;
+    }
+    .top-rank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      min-width: 30px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: 6px;
+      background: #2E3D55;
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      line-height: 1;
+    }
+    .top-card.top-first .top-rank { background: #FF6B00; }
+    .top-name {
+      min-width: 0;
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .top-name .zone-sub { white-space: nowrap; }
+    .top-price {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      flex-shrink: 0;
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+    .top-price .tp-label {
+      font-size: 10px;
+      font-weight: 700;
+      color: #93A4BC;
+      letter-spacing: 0.01em;
+      margin-bottom: 2px;
+    }
+    .top-price .tp-val {
+      font-size: 15.5px;
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: -0.02em;
+    }
+    .top-card.top-first .top-price .tp-val { color: #FF9A45; }
+    .top-row2 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+      min-width: 0;
+    }
+    .top-meta {
+      min-width: 0;
+      flex: 1;
+      font-size: 12px;
+      font-weight: 600;
+      color: #A9B8CC;
+      line-height: 1.3;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .top-map-btn,
+    .top-call-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 30px;
+      min-width: 44px;
+      padding: 0 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .top-map-btn {
+      border: 1.5px solid rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.08);
+      color: #E6ECF4;
+    }
+    .top-map-btn:active { background: rgba(255, 255, 255, 0.18); }
+    .top-call-btn {
+      border: 1.5px solid #FF6B00;
+      background: #FF6B00;
+      color: #fff;
+    }
+    .top-call-btn:active { background: #E05E00; border-color: #E05E00; }
   </style>
 </head>
 <body>
@@ -4428,7 +4715,7 @@
     //   (서울 25개 구 지도 · 전체/초기/중기/후기 4칩 · 단계 범위 안내 없음)
     // - 구버전 공유 링크(?b=30to40 · 40plus · over40 포함, h·l·s)는 b만 반영하고 h·l·s는 무시한다.
     // ==========================================
-    const state = { screen: 1, budget: null, house: null, speed: "any" };
+    const state = { screen: 1, budget: null, house: null, speed: "any", sortMode: "default" };
 
     const mainEl = document.getElementById("mainContainer");
 
@@ -4618,6 +4905,218 @@
       return { pool, top, more, ranked, rotate: { fresh: buckets[0].length + buckets[2].length, stale: buckets[1].length + buckets[3].length } };
     }
     // === TUMI_RANK_END ===
+
+    // === TUMI_UX_0101_START ===
+    // 2027-01-01 · 1+2+3 UX 업그레이드 — 정렬 칩 4종·컴팩트 TOP 3·1.8초 분석 연출
+    // 기존 rankZones/buildSelection 기본 결과는 건드리지 않고, 결과 10곳(top+more)의 '복사본'만 칩 기준으로 다시 정렬한다.
+    const SORT_OPTIONS = [
+      { id: "default", label: "투미 기본 추천" },
+      { id: "fast", label: "사업 빠른 곳" },
+      { id: "cheap", label: "제일 싼 곳" },
+      { id: "core", label: "핵심지·대단지" }
+    ];
+    const CORE_DISTRICTS = ["용산", "성동", "강남", "서초", "송파", "마포", "영등포", "동작", "성북"];
+
+    // area가 '동작·영등포구'처럼 두 자치구가 붙은 값도 있어 · 로 나눠 하나라도 핵심 자치구면 우선한다.
+    // '구'가 빠진 문자열도 안전하게 replace(/구$/, '')로 맞춘다.
+    function isCoreDistrict(zone) {
+      const tokens = String((zone && zone.area) || "").replace(/\s+/g, "").split(/[·,]/);
+      return tokens.some(function (t) { return CORE_DISTRICTS.indexOf(t.replace(/구$/, "")) >= 0; });
+    }
+
+    function speedPriority(z) {
+      const sp = Array.isArray(z.speed) ? z.speed : [];
+      if (sp.indexOf("fast") >= 0) return 0;
+      if (sp.indexOf("mid") >= 0) return 1;
+      return 2;
+    }
+
+    // 결과(top 5 + more 5)의 복사본을 칩 기준으로 정렬한다. 원본 배열·ZONES는 변하지 않는다.
+    function sortResultZones(result, mode) {
+      const all = (result.zones || []).concat(result.more || []).slice();
+      if (!mode || mode === "default" || all.length < 2) return all;
+      const rows = all.map(function (z, i) { return { z: z, i: i }; });
+      rows.sort(function (a, b) {
+        let c = 0;
+        if (mode === "fast") {
+          c = speedPriority(a.z) - speedPriority(b.z);
+          if (c === 0) c = freshStamp(b.z) - freshStamp(a.z);
+          if (c === 0) c = (Number(a.z.minB) || 0) - (Number(b.z.minB) || 0);
+        } else if (mode === "cheap") {
+          c = (Number(a.z.minB) || 0) - (Number(b.z.minB) || 0);
+          if (c === 0) c = freshStamp(b.z) - freshStamp(a.z);
+        } else if (mode === "core") {
+          c = (isCoreDistrict(a.z) ? 0 : 1) - (isCoreDistrict(b.z) ? 0 : 1);
+          if (c === 0) c = (Number(a.z.minB) || 0) - (Number(b.z.minB) || 0);
+          if (c === 0) c = freshStamp(b.z) - freshStamp(a.z);
+        }
+        if (c === 0) c = a.i - b.i; // 동률이면 기본 추천 순서 유지
+        return c;
+      });
+      return rows.map(function (r) { return r.z; });
+    }
+
+    // 최저 초투 표기 (예: 5.1억~, 5억~)
+    function formatMinB(v) {
+      const n = Number(v);
+      if (!isFinite(n)) return "";
+      return (Math.round(n * 100) / 100) + "억~";
+    }
+
+    // 컴팩트 TOP 3 카드 1장 — 2줄 딥 네이비 카드 (1위 오렌지 테두리)
+    function topCardHtml(z, rank, budgetLabel) {
+      const zoneArg = String(z.name).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+      const budgetArg = String(budgetLabel || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+      return `
+          <div class="top-card${rank === 1 ? " top-first" : ""}" data-zone="${escAttr(z.name)}" data-rank="${rank}">
+            <div class="top-row1">
+              <div class="top-name-wrap">
+                <span class="top-rank">${rank}위</span>
+                <span class="top-name">${zoneNameHtml(z.name)}</span>
+              </div>
+              <span class="top-price"><span class="tp-label">최저 초투</span><span class="tp-val">${escAttr(formatMinB(z.minB))}</span></span>
+            </div>
+            <div class="top-row2">
+              <span class="top-meta">${escAttr(z.area)} · ${escAttr(z.stage)}</span>
+              <div class="top-actions">
+                <a href="${escAttr(getJaegebalUrl(z))}" target="_blank" rel="noopener" class="top-map-btn" aria-label="${escAttr(z.name)} 지도 보기" onclick="trackEvent('map_click', { zones: '${zoneArg}' })">지도</a>
+                <a href="tel:${escAttr(z.phone)}" class="top-call-btn" aria-label="${escAttr(z.name)} 담당자 직통 전화 · ${escAttr(z.phone)}" onclick="trackEvent('cta_call', { budget: '${budgetArg}', zones: '${zoneArg}', phone: '${escAttr(z.phone)}' })">전화</a>
+              </div>
+            </div>
+          </div>`;
+    }
+
+    function sortBarHtml(activeMode) {
+      return `<div class="sort-bar" role="group" aria-label="정렬 기준">` + SORT_OPTIONS.map(function (o) {
+        const on = o.id === activeMode;
+        return `<button type="button" class="sort-chip${on ? " active" : ""}" data-sort="${o.id}" aria-pressed="${on ? "true" : "false"}">${escAttr(o.label)}</button>`;
+      }).join("") + `</div>`;
+    }
+
+    // 결과 상단: 정렬 칩 바 → 컴팩트 TOP 3 → 4~5위 일반 카드 → 6~10위 '더 보기' 접힘
+    function buildResultZonesHtml(mode) {
+      const budgetLabel = (BUDGET_OPTIONS.find(function (o) { return o.id === state.budget; }) || {}).label || "";
+      const result = getMatchedZones();
+      const sorted = sortResultZones(result, mode);
+      if (!sorted.length) return "";
+      const top3 = sorted.slice(0, 3);
+      const rest = sorted.slice(3);
+      const visibleRest = rest.slice(0, 2);   // 4~5위
+      const moreRest = rest.slice(2);         // 6~10위
+      return `
+        ${sortBarHtml(mode)}
+        <div class="top3-list" id="top3List">
+          ${top3.map(function (z, i) { return topCardHtml(z, i + 1, budgetLabel); }).join("")}
+        </div>
+        ${visibleRest.map(function (z) { return zoneCardHtml(z, budgetLabel); }).join("")}
+        ${moreRest.length ? `
+        <div class="more-toggle-wrap">
+          <button class="btn-more-zones" id="moreZoneToggle" onclick="toggleMoreZones('${budgetLabel}')">조건 맞는 다른 구역 ${moreRest.length}곳 더 보기 ⌄</button>
+        </div>
+        <div id="moreZoneList" class="more-list-wrap hidden">
+          ${moreRest.map(function (z) { return zoneCardHtml(z, budgetLabel); }).join("")}
+        </div>` : ""}
+      `;
+    }
+
+    // 정렬 칩 탭 → TOP 3·아래 목록 즉시 재정렬 (결과 영역만 다시 그려 입력값 등은 유지)
+    function applySortMode(mode) {
+      if (!SORT_OPTIONS.some(function (o) { return o.id === mode; })) return;
+      state.sortMode = mode;
+      const area = document.getElementById("resultZoneArea");
+      if (!area) return;
+      area.innerHTML = buildResultZonesHtml(mode);
+      refreshArticleButtons();
+      trackEvent("sort_change", { budget: state.budget || "", mode: mode });
+    }
+
+    // 1.8초 실시간 매칭 분석 연출 — 딥 네이비 오버레이 + 오렌지 프로그레스 + 3단계 체크리스트
+    const ANALYZE_DURATION = 1800;
+    const ANALYZE_STEP_AT = [620, 1240];
+    const ANALYZE_FADE_MS = 280;
+    let analyzeTimers = [];
+    let analyzeToken = 0;
+
+    function cancelAnalysis() {
+      analyzeTimers.forEach(function (t) { clearTimeout(t); });
+      analyzeTimers = [];
+      analyzeToken += 1;
+      const old = document.getElementById("analyzeOverlay");
+      if (old && old.parentNode) old.parentNode.removeChild(old);
+    }
+
+    function startAnalysis(budgetId) {
+      cancelAnalysis();
+      const token = analyzeToken;
+      const budgetLabel = (BUDGET_OPTIONS.find(function (o) { return o.id === budgetId; }) || {}).label || "";
+      // 3단계 문구의 N = 실제 조건에 맞는 구역 수(현재 풀 기준 ranked 길이)
+      const sel = buildSelection(ZONES, { budget: budgetId, house: null, speed: "any" }, getRotationSeed(), Date.now());
+      const matchedCount = sel.ranked.length;
+      const stepTexts = [
+        "서울 재개발 " + ZONES.length + "개 구역 대조 중...",
+        "선택 자금 진입 가능 매물 추출",
+        "조건 맞는 구역 " + matchedCount + "곳 추출 완료!"
+      ];
+      const ov = document.createElement("div");
+      ov.id = "analyzeOverlay";
+      ov.className = "analyze-overlay";
+      ov.setAttribute("role", "dialog");
+      ov.setAttribute("aria-modal", "true");
+      ov.setAttribute("aria-label", "실시간 매칭 분석 중");
+      ov.innerHTML = `
+        <div class="analyze-panel">
+          <div class="analyze-eyebrow">TUMI 실시간 매칭 분석</div>
+          <h2 class="analyze-title">내 조건에 맞는<br/>재개발 구역을 찾고 있어요</h2>
+          <p class="analyze-sub">${escAttr(budgetLabel)} · 서울 ${ZONES.length}개 구역 실시간 대조</p>
+          <div class="analyze-bar-track"><div class="analyze-bar-fill"></div></div>
+          <ul class="analyze-steps">
+            ${stepTexts.map(function (t, i) {
+              return `<li class="analyze-step${i === 0 ? " active" : ""}" data-step="${i}"><span class="step-icon"></span><span class="step-text">${escAttr(t)}</span></li>`;
+            }).join("")}
+          </ul>
+        </div>`;
+      document.body.appendChild(ov);
+
+      const steps = ov.querySelectorAll(".analyze-step");
+      const mark = function (idx, cls) {
+        if (!steps[idx]) return;
+        steps[idx].classList.remove("active", "done");
+        steps[idx].classList.add(cls);
+      };
+      const fill = ov.querySelector(".analyze-bar-fill");
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          if (token !== analyzeToken || !fill) return;
+          fill.style.width = "100%";
+        });
+      });
+
+      ANALYZE_STEP_AT.forEach(function (ms, i) {
+        analyzeTimers.push(setTimeout(function () {
+          if (token !== analyzeToken) return;
+          mark(i, "done");
+          mark(i + 1, "active");
+        }, ms));
+      });
+
+      analyzeTimers.push(setTimeout(function () {
+        if (token !== analyzeToken) return;
+        mark(2, "done");
+        // 결과 화면을 먼저 그려 두고 오버레이를 부드럽게 걷어낸다
+        analyzeTimers.push(setTimeout(function () {
+          if (token !== analyzeToken) return;
+          state.screen = 2;
+          syncUrlBudget();
+          render();
+          window.scrollTo(0, 0);
+          ov.classList.add("hide");
+          analyzeTimers.push(setTimeout(function () {
+            if (ov.parentNode) ov.parentNode.removeChild(ov);
+          }, ANALYZE_FADE_MS));
+        }, 110));
+      }, ANALYZE_DURATION));
+    }
+    // === TUMI_UX_0101_END ===
 
     // 회전 시드: 공유 링크의 r= 값이 있으면 그것, 없으면 이번 방문에서 한 번 뽑아 sessionStorage에 둔다.
     // (한 번의 방문 안에서는 새로고침해도 같은 카드, 새 방문이면 새로 뽑힌다)
@@ -4872,16 +5371,9 @@
         </div>
         ` : ""}
 
-        ${matched.map(z => zoneCardHtml(z, budgetLabel)).join("")}
-
-        ${result.more.length ? `
-        <div class="more-toggle-wrap">
-          <button class="btn-more-zones" id="moreZoneToggle" onclick="toggleMoreZones('${budgetLabel}')">조건 맞는 다른 구역 ${result.more.length}곳 더 보기 ⌄</button>
+        <div id="resultZoneArea">
+          ${buildResultZonesHtml(state.sortMode)}
         </div>
-        <div id="moreZoneList" class="more-list-wrap hidden">
-          ${result.more.map(z => zoneCardHtml(z, budgetLabel)).join("")}
-        </div>
-        ` : ""}
 
         <div class="cta-stack">
           <a href="tel:02-2294-7777" class="btn-primary" onclick="trackEvent('cta_call', { budget: '${budgetLabel}', zones: '${matchedNames.join(', ')}' })">
@@ -4950,6 +5442,7 @@
 
     // 결과 → 1화면 복귀 (← 예산 다시 고르기 · 헤더 로고 클릭)
     function goBudgetScreen() {
+      cancelAnalysis();
       const from = state.screen;
       state.screen = 1;
       syncUrlBudget();
@@ -4965,18 +5458,22 @@
         goBudgetScreen();
         return;
       }
+      const sBtn = target.closest(".sort-chip");
+      if (sBtn) {
+        const mode = sBtn.getAttribute("data-sort");
+        if (mode && mode !== state.sortMode) applySortMode(mode);
+        return;
+      }
       const bBtn = target.closest(".d-opt");
       if (bBtn) {
         const id = bBtn.getAttribute("data-budget");
         if (!id) return;
-        // 1화면: 금액대 클릭 → 즉시 결과 화면 전환 (예산만 고르는 1단계 · house 없음 · speed:"any")
+        // 1화면: 금액대 클릭 → 1.8초 분석 연출 뒤 결과 화면 전환 (클릭 1번 · house 없음 · speed:"any")
         state.budget = id;
-        state.screen = 2;
-        syncUrlBudget();
+        state.sortMode = "default";
         const opt = BUDGET_OPTIONS.find(function (o) { return o.id === id; });
         trackEvent("select_budget", { value: id, label: opt ? opt.label : id, screen: "screen1" });
-        render();
-        window.scrollTo(0, 0);
+        startAnalysis(id);
       }
     }
 
@@ -5011,8 +5508,10 @@
     };
 
     window.resetFilters = function() {
+      cancelAnalysis();
       state.screen = 1;
       state.budget = null;
+      state.sortMode = "default";
       // 공유 파라미터(b·h·l·s·r)가 남아 새로고침 시 결과 화면으로 돌아가지 않도록 주소를 정리
       syncUrlBudget();
       render();
