@@ -2294,12 +2294,16 @@
         "liveNoOk": true,
         "multiOk": true,
         "minB": 4.8,
+        "budgetMin": {
+          "2to5": 4.8,
+          "5to10": 9.1
+        },
         "pool": "recent",
         "basis": "initial",
         "fresh": "2026-12-30",
-        "point": "<strong>일반 초투 8.6억 / 주인 근저당 6억 승계 시 4.8억</strong>",
+        "point": "<strong>일반 초투 9.1억 / 주인 근저당 6억 승계 시 4.8억</strong>",
         "tags": [
-          "일반 초투 8.6억",
+          "일반 초투 9.1억",
           "주인 근저당 6억 승계 시 4.8억",
           "촉진구역"
         ],
@@ -4850,6 +4854,11 @@
       return zones.filter(z => z.pool === q.pool && z.budgets.includes(q.budget));
     }
 
+    // 금액대별 최저 초투(budgetMin)가 있으면 그 금액을, 없으면 기존 minB를 쓴다.
+    function zoneMinB(z, budget) {
+      return (z.budgetMin && budget && z.budgetMin[budget] != null) ? z.budgetMin[budget] : z.minB;
+    }
+
     // 우선순위: 속도 → 다주택 → 신선도 밴드(3/2/1/0) → 매매가 기준(basis) → 초투 싼 순 → 같은 값이면 매물일 최신순.
     // 같은 신선도 밴드 안에서는 가격(싼 순)을 먼저 보고, 가격까지 같을 때만 매물일이 최신인 쪽을 올린다.
     // 동의율·착공 같은 사업 단계(stage) 점수는 넣지 않는다(대표님 지시로 제외).
@@ -4872,7 +4881,8 @@
         if (fa !== fb) return fb - fa;
         const ba = BASIS_RANK[a.z.basis] || 0, bb = BASIS_RANK[b.z.basis] || 0;
         if (ba !== bb) return ba - bb;
-        if (a.z.minB !== b.z.minB) return a.z.minB - b.z.minB;
+        const pa = zoneMinB(a.z, q.budget), pb = zoneMinB(b.z, q.budget);
+        if (pa !== pb) return pa - pb;
         const da = freshStamp(a.z), db = freshStamp(b.z);
         if (da !== db) return db - da;
         return a.i - b.i;
@@ -5026,6 +5036,7 @@
 
     // 결과(top 5 + more 5)의 복사본을 칩 기준으로 정렬한다. 원본 배열·ZONES는 변하지 않는다.
     function sortResultZones(result, mode) {
+      const budget = state.budget;
       const all = (result.zones || []).concat(result.more || []).slice();
       if (!mode || mode === "default" || all.length < 2) return all;
       const rows = all.map(function (z, i) { return { z: z, i: i }; });
@@ -5034,13 +5045,13 @@
         if (mode === "fast") {
           c = speedPriority(a.z) - speedPriority(b.z);
           if (c === 0) c = freshStamp(b.z) - freshStamp(a.z);
-          if (c === 0) c = (Number(a.z.minB) || 0) - (Number(b.z.minB) || 0);
+          if (c === 0) c = (Number(zoneMinB(a.z, budget)) || 0) - (Number(zoneMinB(b.z, budget)) || 0);
         } else if (mode === "cheap") {
-          c = (Number(a.z.minB) || 0) - (Number(b.z.minB) || 0);
+          c = (Number(zoneMinB(a.z, budget)) || 0) - (Number(zoneMinB(b.z, budget)) || 0);
           if (c === 0) c = freshStamp(b.z) - freshStamp(a.z);
         } else if (mode === "core") {
           c = (isCoreDistrict(a.z) ? 0 : 1) - (isCoreDistrict(b.z) ? 0 : 1);
-          if (c === 0) c = (Number(a.z.minB) || 0) - (Number(b.z.minB) || 0);
+          if (c === 0) c = (Number(zoneMinB(a.z, budget)) || 0) - (Number(zoneMinB(b.z, budget)) || 0);
           if (c === 0) c = freshStamp(b.z) - freshStamp(a.z);
         }
         if (c === 0) c = a.i - b.i; // 동률이면 기본 추천 순서 유지
@@ -5073,7 +5084,7 @@
                 <span class="top-rank">${rank}위</span>
                 <span class="top-name">${zoneNameHtml(z.name)}</span>
               </div>
-              <span class="top-price"><span class="tp-label">최저 초투</span><span class="tp-val">${escAttr(formatMinB(z.minB))}</span></span>
+              <span class="top-price"><span class="tp-label">최저 초투</span><span class="tp-val">${escAttr(formatMinB(zoneMinB(z, state.budget)))}</span></span>
             </div>
             <div class="top-row2">
               <span class="top-meta${appeal ? " top-appeal" : ""}">${escAttr(appeal)}</span>
@@ -5380,7 +5391,7 @@
           <div class="zone-card" data-zone="${escAttr(z.name)}" data-budget="${escAttr(budgetLabel)}" data-rank="${escAttr(rank)}">
             <div class="zc-row1">
               <div class="zc-title"><span class="zc-rank">${rankTxt}</span><span class="zc-name">${zoneNameHtml(z.name)}</span></div>
-              <span class="zc-price">${escAttr(formatMinB(z.minB))}</span>
+              <span class="zc-price">${escAttr(formatMinB(zoneMinB(z, state.budget)))}</span>
             </div>
             <div class="zc-row2">
               <span class="zc-meta">${escAttr(z.area)} · ${escAttr(z.stage)}</span>
