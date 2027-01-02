@@ -4794,152 +4794,12 @@
       }
     ];
 
-    // ==========================================
-    // [홈페이지 구역 분석 글 연결]
-    // tumi7777.com/home/data/posts.json 의 발행 글(analysis)과 진단기 구역을 맞춰
-    // 글이 있는 구역 카드에만 [상세 분석 글 보기 →] 버튼을 붙인다.
-    // - posts.json 하나만 읽는다(사본 없음). 네트워크·CORS·타임아웃 등으로 읽지 못하면
-    //   에러 없이 조용히 글 버튼만 노출하지 않는다.
-    // ==========================================
-    const HOME_ORIGIN = "https://tumi7777.com";
-    const ARTICLE_FEED_URLS = [
-      HOME_ORIGIN + "/home/data/posts.json"
-    ];
-    // 제목·태그가 구역명과 달라 태그만으로는 연결되지 않는 글 → 구역명 직접 지정
-    const ARTICLE_ZONE_ALIASES = {
-      hongje981: ["홍제3동 신통기획"]
-    };
-
-    let articleMap = {};
-
+    // HTML 속성값 이스케이프(구역명·aria-label·href 등에 사용)
     function escAttr(s) {
       return String(s == null ? "" : s)
         .replace(/&/g, "&amp;").replace(/"/g, "&quot;")
         .replace(/</g, "&lt;").replace(/>/g, "&gt;");
     }
-
-    // 구역명 비교용 키: 괄호 부가설명·공백 제거 + '구역' 유무 변형까지 비교
-    // (예: '불광동442' 태그 ↔ '불광동442구역' 구역명. 숫자는 그대로 두어 상계5/상계2 같은 오매칭을 막는다)
-    function zoneKeyVariants(name) {
-      const base = String(name == null ? "" : name).replace(/\([^)]*\)/g, "").replace(/\s+/g, "").toLowerCase();
-      if (!base) return [];
-      return base.slice(-2) === "구역" ? [base, base.slice(0, -2)] : [base, base + "구역"];
-    }
-
-    // 같은 구역(z.name)에 글이 여러 편 매칭되면 하나만 고른다.
-    // 1순위: date(YYYY-MM-DD)가 더 최신인 글 (date가 없거나 빈 문자열이면 date 있는 글보다 후순위)
-    // 2순위: date가 같으면 배열 앞선 글(작은 index i, 최신 등록) 우선
-    function buildArticleMap(posts) {
-      const map = {};
-      const picked = {};
-      if (!Array.isArray(posts)) return map;
-      posts.forEach((post, i) => {
-        if (!post || !post.url) return;
-        const postKeys = {};
-        (post.tags || []).forEach(tag => zoneKeyVariants(tag).forEach(k => { postKeys[k] = true; }));
-        const aliases = ARTICLE_ZONE_ALIASES[post.id] || [];
-        const postDate = typeof post.date === "string" ? post.date.trim() : "";
-        const hasDate = postDate !== "";
-        ZONES.forEach(z => {
-          const hit = aliases.indexOf(z.name) >= 0 || zoneKeyVariants(z.name).some(k => postKeys[k]);
-          if (!hit) return;
-          const prev = picked[z.name];
-          let better = false;
-          if (!prev) {
-            better = true;
-          } else if (hasDate !== (prev.date !== "")) {
-            better = hasDate;
-          } else if (hasDate) {
-            better = postDate > prev.date || (postDate === prev.date && i < prev.i);
-          } else {
-            better = i < prev.i;
-          }
-          if (better) {
-            picked[z.name] = { date: postDate, i: i };
-            map[z.name] = { id: post.id || "", url: post.url };
-          }
-        });
-      });
-      return map;
-    }
-
-    function articleHref(href) {
-      let u = String(href || "");
-      if (!/^https?:\/\//i.test(u)) u = HOME_ORIGIN + (u.charAt(0) === "/" ? u : "/" + u);
-      return u + (u.indexOf("?") >= 0 ? "&" : "?") + "utm_source=diagnosis&utm_medium=card";
-    }
-
-    function articleBtnHtml(zoneName, budgetLabel) {
-      const a = articleMap[zoneName];
-      if (!a) return "";
-      const zoneArg = String(zoneName).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
-      const budgetArg = String(budgetLabel || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
-      return `<a href="${escAttr(articleHref(a.url))}" target="_blank" rel="noopener" class="zone-article-btn" data-article-id="${escAttr(a.id)}" aria-label="${escAttr(zoneName)} 상세 분석 글 보기" onclick="trackEvent('article_click', { budget: '${budgetArg}', zones: '${zoneArg}', article: '${escAttr(a.id)}' })">글</a>`;
-    }
-
-    // 이미 그려진 결과 카드에도 fetch로 받은 최신 발행 글을 반영한다.
-    function refreshArticleButtons() {
-      document.querySelectorAll(".zone-card[data-zone]").forEach(card => {
-        const zoneName = card.getAttribute("data-zone");
-        const actions = card.querySelector(".zone-actions");
-        if (!actions) return;
-        const existing = actions.querySelector(".zone-article-btn");
-        if (articleMap[zoneName]) {
-          if (!existing) {
-            actions.insertAdjacentHTML("afterbegin", articleBtnHtml(zoneName, card.getAttribute("data-budget") || ""));
-          } else {
-            const newHref = articleHref(articleMap[zoneName].url);
-            if (existing.getAttribute("href") !== newHref) existing.setAttribute("href", newHref);
-          }
-        } else if (existing) {
-          existing.remove();
-        }
-      });
-    }
-
-    // posts.json을 비동기로 받아 최신 발행 글을 반영한다. 어떤 오류가 나도 진단기 동작에는 영향을 주지 않는다.
-    function loadArticleFeed() {
-      if (typeof fetch !== "function") return;
-      const tryFetch = (idx) => {
-        if (idx >= ARTICLE_FEED_URLS.length) return;
-        let ctrl = null;
-        let timer = null;
-        try {
-          if (typeof AbortController === "function") {
-            ctrl = new AbortController();
-            timer = setTimeout(() => { try { ctrl.abort(); } catch (e) {} }, 2500);
-          }
-        } catch (e) { ctrl = null; timer = null; }
-        let req;
-        try {
-          req = ctrl
-            ? fetch(ARTICLE_FEED_URLS[idx], { signal: ctrl.signal, cache: "no-cache" })
-            : fetch(ARTICLE_FEED_URLS[idx], { cache: "no-cache" });
-        } catch (e) {
-          if (timer) clearTimeout(timer);
-          tryFetch(idx + 1);
-          return;
-        }
-        req
-          .then(res => {
-            if (!res.ok) throw new Error("HTTP " + res.status);
-            return res.json();
-          })
-          .then(data => {
-            if (timer) clearTimeout(timer);
-            if (!data || !Array.isArray(data.analysis)) throw new Error("invalid feed");
-            articleMap = buildArticleMap(data.analysis);
-            refreshArticleButtons();
-          })
-          .catch(() => {
-            if (timer) clearTimeout(timer);
-            tryFetch(idx + 1);
-          });
-      };
-      tryFetch(0);
-    }
-
-    loadArticleFeed();
 
     // ==========================================
     // [2026-12-30 · 1화면 예산 선택 → 3d3f698 결과 페이지 복원]
@@ -5265,7 +5125,6 @@
       const area = document.getElementById("resultZoneArea");
       if (!area) return;
       area.innerHTML = buildResultZonesHtml(mode);
-      refreshArticleButtons();
       trackEvent("sort_change", { budget: state.budget || "", mode: mode });
     }
 
@@ -5511,7 +5370,7 @@
     }
 
     // 4위~ 슬림 2줄 카드 1장 — 1줄: 순위·구역명 + 최저 초투 / 2줄: 구·단계 + [지도][전화]
-    // (articleBtnHtml 등 부가 버튼은 넣지 않고, .zone-card 클래스는 toggleMoreZones 개수 계산용으로 유지)
+    // (.zone-card 클래스는 toggleMoreZones 개수 계산용으로 유지)
     function zoneCardHtml(z, budgetLabel, rank) {
       const zoneArg = String(z.name).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
       const budgetArg = String(budgetLabel || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
