@@ -628,6 +628,103 @@
     .sell-link b { color: var(--charcoal); font-weight: 800; }
     .sell-link:hover { border-color: #F5C9A8; background: #FFFAF5; }
 
+    /* ---------- 2027-01-02 · 유입 경로 질문(선택) — 결과 하단 접힘 1줄 토글 ---------- */
+    .referral {
+      margin-top: 16px;
+      border: 1.5px solid #131C2B;
+      border-radius: 14px;
+      background: #FFFFFF;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(19, 28, 43, 0.08);
+    }
+    .referral-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      padding: 12px 14px;
+      border: 0;
+      background: #131C2B;
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+      text-align: left;
+      cursor: pointer;
+    }
+    .referral-toggle .rf-opt { font-weight: 600; color: #93A4BC; }
+    .referral-toggle .rf-caret {
+      flex: none;
+      font-size: 11px;
+      line-height: 1;
+      color: #FF9A45;
+      transition: transform 0.18s ease;
+    }
+    .referral-toggle[aria-expanded="true"] .rf-caret { transform: rotate(180deg); }
+    .referral-panel {
+      padding: 12px 13px 14px;
+      background: #FBFAF8;
+      border-top: 1px solid #E7E3DC;
+    }
+    .referral-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+    .referral-chip {
+      border: 1px solid #DCD6CC;
+      background: #FFFFFF;
+      color: #374151;
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .referral-chip:active { background: var(--orange-soft); border-color: #F5C9A8; }
+    .referral-chip.selected { background: #131C2B; border-color: #131C2B; color: #FFFFFF; }
+    .referral-etc { display: flex; gap: 8px; margin-top: 10px; }
+    .referral-input {
+      flex: 1;
+      min-width: 0;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+      font-family: inherit;
+      font-size: 15px;
+      color: var(--charcoal);
+      background: #FDFCFA;
+      outline: none;
+      -webkit-appearance: none;
+    }
+    .referral-input:focus { border-color: var(--orange); background: #fff; box-shadow: 0 0 0 3px var(--orange-soft); }
+    .referral-input::placeholder { color: #A8A29E; font-size: 14.5px; }
+    .referral-send {
+      flex: none;
+      border: 0;
+      border-radius: 10px;
+      background: #FF6B00;
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 800;
+      padding: 0 18px;
+      cursor: pointer;
+    }
+    .referral-send:active { filter: brightness(0.95); }
+    .referral-thanks {
+      padding: 12px 14px;
+      background: #131C2B;
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+    }
+
     .result-top {
       display: flex;
       align-items: center;
@@ -5519,6 +5616,68 @@
       if (!open) window.scrollTo({ top: Math.max(0, btn.getBoundingClientRect().top + window.scrollY - 80), behavior: "smooth" });
     };
 
+    // ---------- 2027-01-02 · 유입 경로 질문(선택) ----------
+    // 결과 화면 하단 · 기본 접힘 1줄 토글 → 펼치면 7개 칩(단일 선택) → 탭 즉시 trackEvent("referral_source") 전송
+    const REFERRAL_OPTIONS = [
+      "네이버·구글 검색",
+      "챗GPT·네이버 AI 추천",
+      "유튜브 (투미TV·플러스)",
+      "인스타·스레드",
+      "네이버 카페·블로그",
+      "지인 소개",
+      "기타 (직접 입력)"
+    ];
+    const REFERRAL_ETC_LABEL = "기타 (직접 입력)";
+    let referralSent = false;
+
+    function referralHtml() {
+      return `
+        <div class="referral" id="referralBox" aria-label="유입 경로 질문">
+          <button type="button" class="referral-toggle" id="referralToggle" aria-expanded="false" aria-controls="referralPanel">
+            <span class="rf-label">어떻게 투미를 알게 되셨나요? <span class="rf-opt">(선택)</span></span>
+            <span class="rf-caret" aria-hidden="true">▾</span>
+          </button>
+          <div class="referral-panel hidden" id="referralPanel">
+            <div class="referral-chips" role="group" aria-label="유입 경로 선택">
+              ${REFERRAL_OPTIONS.map(function (label) {
+                return `<button type="button" class="referral-chip" data-referral="${escAttr(label)}" aria-pressed="false">${escAttr(label)}</button>`;
+              }).join("")}
+            </div>
+            <div class="referral-etc hidden" id="referralEtc">
+              <input type="text" id="referralEtcInput" class="referral-input" placeholder="직접 입력" maxlength="60" autocomplete="off" aria-label="유입 경로 직접 입력" />
+              <button type="button" class="referral-send" id="referralSend">전송</button>
+            </div>
+          </div>
+          <div class="referral-thanks hidden" id="referralThanks">감사합니다</div>
+        </div>`;
+    }
+
+    function setReferralCollapsed(collapsed) {
+      const t = document.getElementById("referralToggle");
+      const p = document.getElementById("referralPanel");
+      if (!t || !p) return;
+      t.setAttribute("aria-expanded", collapsed ? "false" : "true");
+      p.classList.toggle("hidden", !!collapsed);
+    }
+
+    function submitReferral(label, etcText) {
+      if (referralSent) return;
+      referralSent = true;
+      trackEvent("referral_source", {
+        referral: label,
+        referral_etc: etcText || "",
+        action: "referral_source",
+        page: "buy"
+      });
+      // 전송 즉시 접힌 상태로 1줄 감사 문구 표시
+      const panel = document.getElementById("referralPanel");
+      const toggle = document.getElementById("referralToggle");
+      const thanks = document.getElementById("referralThanks");
+      if (panel) panel.classList.add("hidden");
+      if (toggle) toggle.classList.add("hidden");
+      if (thanks) thanks.classList.remove("hidden");
+    }
+
     // 1화면 — 3d3f698 첫 화면(예산 금액대 버튼 선택) HTML/CSS 그대로 복원 (STEP 표시만 '1초 진단'으로 정리)
     function renderScreen1() {
       mainEl.innerHTML = `
@@ -5546,6 +5705,7 @@
     // 결과 페이지 — 커밋 3d3f698 renderResult 그대로 복원
     // (1화면에서 예산만 고르므로 요약 칩은 예산 1개, 주택수·속도 질문 없음 → speed:"any")
     function renderResult() {
+      referralSent = false;
       const budgetLabel = BUDGET_OPTIONS.find(o => o.id === state.budget).label;
 
       const result = getMatchedZones();
@@ -5638,6 +5798,8 @@
 
         ${sellLinkHtml()}
 
+        ${referralHtml()}
+
         <div class="tumi-intro">
           <p class="ti-title">서울 전지역 재개발·재건축 전문 투자 컨설팅 No.1</p>
           <p>김제경 소장(건국대 도시·지역계획학 박사)의 철저한 입주권 분석</p>
@@ -5686,6 +5848,38 @@
       if (sBtn) {
         const mode = sBtn.getAttribute("data-sort");
         if (mode && mode !== state.sortMode) applySortMode(mode);
+        return;
+      }
+      const rfToggle = target.closest("#referralToggle");
+      if (rfToggle) {
+        const panel = document.getElementById("referralPanel");
+        if (panel) setReferralCollapsed(!panel.classList.contains("hidden"));
+        return;
+      }
+      const rfChip = target.closest(".referral-chip");
+      if (rfChip) {
+        const label = rfChip.getAttribute("data-referral") || "";
+        if (label === REFERRAL_ETC_LABEL) {
+          document.querySelectorAll(".referral-chip").forEach(function (c) {
+            const on = c === rfChip;
+            c.classList.toggle("selected", on);
+            c.setAttribute("aria-pressed", on ? "true" : "false");
+          });
+          const etc = document.getElementById("referralEtc");
+          if (etc) etc.classList.remove("hidden");
+          const inp = document.getElementById("referralEtcInput");
+          if (inp) inp.focus();
+          return;
+        }
+        submitReferral(label, "");
+        return;
+      }
+      const rfSend = target.closest("#referralSend");
+      if (rfSend) {
+        const inp = document.getElementById("referralEtcInput");
+        const txt = inp ? inp.value.trim() : "";
+        if (!txt) { if (inp) inp.focus(); return; }
+        submitReferral(REFERRAL_ETC_LABEL, txt);
         return;
       }
       const bBtn = target.closest(".d-opt");
@@ -5769,6 +5963,13 @@
     render();
     if (urlBudget) trackEvent("share_open", { budget: urlBudget });
     mainEl.addEventListener("click", onMainClick);
+    mainEl.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" && e.target && e.target.id === "referralEtcInput") {
+        e.preventDefault();
+        const btn = document.getElementById("referralSend");
+        if (btn) btn.click();
+      }
+    });
     const logoBtn = document.getElementById("logoHome");
     if (logoBtn) logoBtn.addEventListener("click", function () {
       if (state.screen !== 1) goBudgetScreen();
