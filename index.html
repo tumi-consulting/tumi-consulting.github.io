@@ -318,6 +318,23 @@
       line-height: 1.3;
       white-space: nowrap;
     }
+    .zc-price-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      flex-shrink: 0;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+    .zc-tag {
+      margin-top: 2px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #8C857B;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
 
     .zc-row2 {
       display: flex;
@@ -1025,6 +1042,15 @@
       line-height: 1.1;
     }
     .top-card.top-first .top-price .tp-val { color: #FF9A45; }
+    .top-price .tp-tag {
+      margin-top: 3px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #FF9A45;
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+      white-space: nowrap;
+    }
     .top-row2 {
       display: flex;
       align-items: center;
@@ -2296,14 +2322,18 @@
         "minB": 4.8,
         "budgetMin": {
           "2to5": 4.8,
-          "5to10": 9.1
+          "5to10": 8.6
+        },
+        "budgetTag": {
+          "2to5": "주인근저당",
+          "5to10": "주인근저당"
         },
         "pool": "recent",
         "basis": "initial",
         "fresh": "2026-12-30",
-        "point": "<strong>일반 초투 9.1억 / 주인 근저당 6억 승계 시 4.8억</strong>",
+        "point": "<strong>주인 근저당 3억 승계 시 8.6억 / 주인 근저당 6억 승계 시 4.8억</strong>",
         "tags": [
-          "일반 초투 9.1억",
+          "초투 8.6억 (주인근저당)",
           "주인 근저당 6억 승계 시 4.8억",
           "촉진구역"
         ],
@@ -4859,6 +4889,11 @@
       return (z.budgetMin && budget && z.budgetMin[budget] != null) ? z.budgetMin[budget] : z.minB;
     }
 
+    // 금액대별 가격 보조 라벨(budgetTag) — 없으면 빈 문자열.
+    function zoneBudgetTag(z, budget) {
+      return (z.budgetTag && budget && z.budgetTag[budget]) ? z.budgetTag[budget] : "";
+    }
+
     // 우선순위: 속도 → 다주택 → 신선도 밴드(3/2/1/0) → 매매가 기준(basis) → 초투 싼 순 → 같은 값이면 매물일 최신순.
     // 같은 신선도 밴드 안에서는 가격(싼 순)을 먼저 보고, 가격까지 같을 때만 매물일이 최신인 쪽을 올린다.
     // 동의율·착공 같은 사업 단계(stage) 점수는 넣지 않는다(대표님 지시로 제외).
@@ -5077,6 +5112,7 @@
       const zoneArg = String(z.name).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
       const budgetArg = String(budgetLabel || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
       const appeal = topAppealText(z);
+      const budgetTag = zoneBudgetTag(z, state.budget);
       return `
           <div class="top-card${rank === 1 ? " top-first" : ""}" data-zone="${escAttr(z.name)}" data-rank="${rank}">
             <div class="top-row1">
@@ -5084,7 +5120,7 @@
                 <span class="top-rank">${rank}위</span>
                 <span class="top-name">${zoneNameHtml(z.name)}</span>
               </div>
-              <span class="top-price"><span class="tp-label">최저 초투</span><span class="tp-val">${escAttr(formatMinB(zoneMinB(z, state.budget)))}</span></span>
+              <span class="top-price"><span class="tp-label">최저 초투</span><span class="tp-val">${escAttr(formatMinB(zoneMinB(z, state.budget)))}</span>${budgetTag ? `<span class="tp-tag">${escAttr(budgetTag)}</span>` : ""}</span>
             </div>
             <div class="top-row2">
               <span class="top-meta${appeal ? " top-appeal" : ""}">${escAttr(appeal)}</span>
@@ -5387,11 +5423,16 @@
       const budgetArg = String(budgetLabel || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
       const rankNum = Number(rank);
       const rankTxt = isFinite(rankNum) && rankNum > 0 ? (rankNum + ". ") : "";
+      const budgetTag = zoneBudgetTag(z, state.budget);
+      const priceHtml = `<span class="zc-price">${escAttr(formatMinB(zoneMinB(z, state.budget)))}</span>`;
+      const priceBlock = budgetTag
+        ? `<span class="zc-price-wrap">${priceHtml}<span class="zc-tag">${escAttr(budgetTag)}</span></span>`
+        : priceHtml;
       return `
           <div class="zone-card" data-zone="${escAttr(z.name)}" data-budget="${escAttr(budgetLabel)}" data-rank="${escAttr(rank)}">
             <div class="zc-row1">
               <div class="zc-title"><span class="zc-rank">${rankTxt}</span><span class="zc-name">${zoneNameHtml(z.name)}</span></div>
-              <span class="zc-price">${escAttr(formatMinB(zoneMinB(z, state.budget)))}</span>
+              ${priceBlock}
             </div>
             <div class="zc-row2">
               <span class="zc-meta">${escAttr(z.area)} · ${escAttr(z.stage)}</span>
